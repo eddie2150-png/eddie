@@ -975,41 +975,6 @@
           </div>
         </section>
 
-        <!-- 年度已領股息總額與被動收入進度 -->
-        <section id="dividendSummarySection" class="p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl bg-slate-900/95 border border-slate-800 shadow-xl space-y-3">
-          <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2">
-            <h3 class="text-sm sm:text-base font-black text-white flex items-center gap-1.5">
-              <i class="fa-solid fa-coins text-amber-400"></i>
-              已領現金股息與被動現金流統計
-            </h3>
-            <span id="divRecordCountBadge" class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
-              共 0 筆領息
-            </span>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono">
-            <div class="p-3 rounded-2xl bg-slate-950/90 border border-slate-800">
-              <span class="text-[11px] text-slate-400 font-sans font-bold block">累積領息總額</span>
-              <span id="divTotalNtdVal" class="text-base sm:text-xl font-black text-amber-300 block mt-0.5">NT$0</span>
-            </div>
-            <div class="p-3 rounded-2xl bg-slate-950/90 border border-slate-800">
-              <span class="text-[11px] text-slate-400 font-sans font-bold block">平均每月加薪 (÷12)</span>
-              <span id="divMonthlyAvgVal" class="text-base sm:text-xl font-black text-emerald-400 block mt-0.5">NT$0</span>
-            </div>
-            <div class="p-3 rounded-2xl bg-slate-950/90 border border-slate-800">
-              <span class="text-[11px] text-slate-400 font-sans font-bold block">🇹🇼 台股現金股息</span>
-              <span id="divTwTotalVal" class="text-sm sm:text-base font-black text-sky-300 block mt-1">NT$0</span>
-            </div>
-            <div class="p-3 rounded-2xl bg-slate-950/90 border border-slate-800">
-              <span class="text-[11px] text-slate-400 font-sans font-bold block">🇺🇸/🌐 海外現金股息</span>
-              <span id="divUsTotalVal" class="text-sm sm:text-base font-black text-indigo-300 block mt-1">NT$0</span>
-            </div>
-          </div>
-          <p class="text-[11px] text-slate-400 flex items-center justify-between flex-wrap gap-1">
-            <span><i class="fa-solid fa-lightbulb text-amber-400 mr-1"></i>前往第三頁「持股庫存」點擊任一標的名稱 ➔ 切換「💰領息」即可登錄配息入帳。</span>
-          </p>
-        </section>
-
         <!-- 總資產成長圖 -->
         <section class="rounded-2xl sm:rounded-3xl bg-slate-900/95 border border-slate-800 shadow-xl p-3.5 sm:p-6 space-y-3">
           <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2">
@@ -1350,23 +1315,23 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-3 gap-2 text-xs font-bold">
-            <div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-bold">
+            <div class="col-span-2 sm:col-span-1 min-w-0">
               <label id="txDateLabel" class="text-slate-300 block mb-1 text-[11px]">成交日期</label>
-              <input type="date" id="txInputDate" class="w-full py-1.5 px-2 rounded-xl bg-slate-900 border border-slate-700 text-white font-mono text-xs focus:outline-none focus:border-cyan-400">
+              <input type="date" id="txInputDate" class="w-full min-w-0 py-1.5 px-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-mono text-xs focus:outline-none focus:border-cyan-400">
             </div>
-            <div id="txSharesFieldWrap">
+            <div id="txSharesFieldWrap" class="min-w-0">
               <label class="text-slate-300 block mb-1 text-[11px]">成交股數</label>
-              <input type="number" step="any" inputmode="decimal" id="txInputShares" oninput="updateTxPreview()" placeholder="例如 50" class="w-full py-1.5 px-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-mono text-xs focus:outline-none focus:border-cyan-400">
+              <input type="number" step="any" inputmode="decimal" id="txInputShares" oninput="updateTxPreview()" placeholder="例如 50" class="w-full min-w-0 py-1.5 px-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-mono text-xs focus:outline-none focus:border-cyan-400">
             </div>
-            <div id="txPriceFieldWrap">
+            <div id="txPriceFieldWrap" class="min-w-0">
               <label class="text-slate-300 block mb-1 text-[11px]">成交單價</label>
-              <input type="number" step="any" inputmode="decimal" id="txInputPrice" oninput="updateTxPreview()" placeholder="成交價" class="w-full py-1.5 px-2.5 rounded-xl bg-slate-900 border border-slate-700 text-cyan-300 font-mono font-bold text-xs focus:outline-none focus:border-cyan-400">
+              <input type="number" step="any" inputmode="decimal" id="txInputPrice" oninput="updateTxPreview()" placeholder="成交價" class="w-full min-w-0 py-1.5 px-2.5 rounded-xl bg-slate-900 border border-slate-700 text-cyan-300 font-mono font-bold text-xs focus:outline-none focus:border-cyan-400">
             </div>
             <!-- 領息專用金額欄位 -->
-            <div id="txDivAmountFieldWrap" class="hidden col-span-2">
+            <div id="txDivAmountFieldWrap" class="hidden col-span-2 min-w-0">
               <label class="text-amber-300 block mb-1 text-[11px]">實領現金股息 (<span id="txDivCurrLabel">TWD</span>)</label>
-              <input type="number" step="any" inputmode="decimal" id="txInputDivAmount" oninput="updateTxPreview()" placeholder="輸入入帳現金股息金額" class="w-full py-1.5 px-2.5 rounded-xl bg-slate-900 border border-amber-500/40 text-amber-300 font-mono font-bold text-xs focus:outline-none focus:border-amber-400">
+              <input type="number" step="any" inputmode="decimal" id="txInputDivAmount" oninput="updateTxPreview()" placeholder="輸入入帳現金股息金額" class="w-full min-w-0 py-1.5 px-2.5 rounded-xl bg-slate-900 border border-amber-500/40 text-amber-300 font-mono font-bold text-xs focus:outline-none focus:border-amber-400">
             </div>
           </div>
 
@@ -1456,14 +1421,19 @@
           </div>
         </div>
 
-        <!-- 歷史交易明細列表 -->
+        <!-- 歷史交易明細列表（支援依年份收合/展開） -->
         <div class="space-y-2">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
             <h4 class="text-xs sm:text-sm font-black text-white flex items-center gap-1.5">
               <i class="fa-solid fa-clock-rotate-left text-amber-400"></i>
               歷史交易明細 (<span id="txListCount">0</span>)
             </h4>
-            <span id="txRealizedTotalBadge" class="hidden text-[11px] font-mono font-bold px-2 py-0.5 rounded-lg bg-slate-950 border border-slate-800"></span>
+            <div class="flex items-center gap-1.5">
+              <span id="txRealizedTotalBadge" class="hidden text-[11px] font-mono font-bold px-2 py-0.5 rounded-lg bg-slate-950 border border-slate-800"></span>
+              <button type="button" id="btnToggleAllTxYears" onclick="toggleAllTxYears()" class="hidden px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] font-bold transition">
+                全部收合
+              </button>
+            </div>
           </div>
           <div id="txHistoryList" class="space-y-2">
             <!-- 動態渲染交易明細卡片 -->
@@ -1866,6 +1836,7 @@
     /* 個股交易明細彈窗狀態 */
     let activeTxHoldingId = null;
     let currentTxType = 'BUY';
+    let collapsedTxYears = new Set();
 
     let bankDeposits = {
       post: 231845,
@@ -3129,13 +3100,6 @@
       setTxt('ladderOverallPct', `${ladderPct.toFixed(2)}% (距千萬)`);
       setBarW('ladderProgressBar', Math.min(100, ladderPct));
 
-      // 更新第四頁年度累積領息與被動收入統計
-      setTxt('divRecordCountBadge', `共 ${divRecordCount} 筆領息`);
-      setTxt('divTotalNtdVal', isPrivacyMasked ? 'NT$ ••••••' : `NT$${Math.round(totalDividendNtd).toLocaleString()}`);
-      setTxt('divMonthlyAvgVal', isPrivacyMasked ? 'NT$ •••••' : `NT$${Math.round(totalDividendNtd / 12).toLocaleString()}`);
-      setTxt('divTwTotalVal', isPrivacyMasked ? 'NT$ •••••' : `NT$${Math.round(twDividendNtd).toLocaleString()}`);
-      setTxt('divUsTotalVal', isPrivacyMasked ? 'NT$ •••••' : `NT$${Math.round(usDividendNtd).toLocaleString()}`);
-
       const legTotal = document.getElementById('legPlanTotalOnly');
       if (legTotal) legTotal.innerText = isPrivacyMasked ? '••••' : `${(totalMv / 10000).toFixed(1)}萬`;
 
@@ -3997,8 +3961,15 @@
     function openTxModal(holdingId) {
       const h = holdings.find(item => item.id === holdingId);
       if (!h) return;
+      const isNewHoldingOpen = activeTxHoldingId !== holdingId;
       activeTxHoldingId = holdingId;
       if (!Array.isArray(h.transactions)) h.transactions = [];
+
+      if (isNewHoldingOpen) {
+        collapsedTxYears = new Set();
+        const years = [...new Set(h.transactions.map(t => String(t.date || '').slice(0, 4)).filter(Boolean))].sort((a, b) => b.localeCompare(a));
+        years.slice(1).forEach(yr => collapsedTxYears.add(yr));
+      }
 
       const flag = h.market === 'TW' ? '🇹🇼' : (h.market === 'IB' ? '🌐' : '🇺🇸');
       const titleEl = document.getElementById('txModalTitle');
@@ -4504,10 +4475,35 @@
       });
     }
 
+    function toggleTxYearGroup(year) {
+      const yr = String(year);
+      if (collapsedTxYears.has(yr)) {
+        collapsedTxYears.delete(yr);
+      } else {
+        collapsedTxYears.add(yr);
+      }
+      const h = holdings.find(item => item.id === activeTxHoldingId);
+      if (h) renderTxHistoryList(h);
+    }
+
+    function toggleAllTxYears() {
+      const h = holdings.find(item => item.id === activeTxHoldingId);
+      if (!h || !Array.isArray(h.transactions)) return;
+      const years = [...new Set(h.transactions.map(t => String(t.date || '其他').slice(0, 4) || '其他'))];
+      const anyExpanded = years.some(yr => !collapsedTxYears.has(yr));
+      if (anyExpanded) {
+        years.forEach(yr => collapsedTxYears.add(yr));
+      } else {
+        collapsedTxYears.clear();
+      }
+      renderTxHistoryList(h);
+    }
+
     function renderTxHistoryList(h) {
       const listEl = document.getElementById('txHistoryList');
       const countEl = document.getElementById('txListCount');
       const realizedBadge = document.getElementById('txRealizedTotalBadge');
+      const toggleAllBtn = document.getElementById('btnToggleAllTxYears');
       const txs = Array.isArray(h.transactions) ? h.transactions : [];
 
       if (countEl) countEl.innerText = txs.length;
@@ -4534,6 +4530,7 @@
 
       if (!listEl) return;
       if (txs.length === 0) {
+        if (toggleAllBtn) toggleAllBtn.classList.add('hidden');
         listEl.innerHTML = `
           <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800/80 text-center text-xs text-slate-400">
             尚無歷史交易明細，可於上方表單新增買入、賣出或領息紀錄。
@@ -4545,7 +4542,7 @@
       const curPrice = parseFloat(h.currentPrice) || 0;
       const currSymbol = h.market === 'TW' ? 'NT$' : 'US$';
 
-      listEl.innerHTML = txs.map(t => {
+      const renderSingleTxCard = (t) => {
         const isBuy = t.type === 'BUY';
         const isDiv = t.type === 'DIV';
         const sh = parseFloat(t.shares) || 0;
@@ -4607,6 +4604,40 @@
               <button type="button" onclick="deleteTransaction('${t.id}')" class="w-7 h-7 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition flex items-center justify-center" title="刪除此筆明細">
                 <i class="fa-solid fa-trash-can text-xs"></i>
               </button>
+            </div>
+          </div>
+        `;
+      };
+
+      const groupedByYear = {};
+      txs.forEach(t => {
+        const yr = String(t.date || '其他').slice(0, 4) || '其他';
+        if (!groupedByYear[yr]) groupedByYear[yr] = [];
+        groupedByYear[yr].push(t);
+      });
+      const sortedYears = Object.keys(groupedByYear).sort((a, b) => b.localeCompare(a));
+
+      if (toggleAllBtn) {
+        toggleAllBtn.classList.remove('hidden');
+        const anyExpanded = sortedYears.some(yr => !collapsedTxYears.has(yr));
+        toggleAllBtn.innerText = anyExpanded ? '全部收合' : '全部展開';
+      }
+
+      listEl.innerHTML = sortedYears.map(yr => {
+        const items = groupedByYear[yr];
+        const isCollapsed = collapsedTxYears.has(yr);
+        return `
+          <div class="space-y-1.5">
+            <button type="button" onclick="toggleTxYearGroup('${yr}')" class="w-full px-3 py-2 rounded-xl bg-slate-950 hover:bg-slate-800/80 border border-slate-800 flex items-center justify-between gap-2 text-xs font-bold transition select-none">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid ${isCollapsed ? 'fa-chevron-right' : 'fa-chevron-down'} text-[10px] text-amber-400 w-3 text-center"></i>
+                <span class="font-mono font-black text-white">${yr} 年</span>
+                <span class="text-[11px] font-mono text-cyan-300 font-bold">(${items.length} 筆)</span>
+              </div>
+              <span class="text-[11px] text-slate-400 font-sans">${isCollapsed ? '展開明細' : '收合明細'}</span>
+            </button>
+            <div class="${isCollapsed ? 'hidden' : 'space-y-2 pl-1'}">
+              ${items.map(renderSingleTxCard).join('')}
             </div>
           </div>
         `;
@@ -4817,9 +4848,14 @@
 
       const goalY = getY(activeGoal);
       const goalWanLabel = isPrivacyMasked ? '•••萬' : `${Math.round(activeGoal / 10000)}萬`;
+      const goalBadgeText = `目標 ${goalWanLabel}`;
+      const goalBadgeW = Math.max(66, goalBadgeText.length * 8 + 14);
+      const goalBadgeX = padL + 6;
+      const goalBadgeY = Math.max(4, goalY - 19);
       gridHtml += `
         <line x1="${padL}" y1="${goalY}" x2="${w - padR}" y2="${goalY}" stroke="#10b981" stroke-dasharray="4,4" stroke-width="1.2" opacity="0.7"></line>
-        <text x="${w - padR}" y="${goalY - 4}" text-anchor="end" fill="#34d399" font-size="9" font-weight="bold" font-family="JetBrains Mono">目標 ${goalWanLabel}</text>
+        <rect x="${goalBadgeX}" y="${goalBadgeY}" width="${goalBadgeW}" height="15" rx="4" fill="#060910" fill-opacity="0.9" stroke="#10b981" stroke-opacity="0.45" stroke-width="0.8"></rect>
+        <text x="${goalBadgeX + 6}" y="${goalBadgeY + 11}" text-anchor="start" fill="#34d399" font-size="9" font-weight="bold" font-family="JetBrains Mono">${goalBadgeText}</text>
       `;
 
       const pts = series.map((s, i) => `${getX(i)},${getY(s.total)}`);
