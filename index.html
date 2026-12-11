@@ -294,7 +294,7 @@
 
           <div class="p-2.5 sm:p-3.5 rounded-xl bg-slate-950/80 border border-slate-800">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] sm:text-xs text-white font-bold truncate">🇺🇸 S&P 500</span>
+              <span class="text-[11px] sm:text-xs text-white font-bold truncate">🇺🇸 S&amp;P 500</span>
               <a href="https://www.google.com/finance/quote/.INX:INDEXSP" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300" title="在 Google 財經查看標普500">
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
               </a>
@@ -757,7 +757,7 @@
               個別標的資產佔比排行
             </h3>
             <button type="button" id="btnToggleWeightRanking" class="px-2.5 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 text-[11px] sm:text-xs font-bold transition flex items-center gap-1 shrink-0">
-              <span id="textToggleWeightRanking">展開排行 (19)</span>
+              <span id="textToggleWeightRanking">展開排行 (21)</span>
               <i id="iconToggleWeightRanking" class="fa-solid fa-chevron-down text-[10px]"></i>
             </button>
           </div>
@@ -837,7 +837,7 @@
         <div class="flex items-center justify-between gap-1.5">
           <div class="flex items-center gap-1 p-0.5 bg-slate-950 rounded-lg sm:rounded-xl border border-slate-800 overflow-x-auto no-scrollbar flex-1">
             <button onclick="filterHoldings('ALL')" id="filterBtn-ALL" class="filter-btn px-2 py-1 sm:px-2.5 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-bold bg-emerald-600 text-white transition whitespace-nowrap">
-              全部(<span id="count-ALL">19</span>)
+              全部(<span id="count-ALL">21</span>)
             </button>
             <button onclick="filterHoldings('TW')" id="filterBtn-TW" class="filter-btn px-2 py-1 sm:px-2.5 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-bold text-slate-400 hover:text-white transition whitespace-nowrap">
               🇹🇼台股(<span id="count-TW">11</span>)
@@ -859,10 +859,16 @@
             </button>
           </div>
 
-          <button onclick="openAddHoldingModal()" class="px-2.5 py-1.5 sm:px-3 rounded-lg sm:rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-xs font-bold text-white transition flex items-center gap-1 shadow whitespace-nowrap shrink-0">
-            <i class="fa-solid fa-plus text-[10px]"></i>
-            <span>新增</span>
-          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="openScreenshotImportModal()" class="px-2.5 py-1.5 sm:px-3 rounded-lg sm:rounded-xl bg-gradient-to-r from-cyan-600 to-sky-600 hover:from-cyan-500 hover:to-sky-500 text-xs font-bold text-white transition flex items-center gap-1 shadow whitespace-nowrap shrink-0" title="上傳券商買賣截圖，AI 自動辨識並更新庫存">
+              <i class="fa-solid fa-camera text-[10px]"></i>
+              <span>截圖匯入</span>
+            </button>
+            <button onclick="openAddHoldingModal()" class="px-2.5 py-1.5 sm:px-3 rounded-lg sm:rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-xs font-bold text-white transition flex items-center gap-1 shadow whitespace-nowrap shrink-0">
+              <i class="fa-solid fa-plus text-[10px]"></i>
+              <span>新增</span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -1301,17 +1307,23 @@
               <i class="fa-solid fa-pen-to-square text-cyan-400"></i>
               新增交易紀錄
             </span>
-            <!-- 買入 / 賣出 / 領息三模式切換 -->
-            <div class="grid grid-cols-3 gap-1 p-0.5 rounded-xl bg-slate-900 border border-slate-800 w-48 shrink-0">
-              <button type="button" id="txTypeBtn-BUY" onclick="setTxType('BUY')" class="py-1 rounded-lg text-xs font-black bg-rose-600 text-white shadow transition">
-                ＋買入
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" onclick="openScreenshotImportModal(activeTxHoldingId)" class="px-2 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/35 text-[11px] font-black transition flex items-center gap-1" title="上傳此標的的買賣截圖自動辨識">
+                <i class="fa-solid fa-camera text-[10px]"></i>
+                <span>截圖辨識</span>
               </button>
-              <button type="button" id="txTypeBtn-SELL" onclick="setTxType('SELL')" class="py-1 rounded-lg text-xs font-black text-slate-400 hover:text-white transition">
-                －賣出
-              </button>
-              <button type="button" id="txTypeBtn-DIV" onclick="setTxType('DIV')" class="py-1 rounded-lg text-xs font-black text-slate-400 hover:text-white transition">
-                💰領息
-              </button>
+              <!-- 買入 / 賣出 / 領息三模式切換 -->
+              <div class="grid grid-cols-3 gap-1 p-0.5 rounded-xl bg-slate-900 border border-slate-800 w-44 sm:w-48 shrink-0">
+                <button type="button" id="txTypeBtn-BUY" onclick="setTxType('BUY')" class="py-1 rounded-lg text-xs font-black bg-rose-600 text-white shadow transition">
+                  ＋買入
+                </button>
+                <button type="button" id="txTypeBtn-SELL" onclick="setTxType('SELL')" class="py-1 rounded-lg text-xs font-black text-slate-400 hover:text-white transition">
+                  －賣出
+                </button>
+                <button type="button" id="txTypeBtn-DIV" onclick="setTxType('DIV')" class="py-1 rounded-lg text-xs font-black text-slate-400 hover:text-white transition">
+                  💰領息
+                </button>
+              </div>
             </div>
           </div>
 
@@ -1441,6 +1453,144 @@
         </div>
 
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 4：AI 券商買賣截圖自動辨識匯入 ==================== -->
+  <div id="screenshotImportModal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-4" onclick="if(event.target === this) closeScreenshotImportModal()">
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      
+      <!-- 頂部標題列 -->
+      <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+              <i class="fa-solid fa-wand-magic-sparkles text-cyan-400"></i>
+              AI 買賣截圖自動辨識匯入
+            </h3>
+            <span id="screenshotContextBadge" class="hidden text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/35 font-mono font-bold">
+              預設歸屬：0050
+            </span>
+          </div>
+          <span class="text-[11px] text-slate-400 block mt-0.5">支援台股、美股複委託、IB 盈透成交明細截圖（可多張上傳或直接 Ctrl+V 貼上）</span>
+        </div>
+        <button onclick="closeScreenshotImportModal()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center shrink-0 transition">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <!-- 可捲動內容區 -->
+      <div class="p-4 sm:p-5 space-y-4 overflow-y-auto flex-1">
+        
+        <!-- 上傳 / 拖曳 / 貼上感應區 -->
+        <div id="screenshotDropZone"
+             onclick="document.getElementById('screenshotFileInput').click()"
+             ondragover="event.preventDefault(); this.classList.add('border-cyan-400', 'bg-cyan-950/20');"
+             ondragleave="this.classList.remove('border-cyan-400', 'bg-cyan-950/20');"
+             ondrop="handleScreenshotDrop(event)"
+             class="p-5 sm:p-6 rounded-2xl bg-slate-950/90 border-2 border-dashed border-slate-700 hover:border-cyan-400/80 transition cursor-pointer text-center space-y-2 select-none">
+          <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center mx-auto text-lg">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+          </div>
+          <div class="text-xs sm:text-sm font-black text-white">
+            點擊選擇截圖、拖曳圖片至此，或直接按 <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-[11px] text-cyan-300">Ctrl + V</kbd> 貼上
+          </div>
+          <p class="text-[11px] text-slate-400">
+            自動辨識標的代號、日期（含民國年轉換）、買賣方向、股數、成交單價與手續費
+          </p>
+          <input type="file" id="screenshotFileInput" accept="image/*" multiple onchange="handleScreenshotFileSelect(this.files)" class="hidden">
+        </div>
+
+        <!-- 已選圖片縮圖預覽列 -->
+        <div id="screenshotPreviewWrap" class="hidden space-y-2">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="text-slate-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-images text-cyan-400"></i>
+              已載入截圖 (<span id="screenshotFileCount">0</span> 張)
+            </span>
+            <button type="button" onclick="clearScreenshotFiles()" class="text-[11px] text-slate-400 hover:text-rose-400 transition">
+              清空圖片
+            </button>
+          </div>
+          <div id="screenshotPreviewGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2">
+            <!-- 動態渲染圖片縮圖 -->
+          </div>
+        </div>
+
+        <!-- 交割現金帳戶連動（選填） & 開始辨識按鈕 -->
+        <div class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2 text-xs font-bold min-w-0">
+            <i class="fa-solid fa-wallet text-teal-400 shrink-0"></i>
+            <span class="text-slate-300 shrink-0">交割帳戶連動:</span>
+            <select id="screenshotCashAccountSelect" class="py-1 px-2 rounded-lg bg-slate-900 border border-slate-700 text-xs font-bold text-teal-300 focus:outline-none focus:border-teal-400 min-w-0 flex-1 sm:w-44">
+              <option value="">不連動銀行活存</option>
+              <option value="yuanta">元大銀行 (NTD)</option>
+              <option value="cathay">國泰世華 (NTD)</option>
+              <option value="post">中華郵政 (NTD)</option>
+              <option value="huanan">華南銀行 (NTD)</option>
+              <option value="linebank">LineBank (NTD)</option>
+              <option value="tcb">合作金庫 (NTD)</option>
+              <option value="ib_usd">IB 美金現金 (USD)</option>
+            </select>
+          </div>
+
+          <button type="button" id="btnAnalyzeScreenshots" onclick="analyzeScreenshotsWithGemini()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-sky-600 hover:from-cyan-500 hover:to-sky-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-black shadow-lg flex items-center justify-center gap-1.5 transition shrink-0">
+            <i id="analyzeScreenshotIcon" class="fa-solid fa-sparkles"></i>
+            <span id="analyzeScreenshotBtnText">開始 AI 辨識明細</span>
+          </button>
+        </div>
+
+        <!-- AI 辨識中 Loading 提示框 -->
+        <div id="screenshotLoadingBox" class="hidden p-4 rounded-2xl bg-cyan-950/30 border border-cyan-500/35 flex items-center gap-3 text-xs sm:text-sm">
+          <div class="w-8 h-8 rounded-xl bg-cyan-500/20 flex items-center justify-center text-cyan-300 shrink-0">
+            <i class="fa-solid fa-circle-notch fa-spin text-base"></i>
+          </div>
+          <div class="space-y-0.5">
+            <div class="font-black text-cyan-200">Gemini AI 正在讀取對帳單截圖...</div>
+            <div class="text-[11px] text-slate-400">正在擷取股票代號、成交日期、股數、單價與手續費，請稍候數秒</div>
+          </div>
+        </div>
+
+        <!-- 辨識結果確認與可編輯列表 -->
+        <div id="screenshotResultSection" class="hidden space-y-2.5 pt-2 border-t border-slate-800">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h4 class="text-xs sm:text-sm font-black text-white flex items-center gap-1.5">
+              <i class="fa-solid fa-list-check text-emerald-400"></i>
+              辨識結果確認 (<span id="parsedTxTotalCount">0</span> 筆，已勾選 <span id="parsedTxSelectedCount" class="text-emerald-400">0</span> 筆)
+            </h4>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="toggleAllParsedTxs()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] font-bold transition">
+                全選 / 取消
+              </button>
+              <button type="button" onclick="addEmptyParsedTxRow()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 text-[11px] font-bold transition">
+                ＋ 補一筆
+              </button>
+            </div>
+          </div>
+
+          <div id="screenshotParsedList" class="space-y-2">
+            <!-- 動態渲染可編輯的辨識明細列 -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 底部確認匯入按鈕列 -->
+      <div class="p-3.5 sm:p-4 border-t border-slate-800 bg-slate-950/90 flex items-center justify-between gap-2 shrink-0">
+        <span class="text-[11px] text-slate-400 hidden sm:inline">
+          匯入後將自動重算持股股數、平均成本與已實現損益
+        </span>
+        <div class="flex items-center gap-2 ml-auto">
+          <button type="button" onclick="closeScreenshotImportModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs sm:text-sm font-bold transition">
+            取消
+          </button>
+          <button type="button" id="btnConfirmScreenshotImport" onclick="confirmBatchScreenshotImport()" disabled class="px-4 sm:px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-black shadow-lg transition flex items-center gap-1.5">
+            <i class="fa-solid fa-check"></i>
+            <span>確認匯入並更新庫存</span>
+          </button>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -2706,7 +2856,7 @@
 
     /* 4. 純投資時間加權報酬率（TWR）序列計算引擎（自動排除外部資金流入干擾） */
     function computeTwrSeries(liveEquityMv, liveTotalCost, liveRealizedTotalNtd) {
-      const points = historyMonthlyData.map((d, idx) => ({
+      const points = historyMonthlyData.map((d) => ({
         label: d.date.replace(/^20\d{2}\//, ''),
         equity: (Number(d.tw) || 0) + (Number(d.us) || 0) + (Number(d.ib) || 0),
         cost: Number(d.principal) || 0,
@@ -5415,6 +5565,678 @@
         }
       };
       reader.readAsText(file);
+    }
+
+    /* 12B. AI 券商買賣截圖自動辨識與批次匯入引擎 */
+    let screenshotFiles = [];
+    let parsedScreenshotTxs = [];
+    let screenshotContextHoldingId = null;
+    let batchImportBackup = null;
+
+    function openScreenshotImportModal(contextHoldingId = null) {
+      screenshotContextHoldingId = contextHoldingId || null;
+      screenshotFiles = [];
+      parsedScreenshotTxs = [];
+
+      const fileInp = document.getElementById('screenshotFileInput');
+      if (fileInp) fileInp.value = '';
+      const cashSel = document.getElementById('screenshotCashAccountSelect');
+      if (cashSel) cashSel.value = '';
+      const loadingBox = document.getElementById('screenshotLoadingBox');
+      if (loadingBox) loadingBox.classList.add('hidden');
+      const resultSec = document.getElementById('screenshotResultSection');
+      if (resultSec) resultSec.classList.add('hidden');
+      const confirmBtn = document.getElementById('btnConfirmScreenshotImport');
+      if (confirmBtn) confirmBtn.disabled = true;
+
+      const ctxBadge = document.getElementById('screenshotContextBadge');
+      if (ctxBadge) {
+        if (screenshotContextHoldingId) {
+          const h = holdings.find(item => item.id === screenshotContextHoldingId);
+          if (h) {
+            ctxBadge.innerText = `預設歸屬：${h.symbol} ${h.name}`;
+            ctxBadge.classList.remove('hidden');
+          } else {
+            ctxBadge.classList.add('hidden');
+          }
+        } else {
+          ctxBadge.classList.add('hidden');
+        }
+      }
+
+      renderScreenshotPreviews();
+      const modal = document.getElementById('screenshotImportModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeScreenshotImportModal() {
+      const modal = document.getElementById('screenshotImportModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function handleScreenshotDrop(event) {
+      event.preventDefault();
+      const dz = document.getElementById('screenshotDropZone');
+      if (dz) dz.classList.remove('border-cyan-400', 'bg-cyan-950/20');
+      if (event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files.length > 0) {
+        handleScreenshotFileSelect(event.dataTransfer.files);
+      }
+    }
+
+    function handleScreenshotFileSelect(fileList) {
+      if (!fileList || fileList.length === 0) return;
+      const incoming = Array.from(fileList).filter(f => f && f.type && f.type.startsWith('image/'));
+      if (incoming.length === 0) {
+        showToast('⚠️ 請選擇圖片格式的截圖檔案');
+        return;
+      }
+      incoming.forEach(file => {
+        const previewUrl = URL.createObjectURL(file);
+        screenshotFiles.push({ file, previewUrl });
+      });
+      renderScreenshotPreviews();
+      showToast(`🖼️ 已載入 ${incoming.length} 張截圖，點擊「開始 AI 辨識明細」即可解析`);
+    }
+
+    function removeScreenshotFile(idx) {
+      const removed = screenshotFiles[idx];
+      if (removed && removed.previewUrl) URL.revokeObjectURL(removed.previewUrl);
+      screenshotFiles.splice(idx, 1);
+      renderScreenshotPreviews();
+    }
+
+    function clearScreenshotFiles() {
+      screenshotFiles.forEach(item => {
+        if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+      });
+      screenshotFiles = [];
+      renderScreenshotPreviews();
+    }
+
+    function renderScreenshotPreviews() {
+      const wrap = document.getElementById('screenshotPreviewWrap');
+      const grid = document.getElementById('screenshotPreviewGrid');
+      const cntEl = document.getElementById('screenshotFileCount');
+      if (!wrap || !grid) return;
+
+      if (cntEl) cntEl.innerText = screenshotFiles.length;
+      if (screenshotFiles.length === 0) {
+        wrap.classList.add('hidden');
+        grid.innerHTML = '';
+        return;
+      }
+
+      wrap.classList.remove('hidden');
+      grid.innerHTML = screenshotFiles.map((item, idx) => `
+        <div class="relative group rounded-xl overflow-hidden bg-slate-950 border border-slate-800 aspect-[4/3]">
+          <img src="${item.previewUrl}" alt="截圖預覽 ${idx + 1}" class="w-full h-full object-cover">
+          <button type="button" onclick="removeScreenshotFile(${idx})" class="absolute top-1 right-1 w-6 h-6 rounded-lg bg-slate-950/85 text-slate-300 hover:text-rose-400 flex items-center justify-center border border-slate-700 transition" title="移除此張截圖">
+            <i class="fa-solid fa-xmark text-xs"></i>
+          </button>
+          <span class="absolute bottom-1 left-1 px-1.5 py-0.2 rounded bg-slate-950/80 text-[10px] font-mono text-slate-300">
+            #${idx + 1}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    document.addEventListener('paste', (e) => {
+      const modal = document.getElementById('screenshotImportModal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      const items = e.clipboardData && e.clipboardData.items ? Array.from(e.clipboardData.items) : [];
+      const imageFiles = items
+        .filter(item => item.type && item.type.startsWith('image/'))
+        .map(item => item.getAsFile())
+        .filter(Boolean);
+      if (imageFiles.length > 0) {
+        e.preventDefault();
+        handleScreenshotFileSelect(imageFiles);
+      }
+    });
+
+    function fileToInlineImagePart(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 1800;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+            const base64Data = dataUrl.split(',')[1];
+            resolve({
+              inlineData: {
+                mimeType: 'image/jpeg',
+                data: base64Data
+              }
+            });
+          };
+          img.onerror = () => {
+            const rawDataUrl = String(e.target.result || '');
+            resolve({
+              inlineData: {
+                mimeType: file.type || 'image/png',
+                data: rawDataUrl.split(',')[1] || ''
+              }
+            });
+          };
+          img.src = String(e.target.result || '');
+        };
+        reader.onerror = () => reject(new Error('讀取圖片失敗'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function fetchWithExponentialBackoff(url, options, maxRetries = 4) {
+      let delay = 1000;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        const response = await fetch(url, options);
+        if (response.ok) return response;
+        if (attempt === maxRetries || (response.status !== 429 && response.status < 500)) {
+          throw new Error(`API 請求失敗 (${response.status})`);
+        }
+        await new Promise(res => setTimeout(res, delay));
+        delay *= 2;
+      }
+    }
+
+    function normalizeRocOrIsoDate(rawDate) {
+      const str = String(rawDate || '').trim().replace(/\./g, '/').replace(/-/g, '/');
+      const m = str.match(/^(\d{2,4})\/(\d{1,2})\/(\d{1,2})$/);
+      if (m) {
+        let yr = parseInt(m[1], 10);
+        if (yr < 1911) yr += 1911;
+        const mm = String(parseInt(m[2], 10)).padStart(2, '0');
+        const dd = String(parseInt(m[3], 10)).padStart(2, '0');
+        return `${yr}-${mm}-${dd}`;
+      }
+      return new Date().toISOString().split('T')[0];
+    }
+
+    function isDuplicateTransaction(symbol, date, type, shares) {
+      const sym = String(symbol || '').trim().toUpperCase();
+      const targetH = holdings.find(h => String(h.symbol || '').trim().toUpperCase() === sym);
+      if (!targetH || !Array.isArray(targetH.transactions)) return false;
+      return targetH.transactions.some(t =>
+        t &&
+        t.type === type &&
+        String(t.date || '') === String(date || '') &&
+        Math.abs((parseFloat(t.shares) || 0) - (parseFloat(shares) || 0)) < 0.0001
+      );
+    }
+
+    async function analyzeScreenshotsWithGemini() {
+      if (screenshotFiles.length === 0) {
+        showToast('⚠️ 請先選擇或貼上至少一張買賣截圖');
+        return;
+      }
+
+      const btn = document.getElementById('btnAnalyzeScreenshots');
+      const loadingBox = document.getElementById('screenshotLoadingBox');
+      if (btn) btn.disabled = true;
+      if (loadingBox) loadingBox.classList.remove('hidden');
+
+      try {
+        const imageParts = await Promise.all(screenshotFiles.map(item => fileToInlineImagePart(item.file)));
+        const existingSymbolsHint = holdings.map(h => `${h.symbol}(${h.name},${h.market})`).join('、');
+        const contextHolding = screenshotContextHoldingId
+          ? holdings.find(item => item.id === screenshotContextHoldingId)
+          : null;
+        const contextInstruction = contextHolding
+          ? `使用者目前正在「${contextHolding.symbol} ${contextHolding.name} (${contextHolding.market})」的明細視窗中上傳截圖，若截圖未重複標示股票代號，請預設歸屬於 ${contextHolding.symbol}。`
+          : '';
+
+        const promptText = `你是一位精準的台灣與美股券商對帳單解析助手。請仔細辨識圖片中的所有股票交易/交割/定期定額/配息明細，並輸出 JSON 陣列。
+規則如下：
+1. 若截圖只有顯示中文股票名稱（例如「元大台灣50」或「台積電」），請務必對應成正確股票代號（如 0050、2330）。現有庫存參考清單：${existingSymbolsHint}。
+2. ${contextInstruction}
+3. 日期必須轉換為西元 YYYY-MM-DD 格式。若截圖為台灣民國年（例如 115/12/11 或 114/08/20），請加上 1911 轉成西元年（2026-12-11、2025-08-20）。
+4. 交易類型 type：買進/現股買/零股買/定期定額買入一律填 "BUY"；賣出/現股賣/零股賣填 "SELL"；現金股利/配息填 "DIV"。
+5. 股數 shares：請輸出實際「股數」（若截圖寫 1 張請換算為 1000 股；零股與美股碎股請保留精確小數）。
+6. 手續費與稅金 fee：請填入該筆交易的總手續費與證交稅加總（原幣別），若截圖未顯示則填 0。
+7. 忽略表頭、合計列或無關廣告文字，只回傳真實明細列。`;
+
+        const payload = {
+          contents: [
+            {
+              role: 'user',
+              parts: [{ text: promptText }, ...imageParts]
+            }
+          ],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: 'ARRAY',
+              items: {
+                type: 'OBJECT',
+                properties: {
+                  symbol: { type: 'STRING' },
+                  name: { type: 'STRING' },
+                  market: { type: 'STRING' },
+                  category: { type: 'STRING' },
+                  type: { type: 'STRING' },
+                  date: { type: 'STRING' },
+                  shares: { type: 'NUMBER' },
+                  price: { type: 'NUMBER' },
+                  fee: { type: 'NUMBER' },
+                  note: { type: 'STRING' }
+                },
+                required: ['symbol', 'name', 'market', 'category', 'type', 'date', 'shares', 'price', 'fee', 'note']
+              }
+            }
+          }
+        };
+
+        const apiKey = '';
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const response = await fetchWithExponentialBackoff(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+        const rawJsonText = result?.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
+        const items = JSON.parse(rawJsonText);
+
+        if (!Array.isArray(items) || items.length === 0) {
+          showToast('⚠️ 未在截圖中偵測到明確的交易明細，請確認圖片清晰度');
+          return;
+        }
+
+        parsedScreenshotTxs = items.map((raw, idx) => {
+          let sym = String(raw.symbol || '').trim().toUpperCase();
+          if (!sym && contextHolding) sym = contextHolding.symbol;
+
+          const existingH = holdings.find(h => String(h.symbol || '').trim().toUpperCase() === sym);
+          const dbInfo = STOCK_DATABASE[sym];
+
+          const resolvedMarket = existingH
+            ? existingH.market
+            : (dbInfo ? dbInfo.market : (['TW', 'US', 'IB'].includes(String(raw.market || '').toUpperCase()) ? String(raw.market).toUpperCase() : (/^\d/.test(sym) ? 'TW' : 'US')));
+          const resolvedCategory = existingH
+            ? existingH.category
+            : (dbInfo ? dbInfo.category : (String(raw.category || '').toUpperCase() === 'ETF' ? 'ETF' : 'STOCK'));
+          const resolvedName = existingH
+            ? existingH.name
+            : (dbInfo ? dbInfo.name : (String(raw.name || '').trim() || sym));
+
+          const txType = ['BUY', 'SELL', 'DIV'].includes(String(raw.type || '').toUpperCase())
+            ? String(raw.type).toUpperCase()
+            : 'BUY';
+          const cleanDate = normalizeRocOrIsoDate(raw.date);
+          const cleanShares = Math.max(0, parseFloat(raw.shares) || 0);
+          const cleanPrice = Math.max(0, parseFloat(raw.price) || 0);
+          const cleanFee = Math.max(0, parseFloat(raw.fee) || 0);
+          const dup = isDuplicateTransaction(sym, cleanDate, txType, cleanShares);
+
+          return {
+            uid: `parsed-${Date.now()}-${idx}`,
+            checked: !dup,
+            isDuplicate: dup,
+            type: txType,
+            symbol: sym,
+            name: resolvedName,
+            market: resolvedMarket,
+            category: resolvedCategory,
+            date: cleanDate,
+            shares: cleanShares,
+            price: cleanPrice,
+            fee: cleanFee,
+            note: String(raw.note || '').trim() || '截圖辨識匯入'
+          };
+        });
+
+        renderParsedScreenshotList();
+        const resultSec = document.getElementById('screenshotResultSection');
+        if (resultSec) resultSec.classList.remove('hidden');
+        showToast(`✨ 成功辨識出 ${parsedScreenshotTxs.length} 筆交易明細，請確認後匯入`);
+      } catch (err) {
+        showToast(`❌ 截圖辨識失敗: ${err.message}`);
+      } finally {
+        if (btn) btn.disabled = false;
+        if (loadingBox) loadingBox.classList.add('hidden');
+      }
+    }
+
+    function renderParsedScreenshotList() {
+      const listEl = document.getElementById('screenshotParsedList');
+      const totalCntEl = document.getElementById('parsedTxTotalCount');
+      const selCntEl = document.getElementById('parsedTxSelectedCount');
+      const confirmBtn = document.getElementById('btnConfirmScreenshotImport');
+
+      const selectedCount = parsedScreenshotTxs.filter(item => item.checked).length;
+      if (totalCntEl) totalCntEl.innerText = parsedScreenshotTxs.length;
+      if (selCntEl) selCntEl.innerText = selectedCount;
+      if (confirmBtn) confirmBtn.disabled = selectedCount === 0;
+
+      if (!listEl) return;
+      if (parsedScreenshotTxs.length === 0) {
+        listEl.innerHTML = `<div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 text-center text-xs text-slate-400">尚無待匯入明細</div>`;
+        return;
+      }
+
+      listEl.innerHTML = parsedScreenshotTxs.map((item, idx) => {
+        const isExisting = holdings.some(h => String(h.symbol || '').trim().toUpperCase() === item.symbol);
+        const gross = item.type === 'DIV' ? item.price : (item.shares * item.price);
+        const totalNative = item.type === 'BUY' ? (gross + item.fee) : Math.max(0, gross - item.fee);
+        const currPrefix = item.market === 'TW' ? 'NT$' : 'US$';
+
+        return `
+          <div class="p-2.5 sm:p-3 rounded-2xl bg-slate-950/90 border ${item.checked ? 'border-slate-700' : 'border-slate-800/60 opacity-60'} space-y-2 transition">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2">
+                <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="updateParsedTxItem(${idx}, 'checked', this.checked)" class="w-4 h-4 accent-emerald-400 rounded cursor-pointer">
+                <select onchange="updateParsedTxItem(${idx}, 'type', this.value)" class="py-0.5 px-1.5 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-black ${item.type === 'BUY' ? 'text-rose-400' : (item.type === 'SELL' ? 'text-emerald-400' : 'text-amber-300')}">
+                  <option value="BUY" ${item.type === 'BUY' ? 'selected' : ''}>＋買入</option>
+                  <option value="SELL" ${item.type === 'SELL' ? 'selected' : ''}>－賣出</option>
+                  <option value="DIV" ${item.type === 'DIV' ? 'selected' : ''}>💰領息</option>
+                </select>
+                <span class="text-[10px] px-1.5 py-0.5 rounded font-mono font-bold ${isExisting ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30' : 'bg-amber-500/15 text-amber-300 border border-amber-500/30'}">
+                  ${isExisting ? '併入現有庫存' : '自動建立新標的'}
+                </span>
+                ${item.isDuplicate ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/35 font-bold">⚠️ 疑似重複</span>` : ''}
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-mono font-black text-white">
+                  ${currPrefix}${item.market === 'TW' ? Math.round(totalNative).toLocaleString() : totalNative.toFixed(2)}
+                </span>
+                <button type="button" onclick="removeParsedTxRow(${idx})" class="w-6 h-6 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 flex items-center justify-center transition" title="移除此列">
+                  <i class="fa-solid fa-trash-can text-[11px]"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-6 gap-1.5 text-xs font-mono">
+              <div>
+                <label class="text-[10px] text-slate-400 font-sans block">代號</label>
+                <input type="text" value="${item.symbol}" onchange="updateParsedTxItem(${idx}, 'symbol', this.value)" class="w-full py-1 px-2 rounded-lg bg-slate-900 border border-slate-700 text-white font-bold uppercase text-xs">
+              </div>
+              <div>
+                <label class="text-[10px] text-slate-400 font-sans block">名稱</label>
+                <input type="text" value="${item.name}" onchange="updateParsedTxItem(${idx}, 'name', this.value)" class="w-full py-1 px-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 font-sans text-xs">
+              </div>
+              <div>
+                <label class="text-[10px] text-slate-400 font-sans block">日期</label>
+                <input type="date" value="${item.date}" onchange="updateParsedTxItem(${idx}, 'date', this.value)" class="w-full py-1 px-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs">
+              </div>
+              <div>
+                <label class="text-[10px] text-slate-400 font-sans block">股數</label>
+                <input type="number" step="any" inputmode="decimal" value="${item.shares}" onchange="updateParsedTxItem(${idx}, 'shares', this.value)" class="w-full py-1 px-2 rounded-lg bg-slate-900 border border-slate-700 text-white font-bold text-xs">
+              </div>
+              <div>
+                <label class="text-[10px] text-slate-400 font-sans block">${item.type === 'DIV' ? '股息金額' : '成交單價'}</label>
+                <input type="number" step="any" inputmode="decimal" value="${item.price}" onchange="updateParsedTxItem(${idx}, 'price', this.value)" class="w-full py-1 px-2 rounded-lg bg-slate-900 border border-slate-700 text-cyan-300 font-bold text-xs">
+              </div>
+              <div>
+                <label class="text-[10px] text-slate-400 font-sans block">手續費/稅</label>
+                <input type="number" step="any" inputmode="decimal" value="${item.fee}" onchange="updateParsedTxItem(${idx}, 'fee', this.value)" class="w-full py-1 px-2 rounded-lg bg-slate-900 border border-slate-700 text-amber-300 font-bold text-xs">
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateParsedTxItem(idx, field, val) {
+      const item = parsedScreenshotTxs[idx];
+      if (!item) return;
+      if (field === 'checked') {
+        item.checked = Boolean(val);
+      } else if (field === 'symbol') {
+        const sym = String(val || '').trim().toUpperCase();
+        item.symbol = sym;
+        const existingH = holdings.find(h => String(h.symbol || '').trim().toUpperCase() === sym);
+        const dbInfo = STOCK_DATABASE[sym];
+        if (existingH) {
+          item.name = existingH.name;
+          item.market = existingH.market;
+          item.category = existingH.category;
+        } else if (dbInfo) {
+          item.name = dbInfo.name;
+          item.market = dbInfo.market;
+          item.category = dbInfo.category;
+        }
+      } else if (field === 'shares' || field === 'price' || field === 'fee') {
+        item[field] = Math.max(0, parseFloat(val) || 0);
+      } else {
+        item[field] = val;
+      }
+      item.isDuplicate = isDuplicateTransaction(item.symbol, item.date, item.type, item.shares);
+      renderParsedScreenshotList();
+    }
+
+    function removeParsedTxRow(idx) {
+      parsedScreenshotTxs.splice(idx, 1);
+      renderParsedScreenshotList();
+    }
+
+    function toggleAllParsedTxs() {
+      const anyUnchecked = parsedScreenshotTxs.some(item => !item.checked);
+      parsedScreenshotTxs.forEach(item => { item.checked = anyUnchecked; });
+      renderParsedScreenshotList();
+    }
+
+    function addEmptyParsedTxRow() {
+      const contextH = screenshotContextHoldingId
+        ? holdings.find(item => item.id === screenshotContextHoldingId)
+        : null;
+      parsedScreenshotTxs.push({
+        uid: `parsed-manual-${Date.now()}`,
+        checked: true,
+        isDuplicate: false,
+        type: 'BUY',
+        symbol: contextH ? contextH.symbol : '0050',
+        name: contextH ? contextH.name : '元大台灣50',
+        market: contextH ? contextH.market : 'TW',
+        category: contextH ? contextH.category : 'ETF',
+        date: new Date().toISOString().split('T')[0],
+        shares: 0,
+        price: contextH ? (parseFloat(contextH.currentPrice) || 0) : 0,
+        fee: 0,
+        note: '手動補登'
+      });
+      const resultSec = document.getElementById('screenshotResultSection');
+      if (resultSec) resultSec.classList.remove('hidden');
+      renderParsedScreenshotList();
+    }
+
+    function confirmBatchScreenshotImport() {
+      const selectedItems = parsedScreenshotTxs.filter(item =>
+        item.checked && item.symbol && (item.type === 'DIV' ? item.price > 0 : item.shares > 0)
+      );
+      if (selectedItems.length === 0) {
+        showToast('⚠️ 請至少勾選一筆有效的交易明細');
+        return;
+      }
+
+      batchImportBackup = {
+        holdings: JSON.parse(JSON.stringify(holdings)),
+        bankDeposits: JSON.parse(JSON.stringify(bankDeposits))
+      };
+
+      const cashAccount = (document.getElementById('screenshotCashAccountSelect') || {}).value || '';
+
+      // 依日期由舊到新依序套用，確保平均成本與賣出實現損益計算精準
+      const chronological = [...selectedItems].sort((a, b) => String(a.date).localeCompare(String(b.date)));
+
+      chronological.forEach((item, seqIdx) => {
+        const sym = String(item.symbol || '').trim().toUpperCase();
+        let h = holdings.find(existing => String(existing.symbol || '').trim().toUpperCase() === sym);
+
+        if (!h) {
+          const dbInfo = STOCK_DATABASE[sym];
+          const mkt = dbInfo ? dbInfo.market : item.market;
+          const cat = dbInfo ? dbInfo.category : item.category;
+          const curPr = (dbInfo && dbInfo.price > 0) ? dbInfo.price : item.price;
+          h = {
+            id: `${mkt.toLowerCase()}-${sym.toLowerCase()}-${Date.now()}-${seqIdx}`,
+            market: mkt,
+            symbol: sym,
+            name: item.name || (dbInfo ? dbInfo.name : sym),
+            category: cat,
+            shares: 0,
+            exactTotalCost: 0,
+            avgPrice: 0,
+            currentPrice: curPr,
+            link: getGoogleFinanceUrl(sym, mkt),
+            transactions: []
+          };
+          holdings.push(h);
+        }
+
+        if (!Array.isArray(h.transactions)) h.transactions = [];
+
+        if (item.type === 'DIV') {
+          const divAmt = item.price;
+          let cashDelta = 0;
+          if (cashAccount) {
+            cashDelta = computeCashSyncDelta(h.market, cashAccount, divAmt);
+            const curBal = parseFloat(bankDeposits[cashAccount]) || 0;
+            const updatedBal = curBal + cashDelta;
+            bankDeposits[cashAccount] = cashAccount === 'ib_usd'
+              ? Number(updatedBal.toFixed(2))
+              : Math.round(updatedBal);
+          }
+          h.transactions.unshift({
+            id: `tx-img-${Date.now()}-${seqIdx}`,
+            type: 'DIV',
+            date: item.date,
+            shares: 0,
+            price: 0,
+            amount: Number(divAmt.toFixed(2)),
+            note: item.note || '截圖辨識股息',
+            applied: true,
+            realizedPnl: Number(divAmt.toFixed(2)),
+            overflowPnl: Number(divAmt.toFixed(2)),
+            cashAccount: cashAccount || '',
+            cashDelta: cashDelta || 0
+          });
+          return;
+        }
+
+        const sh = item.shares;
+        const pr = item.price;
+        const fee = item.fee;
+        const oldShares = parseFloat(h.shares) || 0;
+        const oldCost = getHoldingNativeCost(h);
+        const oldAvg = oldShares > 0 ? (oldCost / oldShares) : (parseFloat(h.avgPrice) || 0);
+        const refBuyAvg = getReferenceBuyAvg(h, oldAvg);
+
+        const grossAmount = sh * pr;
+        const settlementAmount = item.type === 'BUY'
+          ? (grossAmount + fee)
+          : Math.max(0, grossAmount - fee);
+
+        let newShares = oldShares;
+        let newCost = oldCost;
+        let newAvg = oldAvg;
+        let realizedPnl = null;
+        let overflowPnl = 0;
+
+        if (item.type === 'BUY') {
+          newShares = oldShares + sh;
+          newCost = oldCost + settlementAmount;
+          newAvg = newShares > 0 ? (newCost / newShares) : 0;
+        } else {
+          const actualSellSh = Math.min(oldShares, sh);
+          newShares = Math.max(0, oldShares - actualSellSh);
+          realizedPnl = (pr - refBuyAvg) * actualSellSh - fee;
+          const rawRemainingCost = oldCost - settlementAmount;
+          if (newShares === 0) {
+            overflowPnl = settlementAmount - oldCost;
+            newCost = 0;
+          } else if (rawRemainingCost < 0) {
+            overflowPnl = -rawRemainingCost;
+            newCost = 0;
+          } else {
+            overflowPnl = 0;
+            newCost = rawRemainingCost;
+          }
+          newAvg = newShares > 0 ? (newCost / newShares) : 0;
+        }
+
+        h.shares = Number(newShares.toFixed(6));
+        h.exactTotalCost = Number(newCost.toFixed(4));
+        h.avgPrice = Number(newAvg.toFixed(2));
+        if ((parseFloat(h.currentPrice) || 0) <= 0 && pr > 0) {
+          h.currentPrice = pr;
+        }
+
+        let cashDelta = 0;
+        if (cashAccount) {
+          cashDelta = computeCashSyncDelta(h.market, cashAccount, settlementAmount);
+          const curBal = parseFloat(bankDeposits[cashAccount]) || 0;
+          const updatedBal = item.type === 'BUY' ? (curBal - cashDelta) : (curBal + cashDelta);
+          bankDeposits[cashAccount] = cashAccount === 'ib_usd'
+            ? Number(updatedBal.toFixed(2))
+            : Math.round(updatedBal);
+        }
+
+        h.transactions.unshift({
+          id: `tx-img-${Date.now()}-${seqIdx}`,
+          type: item.type,
+          date: item.date,
+          shares: sh,
+          price: pr,
+          fee: Number(fee.toFixed(2)),
+          note: item.note || '截圖辨識匯入',
+          applied: true,
+          oldAvg: Number(oldAvg.toFixed(2)),
+          newAvg: Number(newAvg.toFixed(2)),
+          refBuyAvg: Number(refBuyAvg.toFixed(4)),
+          realizedPnl: realizedPnl !== null ? Number(realizedPnl.toFixed(2)) : null,
+          overflowPnl: overflowPnl !== 0 ? Number(overflowPnl.toFixed(2)) : 0,
+          cashAccount: cashAccount || '',
+          cashDelta: cashDelta || 0
+        });
+
+        h.transactions.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      });
+
+      saveHoldingsState();
+      if (cashAccount) {
+        saveBankDepositsState();
+        applyPrivacyToInputs();
+      }
+      recalculateAll(false);
+
+      const reopenId = screenshotContextHoldingId;
+      closeScreenshotImportModal();
+      if (reopenId && activeTxHoldingId === reopenId) {
+        openTxModal(reopenId);
+      }
+
+      showToast(`🎉 已成功匯入 ${selectedItems.length} 筆明細並自動更新庫存與均價！`, () => {
+        if (!batchImportBackup) return;
+        holdings = batchImportBackup.holdings;
+        bankDeposits = batchImportBackup.bankDeposits;
+        batchImportBackup = null;
+        saveHoldingsState();
+        saveBankDepositsState();
+        applyPrivacyToInputs();
+        recalculateAll(false);
+        if (reopenId && activeTxHoldingId === reopenId) {
+          openTxModal(reopenId);
+        }
+        showToast('↩️ 已復原本次截圖匯入的所有變更');
+      });
     }
 
     /* 13. 底部導航切換、左右滑動手勢與 Toast 通知 */
