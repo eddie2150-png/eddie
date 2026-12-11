@@ -1227,6 +1227,29 @@
         </div>
       </div>
 
+      <!-- Gemini API Key 設定（供 GitHub Pages 獨立網址使用 AI 截圖辨識） -->
+      <div class="pt-2 border-t border-slate-800 space-y-2 text-xs font-bold">
+        <div class="flex items-center justify-between gap-2">
+          <label class="text-white flex items-center gap-1.5">
+            <i class="fa-solid fa-key text-cyan-400"></i>
+            Gemini API Key (AI 截圖辨識專用):
+          </label>
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-[11px] text-cyan-400 hover:text-cyan-300 underline shrink-0">
+            免費取得 Key ↗
+          </a>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="password" id="geminiApiKeyInput" oninput="handleGeminiKeyInputLive(this.value)" placeholder="貼上 AIzaSy... 開頭的免費金鑰" class="flex-1 py-2 px-3 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-xs focus:outline-none focus:border-cyan-400">
+          <button type="button" onclick="saveGeminiKeyExplicitly()" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 font-black transition shrink-0">
+            💾 儲存
+          </button>
+        </div>
+        <div class="flex items-center justify-between text-[11px] text-slate-400 font-normal">
+          <span>僅儲存於您的手機/電腦本機瀏覽器中</span>
+          <span id="geminiKeySavedStatus" class="hidden text-emerald-400 font-mono font-bold">✓ 已設定金鑰</span>
+        </div>
+      </div>
+
       <!-- 手機一鍵綁定連結 & 本機離線 JSON 備份 -->
       <div class="pt-2 border-t border-slate-800 space-y-2.5">
         <button onclick="copyMobileMagicLink()" class="w-full py-2.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 text-xs sm:text-sm font-black flex items-center justify-center gap-2 transition">
@@ -1280,208 +1303,25 @@
       <!-- 可捲動內容區 -->
       <div class="p-4 sm:p-5 space-y-4 overflow-y-auto flex-1">
         
-        <!-- 當前庫存摘要列 -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-3 rounded-2xl bg-slate-950/90 border border-slate-800 text-center font-mono">
-          <div>
-            <span class="text-[10px] text-slate-400 font-sans block">目前持有股數</span>
-            <span id="txSummaryShares" class="text-sm sm:text-base font-black text-white block mt-0.5">2,916</span>
-          </div>
-          <div>
-            <span class="text-[10px] text-slate-400 font-sans block">持有成本 (<span id="txSummaryCurr0">TWD</span>)</span>
-            <span id="txSummaryCost" class="text-sm sm:text-base font-black text-amber-300 block mt-0.5">232,580</span>
-          </div>
-          <div>
-            <span class="text-[10px] text-slate-400 font-sans block">均價 (成本÷股數)</span>
-            <span id="txSummaryAvg" class="text-sm sm:text-base font-black text-white block mt-0.5">79.76</span>
-          </div>
-          <div>
-            <span class="text-[10px] text-slate-400 font-sans block">目前市價 (<span id="txSummaryCurr2">TWD</span>)</span>
-            <span id="txSummaryCur" class="text-sm sm:text-base font-black text-cyan-300 block mt-0.5">90.30</span>
-          </div>
-        </div>
-
-        <!-- 新增買入 / 賣出 / 領息紀錄表單 -->
-        <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-3">
+        <!-- 獨立部署 Gemini API Key 快速設定提示列 -->
+        <div id="screenshotApiKeyBar" class="p-3 rounded-2xl bg-amber-950/35 border border-amber-500/40 space-y-2 text-xs">
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="text-xs sm:text-sm font-black text-white flex items-center gap-1.5">
-              <i class="fa-solid fa-pen-to-square text-cyan-400"></i>
-              新增交易紀錄
+            <span class="font-black text-amber-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-key"></i>
+              GitHub Pages 獨立網址請先貼上 Gemini API Key
             </span>
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <button type="button" onclick="openScreenshotImportModal(activeTxHoldingId)" class="px-2 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/35 text-[11px] font-black transition flex items-center gap-1" title="上傳此標的的買賣截圖自動辨識">
-                <i class="fa-solid fa-camera text-[10px]"></i>
-                <span>截圖辨識</span>
-              </button>
-              <!-- 買入 / 賣出 / 領息三模式切換 -->
-              <div class="grid grid-cols-3 gap-1 p-0.5 rounded-xl bg-slate-900 border border-slate-800 w-44 sm:w-48 shrink-0">
-                <button type="button" id="txTypeBtn-BUY" onclick="setTxType('BUY')" class="py-1 rounded-lg text-xs font-black bg-rose-600 text-white shadow transition">
-                  ＋買入
-                </button>
-                <button type="button" id="txTypeBtn-SELL" onclick="setTxType('SELL')" class="py-1 rounded-lg text-xs font-black text-slate-400 hover:text-white transition">
-                  －賣出
-                </button>
-                <button type="button" id="txTypeBtn-DIV" onclick="setTxType('DIV')" class="py-1 rounded-lg text-xs font-black text-slate-400 hover:text-white transition">
-                  💰領息
-                </button>
-              </div>
-            </div>
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-cyan-300 hover:text-cyan-200 underline">
+              前往 Google AI Studio 免費申請 ↗
+            </a>
           </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-bold">
-            <div class="col-span-2 sm:col-span-1 min-w-0">
-              <label id="txDateLabel" class="text-slate-300 block mb-1 text-[11px]">成交日期</label>
-              <input type="date" id="txInputDate" class="w-full min-w-0 py-1.5 px-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-mono text-xs focus:outline-none focus:border-cyan-400">
-            </div>
-            <div id="txSharesFieldWrap" class="min-w-0">
-              <label class="text-slate-300 block mb-1 text-[11px]">成交股數</label>
-              <input type="number" step="any" inputmode="decimal" id="txInputShares" oninput="updateTxPreview()" placeholder="例如 50" class="w-full min-w-0 py-1.5 px-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-mono text-xs focus:outline-none focus:border-cyan-400">
-            </div>
-            <div id="txPriceFieldWrap" class="min-w-0">
-              <label class="text-slate-300 block mb-1 text-[11px]">成交單價</label>
-              <input type="number" step="any" inputmode="decimal" id="txInputPrice" oninput="updateTxPreview()" placeholder="成交價" class="w-full min-w-0 py-1.5 px-2.5 rounded-xl bg-slate-900 border border-slate-700 text-cyan-300 font-mono font-bold text-xs focus:outline-none focus:border-cyan-400">
-            </div>
-            <!-- 領息專用金額欄位 -->
-            <div id="txDivAmountFieldWrap" class="hidden col-span-2 min-w-0">
-              <label class="text-amber-300 block mb-1 text-[11px]">實領現金股息 (<span id="txDivCurrLabel">TWD</span>)</label>
-              <input type="number" step="any" inputmode="decimal" id="txInputDivAmount" oninput="updateTxPreview()" placeholder="輸入入帳現金股息金額" class="w-full min-w-0 py-1.5 px-2.5 rounded-xl bg-slate-900 border border-amber-500/40 text-amber-300 font-mono font-bold text-xs focus:outline-none focus:border-amber-400">
-            </div>
-          </div>
-
-          <!-- 手續費與證交稅自動試算列（買入／賣出模式顯示） -->
-          <div id="txFeeFieldWrap" class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1.5 text-xs font-bold">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <label for="txInputFee" class="text-slate-300 text-[11px] flex items-center gap-1">
-                <i class="fa-solid fa-receipt text-amber-400"></i>
-                手續費 / 證交稅 (<span id="txFeeCurrLabel">TWD</span>)
-              </label>
-              <div class="flex items-center gap-1.5">
-                <select id="txBrokerDiscountSelect" onchange="handleBrokerDiscountChange(this.value)" class="py-0.5 px-1.5 rounded-lg bg-slate-950 border border-slate-700 text-[10px] font-mono text-slate-200 focus:outline-none">
-                  <option value="0.28">2.8 折</option>
-                  <option value="0.6">6 折</option>
-                  <option value="0.2">2 折</option>
-                  <option value="0.1">1 折</option>
-                  <option value="1">無折讓</option>
-                  <option value="0">免手續費</option>
-                </select>
-                <button type="button" onclick="autoCalcTxFee(false)" class="py-0.5 px-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-[10px] font-black transition">
-                  自動試算
-                </button>
-              </div>
-            </div>
-            <input type="number" step="any" inputmode="decimal" id="txInputFee" oninput="updateTxPreview()" placeholder="0（選填，買入計入成本、賣出扣除淨額）" class="w-full py-1 px-2.5 rounded-lg bg-slate-950 border border-slate-700 text-amber-300 font-mono font-bold text-xs focus:outline-none focus:border-amber-400">
-          </div>
-
-          <div class="text-xs font-bold">
-            <input type="text" id="txInputNote" placeholder="備註（選填，如：定期定額、逢低加碼、季配息）" class="w-full py-1.5 px-3 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 placeholder-slate-500 text-xs focus:outline-none focus:border-cyan-400">
-          </div>
-
-          <!-- 交割現金帳戶連動（選填） -->
-          <div id="txCashSyncRow" class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1 text-xs font-bold">
-            <div class="flex items-center justify-between gap-2">
-              <label for="txCashAccountSelect" class="text-slate-300 text-[11px] flex items-center gap-1.5 shrink-0">
-                <i class="fa-solid fa-wallet text-teal-400"></i>
-                交割現金帳戶連動（選填）
-              </label>
-              <select id="txCashAccountSelect" onchange="updateTxPreview()" class="py-1 px-2 rounded-lg bg-slate-950 border border-slate-700 text-xs font-bold text-teal-300 focus:outline-none focus:border-teal-400 max-w-[175px]">
-                <option value="">不連動銀行活存</option>
-                <option value="yuanta">元大銀行 (NTD)</option>
-                <option value="cathay">國泰世華 (NTD)</option>
-                <option value="post">中華郵政 (NTD)</option>
-                <option value="huanan">華南銀行 (NTD)</option>
-                <option value="linebank">LineBank (NTD)</option>
-                <option value="tcb">合作金庫 (NTD)</option>
-                <option value="ib_usd">IB 美金現金 (USD)</option>
-              </select>
-            </div>
-            <span id="txCashSyncHint" class="text-[10px] text-slate-400 block font-normal">
-              選擇銀行後，買入自動扣除交割款、賣出自動入帳（自動換算匯率）
-            </span>
-          </div>
-
-          <!-- 賣出均價計算說明 -->
-          <div id="txSellModeBox" class="hidden px-3 py-2 rounded-xl bg-cyan-950/30 border border-cyan-500/25 flex items-center gap-2 text-[11px] text-cyan-200">
-            <i class="fa-solid fa-scale-balanced text-cyan-400 shrink-0"></i>
-            <span class="leading-snug">採用<b>「損益攤平（降成本）」</b>模型：賣出金額直接抵扣剩餘總成本，賣賺自動攤低保本均價（可降至零成本，全數清倉或超額獲利均自動計入已實現損益）。</span>
-          </div>
-
-          <!-- 領息模式說明 -->
-          <div id="txDivModeBox" class="hidden px-3 py-2 rounded-xl bg-amber-950/30 border border-amber-500/25 flex items-center gap-2 text-[11px] text-amber-200">
-            <i class="fa-solid fa-coins text-amber-400 shrink-0"></i>
-            <span class="leading-snug"><b>現金股息入帳</b>：直接計入第一頁「投資總獲利（已實現）」與第四頁「已領股息統計」，並可選擇同步入帳至銀行活存，不更動持股股數。</span>
-          </div>
-
-          <!-- 即時變更試算預覽 -->
-          <div id="txPreviewBox" class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] font-mono space-y-1">
-            <div class="flex items-center justify-between text-slate-300">
-              <span id="txPreviewAmountLabel">本次成交金額:</span>
-              <b id="txPreviewAmount" class="text-white">--</b>
-            </div>
-            <div id="txPreviewEffect" class="text-slate-400 leading-relaxed">
-              請輸入成交股數與單價以預覽變更結果
-            </div>
-          </div>
-
-          <!-- 自動同步選項與送出按鈕 -->
-          <div class="flex items-center justify-between gap-2 pt-0.5">
-            <label class="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer select-none">
-              <input type="checkbox" id="txAutoSyncCheckbox" checked onchange="updateTxPreview()" class="accent-cyan-400 w-3.5 h-3.5 rounded cursor-pointer">
-              <span id="txAutoSyncText">自動更新持股股數與均價</span>
-            </label>
-            <button type="button" id="txSubmitBtn" onclick="confirmAddTransaction()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 active:scale-95 text-white text-xs font-black shadow transition shrink-0">
-              確認買入
+          <div class="flex items-center gap-2">
+            <input type="password" id="inlineGeminiApiKeyInput" placeholder="貼上 AIzaSy... 金鑰後按儲存（僅需設定一次）" class="flex-1 py-1.5 px-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-xs focus:outline-none focus:border-amber-400">
+            <button type="button" onclick="saveInlineGeminiKey()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition shrink-0">
+              儲存金鑰
             </button>
           </div>
         </div>
 
-        <!-- 歷史交易明細列表（支援依年份收合/展開） -->
-        <div class="space-y-2">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <h4 class="text-xs sm:text-sm font-black text-white flex items-center gap-1.5">
-              <i class="fa-solid fa-clock-rotate-left text-amber-400"></i>
-              歷史交易明細 (<span id="txListCount">0</span>)
-            </h4>
-            <div class="flex items-center gap-1.5">
-              <span id="txRealizedTotalBadge" class="hidden text-[11px] font-mono font-bold px-2 py-0.5 rounded-lg bg-slate-950 border border-slate-800"></span>
-              <button type="button" id="btnToggleAllTxYears" onclick="toggleAllTxYears()" class="hidden px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] font-bold transition">
-                全部收合
-              </button>
-            </div>
-          </div>
-          <div id="txHistoryList" class="space-y-2">
-            <!-- 動態渲染交易明細卡片 -->
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== 彈窗 4：AI 券商買賣截圖自動辨識匯入 ==================== -->
-  <div id="screenshotImportModal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-4" onclick="if(event.target === this) closeScreenshotImportModal()">
-    <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
-      
-      <!-- 頂部標題列 -->
-      <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
-        <div class="min-w-0">
-          <div class="flex items-center gap-2 flex-wrap">
-            <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
-              <i class="fa-solid fa-wand-magic-sparkles text-cyan-400"></i>
-              AI 買賣截圖自動辨識匯入
-            </h3>
-            <span id="screenshotContextBadge" class="hidden text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/35 font-mono font-bold">
-              預設歸屬：0050
-            </span>
-          </div>
-          <span class="text-[11px] text-slate-400 block mt-0.5">支援台股、美股複委託、IB 盈透成交明細截圖（可多張上傳或直接 Ctrl+V 貼上）</span>
-        </div>
-        <button onclick="closeScreenshotImportModal()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center shrink-0 transition">
-          <i class="fa-solid fa-xmark text-sm"></i>
-        </button>
-      </div>
-
-      <!-- 可捲動內容區 -->
-      <div class="p-4 sm:p-5 space-y-4 overflow-y-auto flex-1">
-        
         <!-- 上傳 / 拖曳 / 貼上感應區 -->
         <div id="screenshotDropZone"
              onclick="document.getElementById('screenshotFileInput').click()"
@@ -1644,6 +1484,7 @@
     /* 券商明細截圖批次匯入資料 */
     const PRELOADED_BROKER_TRANSACTIONS = {
       '0050': [
+        { id: 'tx-0050-36', type: 'BUY', date: '2026-12-07', shares: 74, price: 92.55, fee: 10, note: '券商明細匯入', applied: true },
         { id: 'tx-0050-35', type: 'BUY', date: '2026-11-16', shares: 148, price: 98.08, note: '券商明細匯入', applied: true },
         { id: 'tx-0050-34', type: 'BUY', date: '2026-10-15', shares: 137, price: 109.15, note: '券商明細匯入', applied: true },
         { id: 'tx-0050-33', type: 'BUY', date: '2026-10-13', shares: 90, price: 112.30, note: '券商明細匯入', applied: true },
@@ -1803,7 +1644,7 @@
     };
 
     const PRELOADED_BROKER_SUMMARY = {
-      '0050': { shares: 2916, exactTotalCost: 232580.16, avgPrice: 79.76, currentPrice: 90.30 },
+      '0050': { shares: 2990, exactTotalCost: 239438.86, avgPrice: 80.08, currentPrice: 86.15 },
       '00923': { shares: 3430, exactTotalCost: 71241.10, avgPrice: 20.77, currentPrice: 32.06 },
       '00631L': { shares: 2500, exactTotalCost: 65650.00, avgPrice: 26.26, currentPrice: 23.78 },
       '2002': { shares: 3000, exactTotalCost: 65130.00, avgPrice: 21.71, currentPrice: 17.10 },
@@ -1829,7 +1670,7 @@
     /* 21 檔持股清單 (統一連結至 Google 財經，依 ETF ➔ 個股 分組排列) */
     const DEFAULT_HOLDINGS = [
       // 大盤 / 指數 ETF 部位 (8 檔：台股 ETF ➔ 美股 ETF ➔ IB ETF)
-      { id: 'tw-0050', market: 'TW', symbol: '0050', name: '元大台灣50', category: 'ETF', shares: 2916, exactTotalCost: 232580.16, avgPrice: 79.76, currentPrice: 90.30, link: 'https://www.google.com/finance/quote/0050:TPE', transactions: PRELOADED_BROKER_TRANSACTIONS['0050'] },
+      { id: 'tw-0050', market: 'TW', symbol: '0050', name: '元大台灣50', category: 'ETF', shares: 2990, exactTotalCost: 239438.86, avgPrice: 80.08, currentPrice: 86.15, link: 'https://www.google.com/finance/quote/0050:TPE', transactions: PRELOADED_BROKER_TRANSACTIONS['0050'] },
       { id: 'tw-00923', market: 'TW', symbol: '00923', name: '群益台ESG低碳50', category: 'ETF', shares: 3430, exactTotalCost: 71241.10, avgPrice: 20.77, currentPrice: 32.06, link: 'https://www.google.com/finance/quote/00923:TPE', transactions: PRELOADED_BROKER_TRANSACTIONS['00923'] },
       { id: 'tw-00631l', market: 'TW', symbol: '00631L', name: '元大台灣50正2', category: 'ETF', shares: 2500, exactTotalCost: 65650.00, avgPrice: 26.26, currentPrice: 23.78, link: 'https://www.google.com/finance/quote/00631L:TPE', transactions: PRELOADED_BROKER_TRANSACTIONS['00631L'] },
       { id: 'us-voo', market: 'US', symbol: 'VOO', name: '先鋒標普500 ETF', category: 'ETF', shares: 13.71258, exactTotalCost: 8208.76, avgPrice: 598.63, currentPrice: 694.81, link: 'https://www.google.com/finance/quote/VOO:NYSEARCA', transactions: PRELOADED_BROKER_TRANSACTIONS['VOO'] },
@@ -1855,7 +1696,7 @@
     ];
 
     const STOCK_DATABASE = {
-      '0050': { name: '元大台灣50', market: 'TW', category: 'ETF', price: 90.30, link: 'https://www.google.com/finance/quote/0050:TPE' },
+      '0050': { name: '元大台灣50', market: 'TW', category: 'ETF', price: 86.15, link: 'https://www.google.com/finance/quote/0050:TPE' },
       '006208': { name: '富邦台50', market: 'TW', category: 'ETF', price: 0, link: 'https://www.google.com/finance/quote/006208:TPE' },
       '00923': { name: '群益台ESG低碳50', market: 'TW', category: 'ETF', price: 32.06, link: 'https://www.google.com/finance/quote/00923:TPE' },
       '00631L': { name: '元大台灣50正2', market: 'TW', category: 'ETF', price: 23.78, link: 'https://www.google.com/finance/quote/00631L:TPE' },
@@ -2165,6 +2006,18 @@
         if (savedUrl) statusEl.classList.remove('hidden');
         else statusEl.classList.add('hidden');
       }
+
+      const savedGeminiKey = safeStorage.getItem('eddie_gemini_api_key') || '';
+      const keyEl = document.getElementById('geminiApiKeyInput');
+      if (keyEl) keyEl.value = savedGeminiKey;
+      const inlineKeyEl = document.getElementById('inlineGeminiApiKeyInput');
+      if (inlineKeyEl) inlineKeyEl.value = savedGeminiKey;
+      const keyStatusEl = document.getElementById('geminiKeySavedStatus');
+      if (keyStatusEl) {
+        if (savedGeminiKey) keyStatusEl.classList.remove('hidden');
+        else keyStatusEl.classList.add('hidden');
+      }
+      updateScreenshotApiKeyBarVisibility();
     }
 
     function loadSavedState() {
@@ -2216,6 +2069,33 @@
         safeStorage.setItem('eddie_ibkr_seed_20261125_v1', '1');
         saveHoldingsState();
         saveBankDepositsState();
+      }
+
+      if (safeStorage.getItem('eddie_broker_seed_20261211_0050_v1') !== '1') {
+        const target0050 = holdings.find(h => String(h.symbol || '').trim().toUpperCase() === '0050');
+        if (target0050) {
+          if (!Array.isArray(target0050.transactions) || target0050.transactions.length === 0) {
+            target0050.transactions = JSON.parse(JSON.stringify(PRELOADED_BROKER_TRANSACTIONS['0050']));
+          } else if (!target0050.transactions.some(t => t && t.date === '2026-12-07' && Number(t.shares) === 74)) {
+            target0050.transactions.unshift({
+              id: 'tx-0050-36',
+              type: 'BUY',
+              date: '2026-12-07',
+              shares: 74,
+              price: 92.55,
+              fee: 10,
+              note: '券商明細匯入',
+              applied: true
+            });
+            target0050.transactions.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+          }
+          target0050.shares = PRELOADED_BROKER_SUMMARY['0050'].shares;
+          target0050.exactTotalCost = PRELOADED_BROKER_SUMMARY['0050'].exactTotalCost;
+          target0050.avgPrice = PRELOADED_BROKER_SUMMARY['0050'].avgPrice;
+          target0050.currentPrice = PRELOADED_BROKER_SUMMARY['0050'].currentPrice;
+          saveHoldingsState();
+        }
+        safeStorage.setItem('eddie_broker_seed_20261211_0050_v1', '1');
       }
 
       try {
@@ -2404,21 +2284,74 @@
       showToast('✅ Apps Script 網址已永久儲存在本機！');
     }
 
+    function handleGeminiKeyInputLive(val) {
+      const trimmed = String(val || '').trim();
+      safeStorage.setItem('eddie_gemini_api_key', trimmed);
+      const inlineKeyEl = document.getElementById('inlineGeminiApiKeyInput');
+      if (inlineKeyEl && inlineKeyEl.value !== trimmed) inlineKeyEl.value = trimmed;
+      const statusEl = document.getElementById('geminiKeySavedStatus');
+      if (statusEl) {
+        if (trimmed) statusEl.classList.remove('hidden');
+        else statusEl.classList.add('hidden');
+      }
+      updateScreenshotApiKeyBarVisibility();
+    }
+
+    function saveGeminiKeyExplicitly() {
+      const inp = document.getElementById('geminiApiKeyInput');
+      const val = inp ? inp.value.trim() : '';
+      if (!val) {
+        showToast('❌ 請先貼上 Gemini API Key');
+        return;
+      }
+      handleGeminiKeyInputLive(val);
+      showToast('✅ Gemini API Key 已永久儲存在本機！');
+    }
+
+    function saveInlineGeminiKey() {
+      const inp = document.getElementById('inlineGeminiApiKeyInput');
+      const val = inp ? inp.value.trim() : '';
+      if (!val) {
+        showToast('❌ 請先貼上 AIzaSy... 開頭的 Gemini API Key');
+        return;
+      }
+      const mainInp = document.getElementById('geminiApiKeyInput');
+      if (mainInp) mainInp.value = val;
+      handleGeminiKeyInputLive(val);
+      showToast('✅ Gemini API Key 已儲存！現在可以直接點擊「開始 AI 辨識明細」');
+    }
+
+    function updateScreenshotApiKeyBarVisibility() {
+      const bar = document.getElementById('screenshotApiKeyBar');
+      if (!bar) return;
+      const isStandaloneHost = window.location.hostname.includes('github.io') || window.location.protocol === 'file:';
+      const hasKey = Boolean((safeStorage.getItem('eddie_gemini_api_key') || '').trim());
+      if (isStandaloneHost && !hasKey) {
+        bar.classList.remove('hidden');
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+
     function copyMobileMagicLink() {
       const gasUrl = safeStorage.getItem('eddie_gas_url') || '';
-      if (!gasUrl) {
-        showToast('❌ 請先儲存 Apps Script 網址再複製綁定連結');
+      const geminiKey = safeStorage.getItem('eddie_gemini_api_key') || '';
+      if (!gasUrl && !geminiKey) {
+        showToast('❌ 請先儲存 Apps Script 網址或 Gemini Key 再複製連結');
         return;
       }
       const baseUrl = window.location.href.split('?')[0].split('#')[0];
-      const magicUrl = `${baseUrl}?gas=${encodeURIComponent(gasUrl)}`;
+      const qs = new URLSearchParams();
+      if (gasUrl) qs.set('gas', gasUrl);
+      if (geminiKey) qs.set('gkey', geminiKey);
+      const magicUrl = `${baseUrl}?${qs.toString()}`;
       const tempInput = document.createElement('input');
       tempInput.value = magicUrl;
       document.body.appendChild(tempInput);
       tempInput.select();
       try {
         document.execCommand('copy');
-        showToast('📲 已複製一鍵綁定網址！貼到手機 LINE 點開即可');
+        showToast('📲 已複製一鍵綁定網址（含雲端與AI金鑰）！貼到手機點開即可');
       } catch (e) {
         showToast('⚠️ 複製失敗，請手動複製網址列');
       }
@@ -2429,13 +2362,20 @@
       try {
         const params = new URLSearchParams(window.location.search);
         const gasParam = params.get('gas');
+        const gkeyParam = params.get('gkey');
+        let boundAny = false;
         if (gasParam && gasParam.startsWith('http')) {
           safeStorage.setItem('eddie_gas_url', gasParam.trim());
-          if (window.history && window.history.replaceState) {
-            window.history.replaceState({}, document.title, window.location.pathname);
-          }
-          return true;
+          boundAny = true;
         }
+        if (gkeyParam && gkeyParam.trim().length > 10) {
+          safeStorage.setItem('eddie_gemini_api_key', gkeyParam.trim());
+          boundAny = true;
+        }
+        if (boundAny && window.history && window.history.replaceState) {
+          window.history.replaceState({}, document.title, window.location.pathname);
+        }
+        return Boolean(gasParam && gasParam.startsWith('http'));
       } catch (e) {}
       return false;
     }
@@ -5605,6 +5545,7 @@
       }
 
       renderScreenshotPreviews();
+      updateScreenshotApiKeyBarVisibility();
       const modal = document.getElementById('screenshotImportModal');
       if (modal) modal.classList.remove('hidden');
     }
@@ -5700,7 +5641,7 @@
         reader.onload = (e) => {
           const img = new Image();
           img.onload = () => {
-            const maxDim = 1800;
+            const maxDim = 1400;
             let w = img.width;
             let h = img.height;
             if (w > maxDim || h > maxDim) {
@@ -5717,7 +5658,7 @@
             canvas.height = h;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, w, h);
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
             const base64Data = dataUrl.split(',')[1];
             resolve({
               inlineData: {
@@ -5748,7 +5689,14 @@
         const response = await fetch(url, options);
         if (response.ok) return response;
         if (attempt === maxRetries || (response.status !== 429 && response.status < 500)) {
-          throw new Error(`API 請求失敗 (${response.status})`);
+          let detailMsg = '';
+          try {
+            const errJson = await response.json();
+            detailMsg = errJson?.error?.message || '';
+          } catch (e) {}
+          const err = new Error(detailMsg ? `(${response.status}) ${detailMsg}` : `(${response.status})`);
+          err.status = response.status;
+          throw err;
         }
         await new Promise(res => setTimeout(res, delay));
         delay *= 2;
@@ -5842,8 +5790,8 @@
           }
         };
 
-        const apiKey = '';
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const apiKey = (safeStorage.getItem('eddie_gemini_api_key') || '').trim();
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`;
         const response = await fetchWithExponentialBackoff(apiUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -5907,7 +5855,14 @@
         if (resultSec) resultSec.classList.remove('hidden');
         showToast(`✨ 成功辨識出 ${parsedScreenshotTxs.length} 筆交易明細，請確認後匯入`);
       } catch (err) {
-        showToast(`❌ 截圖辨識失敗: ${err.message}`);
+        const hasKey = Boolean((safeStorage.getItem('eddie_gemini_api_key') || '').trim());
+        if (err.status === 403 || err.status === 400 || !hasKey) {
+          const bar = document.getElementById('screenshotApiKeyBar');
+          if (bar) bar.classList.remove('hidden');
+          showToast('❌ 權限驗證失敗 (403)：請先在上方貼上您的免費 Gemini API Key');
+        } else {
+          showToast(`❌ 截圖辨識失敗: ${err.message}`);
+        }
       } finally {
         if (btn) btn.disabled = false;
         if (loadingBox) loadingBox.classList.add('hidden');
