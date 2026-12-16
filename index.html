@@ -82,16 +82,16 @@
     body[data-font-size="sm"] .text-2xl { font-size: 1.38rem !important; }
     body[data-font-size="sm"] .text-\[28px\] { font-size: 25.5px !important; }
 
-    body[data-font-size="lg"] .text-\[10px\] { font-size: 11.2px !important; }
-    body[data-font-size="lg"] .text-\[10\.5px\] { font-size: 11.8px !important; }
-    body[data-font-size="lg"] .text-\[11px\] { font-size: 12.4px !important; }
-    body[data-font-size="lg"] .text-\[11\.5px\] { font-size: 13px !important; }
-    body[data-font-size="lg"] .text-xs { font-size: 0.84rem !important; }
-    body[data-font-size="lg"] .text-sm { font-size: 0.98rem !important; }
-    body[data-font-size="lg"] .text-base { font-size: 1.12rem !important; }
-    body[data-font-size="lg"] .text-lg { font-size: 1.24rem !important; }
-    body[data-font-size="lg"] .text-xl { font-size: 1.38rem !important; }
-    body[data-font-size="lg"] .text-2xl { font-size: 1.62rem !important; }
+    body[data-font-size="lg"] .text-\[10px\] { font-size: 11px !important; }
+    body[data-font-size="lg"] .text-\[10\.5px\] { font-size: 11.4px !important; }
+    body[data-font-size="lg"] .text-\[11px\] { font-size: 12px !important; }
+    body[data-font-size="lg"] .text-\[11\.5px\] { font-size: 12.6px !important; }
+    body[data-font-size="lg"] .text-xs { font-size: 0.82rem !important; }
+    body[data-font-size="lg"] .text-sm { font-size: 0.96rem !important; }
+    body[data-font-size="lg"] .text-base { font-size: 1.10rem !important; }
+    body[data-font-size="lg"] .text-lg { font-size: 1.22rem !important; }
+    body[data-font-size="lg"] .text-xl { font-size: 1.36rem !important; }
+    body[data-font-size="lg"] .text-2xl { font-size: 1.60rem !important; }
     body[data-font-size="lg"] .text-\[28px\] { font-size: 31px !important; }
 
     /* 淺色白天模式通用無色清透玻璃參數 */
@@ -274,8 +274,6 @@
       border-color: var(--glass-border);
     }
 
-    /* 懸浮彈窗與圖表提示框：同步採用頁面背景漸層疊加無色液態玻璃，避免底層文字干擾閱讀 */
-    #addHoldingModal > div,
     /* 懸浮彈窗：同步採用頁面背景漸層疊加無色液態玻璃，避免底層文字干擾閱讀 */
     #addHoldingModal > div,
     #syncModal > div,
@@ -493,7 +491,7 @@
             <span>·</span>
             <span id="topBarSeasonBadge">❄️</span>
             <span>·</span>
-            <span id="topBarVersionBadge" class="font-bold opacity-85">v3.20</span>
+            <span id="topBarVersionBadge" class="font-bold opacity-85">v3.32</span>
           </span>
         </div>
       </div>
@@ -545,16 +543,20 @@
         </div>
 
         <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/15 text-xs sm:text-sm">
-          <div>
+          <div class="min-w-0">
             <span class="text-white text-xs sm:text-sm font-bold block">投入總本金</span>
             <span id="kpiTotalCost" class="text-sm sm:text-lg font-black font-mono theme-accent-secondary-text block mt-0.5">NT$1,582,937</span>
           </div>
-          <div>
+          <div class="min-w-0">
             <span class="text-white text-xs sm:text-sm font-bold block">投資總獲利</span>
             <span id="kpiTotalPnlText" class="text-sm sm:text-lg font-black font-mono text-rose-400 block mt-0.5">+NT$116,536</span>
-            <span id="kpiPnlBreakdownSub" class="text-[11px] font-mono text-slate-400 block mt-0.5 truncate">未實現 +96,080｜已實現 +20,456</span>
+            <span id="kpiPnlBreakdownSub" class="text-[10.5px] sm:text-[11px] font-mono text-slate-400 flex flex-col sm:flex-row sm:items-center sm:gap-1 leading-tight mt-0.5">
+              <span>未實現 +96,080</span>
+              <span class="hidden sm:inline">｜</span>
+              <span>已實現 +20,456</span>
+            </span>
           </div>
-          <div>
+          <div class="min-w-0">
             <span class="text-white text-xs sm:text-sm font-bold block">現金活存</span>
             <div class="flex items-baseline gap-1 flex-wrap mt-0.5">
               <span id="kpiCashTotal" class="text-sm sm:text-lg font-black font-mono text-emerald-400">NT$319,549</span>
@@ -636,14 +638,14 @@
         </div>
 
         <div id="mainChartContainer" class="glass-subcard relative w-full h-[232px] sm:h-[268px] rounded-2xl p-2 sm:p-3 flex flex-col justify-between overflow-hidden select-none touch-pan-y">
-          <div id="mainChartReadoutBar" class="flex items-center justify-between gap-1.5 text-[11px] sm:text-xs font-mono pb-1 border-b border-white/10 min-h-[22px] shrink-0">
-            <span id="mainReadoutHint" class="text-slate-400 font-sans">點擊或滑動折線節點檢視各日數據</span>
-            <div id="mainReadoutActive" class="hidden w-full flex items-center justify-between gap-1.5 flex-wrap">
-              <span class="font-bold text-white"><span id="ttMainDate" class="theme-accent-text">12/11</span> · <span id="ttMainAlpha">投組 +12.84%</span></span>
-              <span class="flex items-center gap-2 text-[10.5px] sm:text-xs">
-                <span>加權 <b id="ttMainTaiex" class="text-emerald-400">+25.61%</b></span>
-                <span>標普 <b id="ttMainSp500" class="text-amber-400">+0.51%</b></span>
-                <span>那指 <b id="ttMainNasdaq" class="text-fuchsia-400">-0.56%</b></span>
+          <div id="mainChartReadoutBar" class="flex items-center justify-between gap-1 text-[10px] sm:text-xs font-mono pb-1 border-b border-white/10 h-[22px] overflow-hidden whitespace-nowrap shrink-0">
+            <span id="mainReadoutHint" class="text-slate-400 font-sans truncate">點擊或滑動折線節點檢視各日數據</span>
+            <div id="mainReadoutActive" class="hidden w-full flex items-center justify-between gap-1 whitespace-nowrap">
+              <span class="font-bold text-white shrink-0"><span id="ttMainDate" class="theme-accent-text">12/11</span> <span id="ttMainAlpha">投組 +12.84%</span></span>
+              <span class="flex items-center gap-1.5 text-[10px] sm:text-xs shrink-0">
+                <span>加權<b id="ttMainTaiex" class="text-emerald-400 ml-0.5">+25.61%</b></span>
+                <span>標普<b id="ttMainSp500" class="text-amber-400 ml-0.5">+0.51%</b></span>
+                <span>那指<b id="ttMainNasdaq" class="text-fuchsia-400 ml-0.5">-0.56%</b></span>
               </span>
             </div>
           </div>
@@ -691,7 +693,7 @@
 
     <!-- ==================== 【第二介面】資產配置比例 (Tab 2) ==================== -->
     <div id="tabView-2" class="tab-content hidden space-y-3.5 sm:space-y-4">
-      <section class="glass-card p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl space-y-4 sm:space-y-5">
+      <section class="glass-card p-3 sm:p-6 rounded-2xl sm:rounded-3xl space-y-4 sm:space-y-5">
         <div class="flex items-center border-b border-white/15 pb-2.5">
           <div class="flex items-center gap-2">
             <div class="glass-btn w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center theme-accent-text">
@@ -701,55 +703,55 @@
           </div>
         </div>
 
-        <!-- 六大資產圓環圖：左側 3 類 ＋ 中央放大圓環 ＋ 右側 3 類 -->
-        <div class="py-1 sm:py-2 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-2 sm:gap-4 md:gap-6 items-center">
+        <!-- 六大資產圓環圖：左側 3 類（台股ETF / 台股個股 / 現金活存）＋ 中央圓環 ＋ 右側 3 類（美股ETF / 美股個股 / IB部位） -->
+        <div class="py-1 sm:py-2 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-1.5 sm:gap-4 md:gap-6 items-center">
           <!-- 左側分類（台股與現金資產） -->
           <div class="flex flex-col gap-2 sm:gap-3 justify-center min-w-0">
             <div id="pillBox-twEtf" data-donut-interactive="true"
                  onclick="toggleSegmentHighlight('twEtf', event)"
                  onmouseenter="handleDonutHover('twEtf')"
                  onmouseleave="handleDonutLeave()"
-                 class="glass-btn px-2.5 py-2 sm:px-3.5 sm:py-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 cursor-pointer select-none">
-              <span class="text-xs sm:text-sm md:text-base font-bold text-white flex items-center gap-1.5 sm:gap-2 truncate">
-                <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0"></span>
-                <span class="truncate">台股 ETF</span>
+                 class="glass-btn px-2 py-2 sm:px-3.5 sm:py-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 cursor-pointer select-none">
+              <span class="text-[11.5px] sm:text-sm md:text-base font-bold text-white flex items-center gap-1 sm:gap-2 whitespace-nowrap">
+                <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-sky-400 shrink-0"></span>
+                <span>台股ETF</span>
               </span>
-              <span id="pillPct-twEtf" class="text-sm sm:text-base md:text-lg font-mono font-black text-sky-400 sm:text-slate-200 pl-4 sm:pl-0 shrink-0">21.9%</span>
+              <span id="pillPct-twEtf" class="text-xs sm:text-base md:text-lg font-mono font-black text-sky-400 sm:text-slate-200 pl-3 sm:pl-0 whitespace-nowrap">21.9%</span>
             </div>
 
             <div id="pillBox-twStock" data-donut-interactive="true"
                  onclick="toggleSegmentHighlight('twStock', event)"
                  onmouseenter="handleDonutHover('twStock')"
                  onmouseleave="handleDonutLeave()"
-                 class="glass-btn px-2.5 py-2 sm:px-3.5 sm:py-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 cursor-pointer select-none">
-              <span class="text-xs sm:text-sm md:text-base font-bold text-white flex items-center gap-1.5 sm:gap-2 truncate">
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
-                <span class="truncate">台股個股</span>
+                 class="glass-btn px-2 py-2 sm:px-3.5 sm:py-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 cursor-pointer select-none">
+              <span class="text-[11.5px] sm:text-sm md:text-base font-bold text-white flex items-center gap-1 sm:gap-2 whitespace-nowrap">
+                <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                <span>台股個股</span>
               </span>
-              <span id="pillPct-twStock" class="text-sm sm:text-base md:text-lg font-mono font-black text-amber-400 sm:text-slate-200 pl-4 sm:pl-0 shrink-0">13.6%</span>
+              <span id="pillPct-twStock" class="text-xs sm:text-base md:text-lg font-mono font-black text-amber-400 sm:text-slate-200 pl-3 sm:pl-0 whitespace-nowrap">13.6%</span>
             </div>
 
             <div id="pillBox-cash" data-donut-interactive="true"
                  onclick="toggleSegmentHighlight('cash', event)"
                  onmouseenter="handleDonutHover('cash')"
                  onmouseleave="handleDonutLeave()"
-                 class="glass-btn px-2.5 py-2 sm:px-3.5 sm:py-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 cursor-pointer select-none">
-              <span class="text-xs sm:text-sm md:text-base font-bold text-white flex items-center gap-1.5 sm:gap-2 truncate">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
-                <span class="truncate">現金活存</span>
+                 class="glass-btn px-2 py-2 sm:px-3.5 sm:py-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 cursor-pointer select-none">
+              <span class="text-[11.5px] sm:text-sm md:text-base font-bold text-white flex items-center gap-1 sm:gap-2 whitespace-nowrap">
+                <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                <span>現金活存</span>
               </span>
-              <span id="pillPct-cash" class="text-sm sm:text-base md:text-lg font-mono font-black text-emerald-400 sm:text-slate-200 pl-4 sm:pl-0 shrink-0">17.4%</span>
+              <span id="pillPct-cash" class="text-xs sm:text-base md:text-lg font-mono font-black text-emerald-400 sm:text-slate-200 pl-3 sm:pl-0 whitespace-nowrap">17.4%</span>
             </div>
           </div>
 
           <!-- 中央放大圓環圖 -->
           <div class="flex flex-col items-center justify-center shrink-0">
-            <div class="relative w-44 h-44 sm:w-64 sm:h-64 md:w-72 md:h-72 flex items-center justify-center">
+            <div class="relative w-36 h-36 sm:w-64 sm:h-64 md:w-72 md:h-72 flex items-center justify-center">
               <svg id="svgDonutChart" class="w-full h-full -rotate-90"></svg>
-              <div id="donutCenterInfo" class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none transition-all duration-200 px-2 sm:px-3">
-                <span id="donutCenterLabel" class="text-[11px] sm:text-xs md:text-sm text-slate-400 font-bold tracking-wider">總資產淨值</span>
-                <span id="donutCenterTotal" class="text-sm sm:text-xl md:text-2xl font-black font-mono text-white tracking-tight my-0.5 whitespace-nowrap">NT$2,019,021</span>
-                <span id="donutCenterSub" class="text-xs sm:text-sm md:text-base theme-accent-text font-mono font-bold">100.0%</span>
+              <div id="donutCenterInfo" class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none transition-all duration-200 px-1.5 sm:px-3">
+                <span id="donutCenterLabel" class="text-[10px] sm:text-xs md:text-sm text-slate-400 font-bold tracking-tight">總資產淨值</span>
+                <span id="donutCenterTotal" class="text-xs sm:text-xl md:text-2xl font-black font-mono text-white tracking-tight my-0.5 whitespace-nowrap">NT$2,019,021</span>
+                <span id="donutCenterSub" class="text-[11px] sm:text-sm md:text-base theme-accent-text font-mono font-bold">100.0%</span>
               </div>
             </div>
           </div>
@@ -760,36 +762,36 @@
                  onclick="toggleSegmentHighlight('usEtf', event)"
                  onmouseenter="handleDonutHover('usEtf')"
                  onmouseleave="handleDonutLeave()"
-                 class="glass-btn px-2.5 py-2 sm:px-3.5 sm:py-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 cursor-pointer select-none">
-              <span class="text-xs sm:text-sm md:text-base font-bold text-white flex items-center gap-1.5 sm:gap-2 truncate">
-                <span class="w-2.5 h-2.5 rounded-full bg-indigo-400 shrink-0"></span>
-                <span class="truncate">美股 ETF</span>
+                 class="glass-btn px-2 py-2 sm:px-3.5 sm:py-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 cursor-pointer select-none">
+              <span class="text-[11.5px] sm:text-sm md:text-base font-bold text-white flex items-center gap-1 sm:gap-2 whitespace-nowrap">
+                <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-indigo-400 shrink-0"></span>
+                <span>美股ETF</span>
               </span>
-              <span id="pillPct-usEtf" class="text-sm sm:text-base md:text-lg font-mono font-black text-indigo-400 sm:text-slate-200 pl-4 sm:pl-0 shrink-0">24.9%</span>
+              <span id="pillPct-usEtf" class="text-xs sm:text-base md:text-lg font-mono font-black text-indigo-400 sm:text-slate-200 pl-3 sm:pl-0 whitespace-nowrap">24.9%</span>
             </div>
 
             <div id="pillBox-usStock" data-donut-interactive="true"
                  onclick="toggleSegmentHighlight('usStock', event)"
                  onmouseenter="handleDonutHover('usStock')"
                  onmouseleave="handleDonutLeave()"
-                 class="glass-btn px-2.5 py-2 sm:px-3.5 sm:py-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 cursor-pointer select-none">
-              <span class="text-xs sm:text-sm md:text-base font-bold text-white flex items-center gap-1.5 sm:gap-2 truncate">
-                <span class="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0"></span>
-                <span class="truncate">美股個股</span>
+                 class="glass-btn px-2 py-2 sm:px-3.5 sm:py-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 cursor-pointer select-none">
+              <span class="text-[11.5px] sm:text-sm md:text-base font-bold text-white flex items-center gap-1 sm:gap-2 whitespace-nowrap">
+                <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-rose-400 shrink-0"></span>
+                <span>美股個股</span>
               </span>
-              <span id="pillPct-usStock" class="text-sm sm:text-base md:text-lg font-mono font-black text-rose-400 sm:text-slate-200 pl-4 sm:pl-0 shrink-0">12.4%</span>
+              <span id="pillPct-usStock" class="text-xs sm:text-base md:text-lg font-mono font-black text-rose-400 sm:text-slate-200 pl-3 sm:pl-0 whitespace-nowrap">12.4%</span>
             </div>
 
             <div id="pillBox-ib" data-donut-interactive="true"
                  onclick="toggleSegmentHighlight('ib', event)"
                  onmouseenter="handleDonutHover('ib')"
                  onmouseleave="handleDonutLeave()"
-                 class="glass-btn px-2.5 py-2 sm:px-3.5 sm:py-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 cursor-pointer select-none">
-              <span class="text-xs sm:text-sm md:text-base font-bold text-white flex items-center gap-1.5 sm:gap-2 truncate">
-                <span class="w-2.5 h-2.5 rounded-full bg-purple-400 shrink-0"></span>
-                <span class="truncate">IB 部位</span>
+                 class="glass-btn px-2 py-2 sm:px-3.5 sm:py-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 cursor-pointer select-none">
+              <span class="text-[11.5px] sm:text-sm md:text-base font-bold text-white flex items-center gap-1 sm:gap-2 whitespace-nowrap">
+                <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-purple-400 shrink-0"></span>
+                <span>IB部位</span>
               </span>
-              <span id="pillPct-ib" class="text-sm sm:text-base md:text-lg font-mono font-black text-purple-400 sm:text-slate-200 pl-4 sm:pl-0 shrink-0">9.8%</span>
+              <span id="pillPct-ib" class="text-xs sm:text-base md:text-lg font-mono font-black text-purple-400 sm:text-slate-200 pl-3 sm:pl-0 whitespace-nowrap">9.8%</span>
             </div>
           </div>
         </div>
@@ -1079,14 +1081,14 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-2 pt-1.5 border-t border-white/10 font-mono text-xs">
-              <div class="glass-subcard flex items-center justify-between px-2.5 py-1.5 rounded-lg">
-                <span class="text-sky-400 font-sans font-bold">🇹🇼 台股 ETF</span>
-                <b id="allocTwAmtText" class="text-white">NT$22,500</b>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1.5 border-t border-white/10 font-mono text-xs">
+              <div class="glass-subcard flex items-center justify-between gap-2 px-3 py-2 rounded-lg whitespace-nowrap">
+                <span class="text-sky-400 font-sans font-bold shrink-0">🇹🇼 台股 ETF</span>
+                <b id="allocTwAmtText" class="text-white shrink-0">NT$22,500</b>
               </div>
-              <div class="glass-subcard flex items-center justify-between px-2.5 py-1.5 rounded-lg">
-                <span class="text-indigo-400 font-sans font-bold">🇺🇸 美股 ETF</span>
-                <b id="allocUsAmtText" class="text-white">NT$22,500</b>
+              <div class="glass-subcard flex items-center justify-between gap-2 px-3 py-2 rounded-lg whitespace-nowrap">
+                <span class="text-indigo-400 font-sans font-bold shrink-0">🇺🇸 美股 ETF</span>
+                <b id="allocUsAmtText" class="text-white shrink-0">NT$22,500 (≈US$680)</b>
               </div>
             </div>
           </div>
@@ -1209,13 +1211,13 @@
         <div class="overflow-x-auto">
           <table class="w-full table-fixed text-left border-collapse font-sans">
             <colgroup>
-              <col class="w-[24%] sm:w-[190px]">
-              <col class="w-[15%] sm:w-[115px]">
-              <col class="w-[15%] sm:w-[110px]">
-              <col class="w-[15%] sm:w-[110px]">
-              <col class="w-[13%] sm:w-[130px]">
-              <col class="w-[13%] sm:w-[140px]">
-              <col class="w-[5%] sm:w-[44px]">
+              <col class="w-[26%] sm:w-[190px]">
+              <col class="w-[14.5%] sm:w-[115px]">
+              <col class="w-[13.5%] sm:w-[110px]">
+              <col class="w-[13.5%] sm:w-[110px]">
+              <col class="w-[13.5%] sm:w-[130px]">
+              <col class="w-[14.5%] sm:w-[140px]">
+              <col class="w-[4.5%] sm:w-[44px]">
             </colgroup>
             <thead>
               <tr class="glass-subcard text-white font-mono text-xs sm:text-sm border-b border-white/15">
@@ -1322,20 +1324,19 @@
           </div>
 
           <div id="planChartContainer" class="glass-subcard relative w-full h-[238px] sm:h-[268px] rounded-2xl p-2 sm:p-3.5 flex flex-col justify-between overflow-hidden select-none touch-pan-y">
-            <div id="planChartReadoutBar" class="flex items-center justify-between gap-1.5 text-[11px] sm:text-xs font-mono pb-1 border-b border-white/10 min-h-[22px] shrink-0">
-              <span id="planReadoutHint" class="text-slate-400 font-sans">點擊或滑動節點檢視各月淨值明細</span>
-              <div id="planReadoutActive" class="hidden w-full flex items-center justify-between gap-1.5 flex-wrap">
-                <span class="font-bold text-white">
+            <div id="planChartReadoutBar" class="flex items-center justify-between gap-1 text-[10px] sm:text-xs font-mono pb-1 border-b border-white/10 h-[22px] overflow-hidden whitespace-nowrap shrink-0">
+              <span id="planReadoutHint" class="text-slate-400 font-sans truncate">點擊或滑動節點檢視各月淨值明細</span>
+              <div id="planReadoutActive" class="hidden w-full flex items-center justify-between gap-1 whitespace-nowrap">
+                <span class="font-bold text-white shrink-0">
                   <span id="ttPlanDate" class="theme-accent-text">2026/12/11</span>
-                  <span class="mx-1 text-slate-500">·</span>
-                  <span id="ttPlanTotal" class="font-black">NT$2,019,021</span>
-                  <span id="ttPlanWan" class="theme-accent-text ml-1">(201.9萬)</span>
+                  <span id="ttPlanTotal" class="font-black ml-1">NT$2,019,021</span>
+                  <span id="ttPlanWan" class="hidden sm:inline theme-accent-text ml-0.5">(201.9萬)</span>
                 </span>
-                <span id="ttPlanBreakdown" class="flex items-center gap-2 text-[10.5px] sm:text-xs text-slate-300">
-                  <span>台 <b class="text-sky-400">71.3萬</b></span>
-                  <span>美 <b class="text-indigo-400">76.8萬</b></span>
-                  <span>IB <b class="text-purple-400">21.8萬</b></span>
-                  <span>現 <b class="text-emerald-400">32.0萬</b></span>
+                <span id="ttPlanBreakdown" class="flex items-center gap-1.5 text-[10px] sm:text-xs text-slate-300 shrink-0">
+                  <span>台<b class="text-sky-400 ml-0.5">71.3萬</b></span>
+                  <span>美<b class="text-indigo-400 ml-0.5">76.8萬</b></span>
+                  <span>IB<b class="text-purple-400 ml-0.5">21.8萬</b></span>
+                  <span>現<b class="text-emerald-400 ml-0.5">32.0萬</b></span>
                 </span>
               </div>
             </div>
@@ -1496,7 +1497,7 @@
             <i class="fa-solid fa-palette theme-accent-text"></i>
             外觀主題與跨裝置雲端同步
           </h3>
-          <span id="modalVersionBadge" class="glass-btn text-[10px] px-2 py-0.5 rounded-full font-mono font-bold theme-accent-text shrink-0">v3.20</span>
+          <span id="modalVersionBadge" class="glass-btn text-[10px] px-2 py-0.5 rounded-full font-mono font-bold theme-accent-text shrink-0">v3.32</span>
         </div>
         <button onclick="closeSyncModal()" class="glass-btn w-7 h-7 rounded-lg flex items-center justify-center shrink-0">
           <i class="fa-solid fa-xmark text-sm"></i>
@@ -1645,7 +1646,7 @@
       </div>
 
       <div class="text-center text-[10.5px] font-mono text-slate-400 pt-0.5">
-        Eddie portfolio · <span id="modalFullVersionText">v3.20 (2026.12.16)</span>
+        Eddie portfolio · <span id="modalFullVersionText">v3.32 (2026.12.16)</span>
       </div>
     </div>
   </div>
@@ -1837,7 +1838,7 @@
     })();
 
     /* ==================== 版本資訊、字體大小與四季主題系統 ==================== */
-    const APP_VERSION = 'v3.20';
+    const APP_VERSION = 'v3.32';
     const APP_BUILD_DATE = '2026.12.16';
     let currentSeasonTheme = safeStorage.getItem('eddie_portfolio_season') || 'winter';
     let currentThemeMode = safeStorage.getItem('eddie_portfolio_mode') || 'dark';
@@ -2392,9 +2393,16 @@
         pnlEl.className = `text-sm sm:text-lg font-black font-mono block mt-0.5 ${totalInvestmentPnl >= 0 ? 'text-rose-400' : 'text-emerald-400'}`;
       }
 
-      setTxt('kpiPnlBreakdownSub', isPrivacyMasked
-        ? '未實現 ••••｜已實現 ••••'
-        : `未實現 ${unrealizedPnlNtd >= 0 ? '+' : ''}${Math.round(unrealizedPnlNtd).toLocaleString()}｜已實現 ${realizedPnlNtd >= 0 ? '+' : ''}${Math.round(realizedPnlNtd).toLocaleString()}`);
+      const pnlSubEl = document.getElementById('kpiPnlBreakdownSub');
+      if (pnlSubEl) {
+        if (isPrivacyMasked) {
+          pnlSubEl.innerHTML = `<span>未實現 ••••</span><span class="hidden sm:inline">｜</span><span>已實現 ••••</span>`;
+        } else {
+          const uStr = `${unrealizedPnlNtd >= 0 ? '+' : ''}${Math.round(unrealizedPnlNtd).toLocaleString()}`;
+          const rStr = `${realizedPnlNtd >= 0 ? '+' : ''}${Math.round(realizedPnlNtd).toLocaleString()}`;
+          pnlSubEl.innerHTML = `<span>未實現 ${uStr}</span><span class="hidden sm:inline">｜</span><span>已實現 ${rStr}</span>`;
+        }
+      }
 
       const subBaseEl = document.getElementById('kpiBaselineSubText');
       if (subBaseEl) {
@@ -2714,8 +2722,8 @@
       const centerSub = document.getElementById('donutCenterSub');
 
       const formatCenterMoney = (val) => {
-        if (isPrivacyMasked) return `<span class="text-[11px] sm:text-xs font-bold opacity-80 mr-0.5">NT$</span>•••••••`;
-        return `<span class="text-[11px] sm:text-xs font-bold opacity-80 mr-0.5">NT$</span>${Math.round(val).toLocaleString()}`;
+        if (isPrivacyMasked) return `<span class="text-[10px] sm:text-xs font-bold opacity-80 mr-0.5">NT$</span>•••••••`;
+        return `<span class="text-[10px] sm:text-xs font-bold opacity-80 mr-0.5">NT$</span>${Math.round(val).toLocaleString()}`;
       };
 
       if (!activeKey || !metaMap[activeKey]) {
@@ -3058,25 +3066,23 @@
 
         return groupHeaderHtml + `
           <tr class="hover:bg-white/5 transition group ${isClosed ? 'opacity-75' : ''}">
-            <td class="py-2 pl-2 pr-1 sm:px-3.5 align-middle">
-              <div class="flex items-start justify-between gap-1">
-                <div onclick="openTxModal('${h.id}')" class="min-w-0 flex-1 cursor-pointer select-none" title="點擊查看或新增「${h.symbol} ${h.name}」買賣明細">
-                  <div class="flex items-center gap-1">
-                    <span class="w-1.5 h-1.5 rounded-full ${dotColor} shrink-0"></span>
-                    <span class="font-black text-xs sm:text-sm ${symColor} truncate">${h.symbol}</span>
-                  </div>
-                  <div class="text-[11px] sm:text-xs text-slate-300 font-sans truncate mt-0.5">${h.name}</div>
-                  <div class="flex items-center gap-1 mt-0.5 flex-wrap">
-                    ${isClosed
-                      ? `<span class="glass-subcard text-[10px] px-1 rounded text-slate-300 font-sans">已清倉</span>`
-                      : `<span id="rowPct-${h.id}" class="text-[10px] sm:text-xs text-slate-400 font-mono">${isPrivacyMasked ? '••%' : `${weightPct.toFixed(1)}%`}</span>`
-                    }
-                    ${txCount > 0 ? `<span class="glass-subcard text-[10px] px-1 rounded theme-accent-text font-mono">${txCount}筆</span>` : ''}
-                  </div>
+            <td class="py-2 pl-2 pr-0.5 sm:px-3.5 align-middle">
+              <div onclick="openTxModal('${h.id}')" class="min-w-0 w-full cursor-pointer select-none" title="點擊查看或新增「${h.symbol} ${h.name}」買賣明細">
+                <div class="flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full ${dotColor} shrink-0"></span>
+                  <span class="font-black text-xs sm:text-sm ${symColor} whitespace-nowrap">${h.symbol}</span>
+                  <a href="${gfUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="theme-accent-text opacity-85 hover:opacity-100 ml-0.5 shrink-0" title="在 Google 財經查看 ${h.symbol}">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[9px] sm:text-[10px]"></i>
+                  </a>
                 </div>
-                <a href="${gfUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="theme-accent-text p-0.5 shrink-0 mt-0.5" title="在 Google 財經查看 ${h.symbol}">
-                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                </a>
+                <div class="text-[10.5px] sm:text-xs text-slate-300 font-sans leading-tight break-words mt-0.5">${h.name}</div>
+                <div class="flex items-center gap-1 mt-0.5 flex-wrap">
+                  ${isClosed
+                    ? `<span class="glass-subcard text-[10px] px-1 rounded text-slate-300 font-sans">已清倉</span>`
+                    : `<span id="rowPct-${h.id}" class="text-[10px] sm:text-xs text-slate-400 font-mono">${isPrivacyMasked ? '••%' : `${weightPct.toFixed(1)}%`}</span>`
+                  }
+                  ${txCount > 0 ? `<span class="glass-subcard text-[10px] px-1 rounded theme-accent-text font-mono">${txCount}筆</span>` : ''}
+                </div>
               </div>
             </td>
 
@@ -3084,42 +3090,42 @@
               <input type="${isPrivacyMasked ? 'text' : 'number'}" step="any" inputmode="decimal"
                 value="${isPrivacyMasked ? '••••' : sh}"
                 ${isPrivacyMasked ? 'readonly' : `onchange="updateHoldingField('${h.id}', 'shares', this.value)"`}
-                class="input-table w-full py-1 px-1 sm:px-2 rounded-lg text-right text-[11px] sm:text-xs font-bold text-white">
+                class="input-table w-full py-1 px-1 sm:px-2 rounded-lg text-right text-[10.5px] sm:text-xs font-bold text-white">
             </td>
 
             <td class="py-2 px-0.5 sm:px-2.5 text-right align-middle">
               <input type="${isPrivacyMasked ? 'text' : 'number'}" step="any" inputmode="decimal"
                 value="${isPrivacyMasked ? '••••' : avg.toFixed(2)}"
                 ${isPrivacyMasked ? 'readonly' : `onchange="updateHoldingField('${h.id}', 'avgPrice', this.value)"`}
-                class="input-table w-full py-1 px-1 sm:px-2 rounded-lg text-right text-[11px] sm:text-xs font-bold text-slate-200">
+                class="input-table w-full py-1 px-1 sm:px-2 rounded-lg text-right text-[10.5px] sm:text-xs font-bold text-slate-200">
             </td>
 
             <td class="py-2 px-0.5 sm:px-2.5 text-right align-middle">
               <input type="number" step="any" inputmode="decimal"
                 value="${cur.toFixed(2)}"
                 onchange="updateHoldingField('${h.id}', 'currentPrice', this.value)"
-                class="input-table w-full py-1 px-1 sm:px-2 rounded-lg text-right text-[11px] sm:text-xs font-bold theme-accent-text">
+                class="input-table w-full py-1 px-1 sm:px-2 rounded-lg text-right text-[10.5px] sm:text-xs font-bold theme-accent-text">
             </td>
 
-            <td class="py-2 px-1 sm:px-3 text-right align-middle">
-              <span id="rowMv-${h.id}" class="text-[11.5px] sm:text-xs font-black text-white block truncate">
+            <td class="py-2 px-0.5 sm:px-3 text-right align-middle">
+              <span id="rowMv-${h.id}" class="text-[10.5px] sm:text-xs font-black text-white tracking-tighter block whitespace-nowrap">
                 ${isPrivacyMasked ? '••••' : `${Math.round(mvNtd).toLocaleString()}`}
               </span>
             </td>
 
-            <td class="py-2 px-1 sm:px-3 text-right align-middle">
-              <div id="rowPnl-${h.id}" class="leading-tight">
-                <span class="text-[11.5px] sm:text-xs font-black ${pnlClass} block truncate">
+            <td class="py-2 px-0.5 sm:px-3 text-right align-middle">
+              <div id="rowPnl-${h.id}" class="leading-tight tracking-tighter">
+                <span class="text-[10.5px] sm:text-xs font-black ${pnlClass} block whitespace-nowrap">
                   ${isPrivacyMasked ? '••••' : `${pnlUp ? '+' : '-'}${Math.abs(Math.round(pnlNtd)).toLocaleString()}`}
                 </span>
-                <span class="text-[10px] font-bold ${pnlClass} block">
+                <span class="text-[9.5px] sm:text-[10px] font-bold ${pnlClass} block whitespace-nowrap">
                   ${isPrivacyMasked ? '••%' : (isClosed ? '已實現' : `${pnlUp ? '+' : ''}${pnlPct.toFixed(1)}%`)}
                 </span>
               </div>
             </td>
 
             <td class="py-2 px-0.5 text-center align-middle">
-              <button onclick="deleteHolding('${h.id}')" class="w-5 h-5 sm:w-7 sm:h-7 rounded-lg text-slate-400 hover:text-rose-400 transition flex items-center justify-center mx-auto" title="刪除此標的">
+              <button onclick="deleteHolding('${h.id}')" class="w-4 h-5 sm:w-7 sm:h-7 rounded-lg text-slate-400 hover:text-rose-400 transition flex items-center justify-center mx-auto" title="刪除此標的">
                 <i class="fa-solid fa-trash-can text-[10px] sm:text-xs"></i>
               </button>
             </td>
@@ -3881,6 +3887,9 @@
       tbody.innerHTML = rowsHtml + liveRowHtml;
     }
 
+    let activeHidePlanPoint = null;
+    let activeHideMainPoint = null;
+
     function renderPlanTotalChart(liveStats) {
       const svg = document.getElementById('svgPlanTotalChart');
       const container = document.getElementById('planChartContainer');
@@ -3999,11 +4008,11 @@
         document.getElementById('ttPlanWan').innerText = isPrivacyMasked ? '(••••萬)' : `(${(item.total / 10000).toFixed(1)}萬)`;
         document.getElementById('ttPlanTotal').innerText = isPrivacyMasked ? 'NT$ •••••••' : `NT$${Math.round(item.total).toLocaleString()}`;
         document.getElementById('ttPlanBreakdown').innerHTML = isPrivacyMasked
-          ? `<span>台 <b>•••</b></span><span>美 <b>•••</b></span><span>IB <b>•••</b></span><span>現 <b>•••</b></span>`
-          : `<span>台 <b class="text-sky-400">${(item.tw / 10000).toFixed(1)}萬</b></span>
-             <span>美 <b class="text-indigo-400">${(item.us / 10000).toFixed(1)}萬</b></span>
-             <span>IB <b class="text-purple-400">${(item.ib / 10000).toFixed(1)}萬</b></span>
-             <span>現 <b class="text-emerald-400">${(item.cash / 10000).toFixed(1)}萬</b></span>`;
+          ? `<span>台<b>•••</b></span><span>美<b>•••</b></span><span>IB<b>•••</b></span><span>現<b>•••</b></span>`
+          : `<span>台<b class="text-sky-400 ml-0.5">${(item.tw / 10000).toFixed(1)}萬</b></span>
+             <span>美<b class="text-indigo-400 ml-0.5">${(item.us / 10000).toFixed(1)}萬</b></span>
+             <span>IB<b class="text-purple-400 ml-0.5">${(item.ib / 10000).toFixed(1)}萬</b></span>
+             <span>現<b class="text-emerald-400 ml-0.5">${(item.cash / 10000).toFixed(1)}萬</b></span>`;
       };
 
       const hidePlanPoint = () => {
@@ -4015,11 +4024,13 @@
         if (dotGrp) dotGrp.setAttribute('opacity', '0');
       };
 
+      activeHidePlanPoint = hidePlanPoint;
       svg.onmousemove = (e) => showPlanPointAt(e.clientX);
-      svg.onclick = (e) => showPlanPointAt(e.clientX);
       svg.onmouseleave = hidePlanPoint;
       svg.ontouchstart = (e) => { if (e.touches[0]) showPlanPointAt(e.touches[0].clientX); };
       svg.ontouchmove = (e) => { if (e.touches[0]) showPlanPointAt(e.touches[0].clientX); };
+      svg.ontouchend = hidePlanPoint;
+      svg.ontouchcancel = hidePlanPoint;
     }
 
     /* ==================== 第一介面：投組 vs 跨市場純投資走勢折線圖 ==================== */
@@ -4303,12 +4314,19 @@
         if (dotsGrp) dotsGrp.setAttribute('opacity', '0');
       };
 
+      activeHideMainPoint = hideMainPoint;
       svg.onmousemove = (e) => showMainPointAt(e.clientX);
-      svg.onclick = (e) => showMainPointAt(e.clientX);
       svg.onmouseleave = hideMainPoint;
       svg.ontouchstart = (e) => { if (e.touches[0]) showMainPointAt(e.touches[0].clientX); };
       svg.ontouchmove = (e) => { if (e.touches[0]) showMainPointAt(e.touches[0].clientX); };
+      svg.ontouchend = hideMainPoint;
+      svg.ontouchcancel = hideMainPoint;
     }
+
+    document.addEventListener('touchstart', (e) => {
+      if (!e.target.closest('#svgLineChart') && typeof activeHideMainPoint === 'function') activeHideMainPoint();
+      if (!e.target.closest('#svgPlanTotalChart') && typeof activeHidePlanPoint === 'function') activeHidePlanPoint();
+    }, { passive: true });
 
     /* ==================== 純 Google Finance 行情同步與雲端互通 ==================== */
     function getGasUrl() {
@@ -5174,7 +5192,6 @@
       const todayKey = `${yyyy}-${mm}-${dd}`;
       const mins = now.getHours() * 60 + now.getMinutes();
 
-      // 美股盤後 (台北時間 05:05 後) 與台股盤後 (台北時間 13:35 後) 各自動更新一次收盤淨值
       const usCloseSlot = mins >= 305 ? `${todayKey}_US` : '';
       const twCloseSlot = mins >= 815 ? `${todayKey}_TW` : '';
       const targetSlot = twCloseSlot || usCloseSlot;
