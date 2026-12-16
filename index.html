@@ -276,10 +276,10 @@
 
     /* 懸浮彈窗與圖表提示框：同步採用頁面背景漸層疊加無色液態玻璃，避免底層文字干擾閱讀 */
     #addHoldingModal > div,
+    /* 懸浮彈窗：同步採用頁面背景漸層疊加無色液態玻璃，避免底層文字干擾閱讀 */
+    #addHoldingModal > div,
     #syncModal > div,
     #txHistoryModal > div,
-    #mainChartTooltip,
-    #planChartTooltip,
     #toast {
       background-color: var(--bg-base) !important;
       background-image: var(--glass-sheen), var(--bg-mesh) !important;
@@ -489,7 +489,7 @@
             Eddie portfolio
           </h1>
           <span class="text-[10px] sm:text-[11px] text-slate-400 font-mono flex items-center gap-1.5 tracking-tight leading-none mt-1">
-            <span>互通: <span id="topBarSyncTime" class="theme-accent-text font-bold">11/28 11:20</span></span>
+            <span>互通: <span id="topBarSyncTime" class="theme-accent-text font-bold">12/11 18:00</span></span>
             <span>·</span>
             <span id="topBarSeasonBadge">❄️</span>
             <span>·</span>
@@ -534,31 +534,31 @@
 
         <div class="flex items-center">
           <span id="kpiTotalMarketValue" class="text-[28px] sm:text-5xl font-black font-mono tracking-tight text-white leading-tight">
-            NT$2,316,994
+            NT$2,019,021
           </span>
         </div>
 
         <div id="kpiBaselineSubText" class="text-xs sm:text-sm text-white font-medium leading-relaxed">
-          <span class="inline-block">投資獲利: <span class="font-mono text-rose-400 font-bold">+NT$351,096</span></span>
+          <span class="inline-block">投資獲利: <span class="font-mono text-rose-400 font-bold">+NT$116,536</span></span>
           <span class="text-slate-500 mx-0.5">｜</span>
-          <span class="inline-block">淨資產增值 (含儲蓄): <span class="font-mono text-rose-400 font-bold">+NT$483,796 (+26.39%)</span></span>
+          <span class="inline-block">淨資產增值 (含儲蓄): <span class="font-mono text-rose-400 font-bold">+NT$185,823 (+10.14%)</span></span>
         </div>
 
         <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/15 text-xs sm:text-sm">
           <div>
             <span class="text-white text-xs sm:text-sm font-bold block">投入總本金</span>
-            <span id="kpiTotalCost" class="text-sm sm:text-lg font-black font-mono theme-accent-secondary-text block mt-0.5">NT$1,457,739</span>
+            <span id="kpiTotalCost" class="text-sm sm:text-lg font-black font-mono theme-accent-secondary-text block mt-0.5">NT$1,582,937</span>
           </div>
           <div>
             <span class="text-white text-xs sm:text-sm font-bold block">投資總獲利</span>
-            <span id="kpiTotalPnlText" class="text-sm sm:text-lg font-black font-mono text-rose-400 block mt-0.5">+NT$351,096</span>
-            <span id="kpiPnlBreakdownSub" class="text-[11px] font-mono text-slate-400 block mt-0.5 truncate">未實現 +346,736｜已實現 +4,360</span>
+            <span id="kpiTotalPnlText" class="text-sm sm:text-lg font-black font-mono text-rose-400 block mt-0.5">+NT$116,536</span>
+            <span id="kpiPnlBreakdownSub" class="text-[11px] font-mono text-slate-400 block mt-0.5 truncate">未實現 +96,080｜已實現 +20,456</span>
           </div>
           <div>
             <span class="text-white text-xs sm:text-sm font-bold block">現金活存</span>
             <div class="flex items-baseline gap-1 flex-wrap mt-0.5">
-              <span id="kpiCashTotal" class="text-sm sm:text-lg font-black font-mono text-emerald-400">NT$508,160</span>
-              <span id="kpiCashRatioBadge" class="text-xs sm:text-sm font-mono font-extrabold text-emerald-400">(21.9%)</span>
+              <span id="kpiCashTotal" class="text-sm sm:text-lg font-black font-mono text-emerald-400">NT$319,549</span>
+              <span id="kpiCashRatioBadge" class="text-xs sm:text-sm font-mono font-extrabold text-emerald-400">(15.8%)</span>
             </div>
           </div>
         </div>
@@ -571,7 +571,7 @@
             <i class="fa-solid fa-arrow-trend-up text-rose-400"></i> 純投資 YTD
           </span>
           <span id="kpiNetYtdReturn" class="text-base sm:text-xl font-black font-mono text-rose-400 block mt-0.5">
-            +29.85%
+            +12.84%
           </span>
         </div>
 
@@ -580,7 +580,7 @@
             <i class="fa-solid fa-bullseye theme-accent-text"></i> 年化 (XIRR)
           </span>
           <span id="kpiXirrReturn" class="text-base sm:text-xl font-black font-mono theme-accent-text block mt-0.5">
-            +31.42%
+            +13.51%
           </span>
         </div>
 
@@ -589,7 +589,7 @@
             <i class="fa-solid fa-shield-halved theme-accent-secondary-text"></i> 回撤 DD
           </span>
           <span id="kpiMDD" class="text-base sm:text-xl font-black font-mono theme-accent-secondary-text block mt-0.5">
-            -6.45%
+            -16.82%
           </span>
         </div>
       </div>
@@ -619,34 +619,36 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 font-mono text-xs sm:text-sm font-bold">
           <div class="glass-subcard flex items-center gap-1.5 p-2 rounded-xl truncate">
             <span class="w-2.5 h-2.5 rounded-full theme-accent-dot shrink-0"></span>
-            <span class="text-white truncate">投組: <b id="legendAlphaVal" class="theme-accent-text">+29.85%</b></span>
+            <span class="text-white truncate">投組: <b id="legendAlphaVal" class="theme-accent-text">+12.84%</b></span>
           </div>
           <div class="glass-subcard flex items-center gap-1.5 p-2 rounded-xl truncate">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
-            <span class="text-white truncate">加權: <b id="legendTaiexVal" class="text-emerald-400">+36.60%</b></span>
+            <span class="text-white truncate">加權: <b id="legendTaiexVal" class="text-emerald-400">+25.61%</b></span>
           </div>
           <div class="glass-subcard flex items-center gap-1.5 p-2 rounded-xl truncate">
             <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
-            <span class="text-white truncate">標普: <b id="legendSp500Val" class="text-amber-400">+8.34%</b></span>
+            <span class="text-white truncate">標普: <b id="legendSp500Val" class="text-amber-400">+0.51%</b></span>
           </div>
           <div class="glass-subcard flex items-center gap-1.5 p-2 rounded-xl truncate">
             <span class="w-2.5 h-2.5 rounded-full bg-fuchsia-400 shrink-0"></span>
-            <span class="text-white truncate">那指: <b id="legendNasdaqVal" class="text-fuchsia-400">+7.88%</b></span>
+            <span class="text-white truncate">那指: <b id="legendNasdaqVal" class="text-fuchsia-400">-0.56%</b></span>
           </div>
         </div>
 
-        <div id="mainChartContainer" class="glass-subcard relative w-full h-[215px] sm:h-[250px] rounded-2xl p-2 sm:p-3 overflow-visible select-none touch-pan-y">
-          <svg id="svgLineChart" class="w-full h-full overflow-visible cursor-crosshair"></svg>
-          <div id="mainChartTooltip" class="glass-card hidden absolute z-30 pointer-events-none px-2.5 py-1.5 rounded-xl text-xs font-mono space-y-1 whitespace-nowrap">
-            <div class="flex items-center justify-between gap-3 border-b border-white/15 pb-0.5">
-              <span id="ttMainDate" class="font-bold theme-accent-text">10/5</span>
-              <span id="ttMainAlpha" class="font-black text-white">投組 +38.65%</span>
+        <div id="mainChartContainer" class="glass-subcard relative w-full h-[232px] sm:h-[268px] rounded-2xl p-2 sm:p-3 flex flex-col justify-between overflow-hidden select-none touch-pan-y">
+          <div id="mainChartReadoutBar" class="flex items-center justify-between gap-1.5 text-[11px] sm:text-xs font-mono pb-1 border-b border-white/10 min-h-[22px] shrink-0">
+            <span id="mainReadoutHint" class="text-slate-400 font-sans">點擊或滑動折線節點檢視各日數據</span>
+            <div id="mainReadoutActive" class="hidden w-full flex items-center justify-between gap-1.5 flex-wrap">
+              <span class="font-bold text-white"><span id="ttMainDate" class="theme-accent-text">12/11</span> · <span id="ttMainAlpha">投組 +12.84%</span></span>
+              <span class="flex items-center gap-2 text-[10.5px] sm:text-xs">
+                <span>加權 <b id="ttMainTaiex" class="text-emerald-400">+25.61%</b></span>
+                <span>標普 <b id="ttMainSp500" class="text-amber-400">+0.51%</b></span>
+                <span>那指 <b id="ttMainNasdaq" class="text-fuchsia-400">-0.56%</b></span>
+              </span>
             </div>
-            <div class="flex items-center gap-2.5 text-[11px]">
-              <span>加權 <b id="ttMainTaiex" class="text-emerald-400">+46.54%</b></span>
-              <span>標普 <b id="ttMainSp500" class="text-amber-400">+11.22%</b></span>
-              <span>那指 <b id="ttMainNasdaq" class="text-fuchsia-400">+8.85%</b></span>
-            </div>
+          </div>
+          <div class="relative flex-1 w-full min-h-0 pt-1">
+            <svg id="svgLineChart" class="w-full h-full overflow-visible cursor-crosshair"></svg>
           </div>
         </div>
 
@@ -654,12 +656,12 @@
           <div class="glass-subcard p-2.5 sm:p-3.5 rounded-xl">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-white truncate">🇹🇼 加權大盤</span>
-              <a href="https://www.google.com/finance/quote/TAIEX:TPE" target="_blank" rel="noopener noreferrer" class="theme-accent-text hover:opacity-80" title="在 Google 財經查看加權指數">
+              <a href="https://www.google.com/finance/quote/IX0001:TPE" target="_blank" rel="noopener noreferrer" class="theme-accent-text hover:opacity-80" title="在 Google 財經查看加權指數">
                 <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
               </a>
             </div>
-            <span id="idxTaiexPrice" class="text-sm sm:text-base font-black font-mono text-white block mt-0.5">23,185.40</span>
-            <span id="idxTaiexChange" class="text-[11px] sm:text-xs font-bold font-mono text-rose-400 block">YTD ▲ 36.60%</span>
+            <span id="idxTaiexPrice" class="text-sm sm:text-base font-black font-mono text-white block mt-0.5">36,866.52</span>
+            <span id="idxTaiexChange" class="text-[11px] sm:text-xs font-bold font-mono text-rose-400 block">YTD ▲ 25.61%</span>
           </div>
 
           <div class="glass-subcard p-2.5 sm:p-3.5 rounded-xl">
@@ -669,8 +671,8 @@
                 <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
               </a>
             </div>
-            <span id="idxSp500Price" class="text-sm sm:text-base font-black font-mono text-white block mt-0.5">6,051.25</span>
-            <span id="idxSp500Change" class="text-[11px] sm:text-xs font-bold font-mono text-rose-400 block">YTD ▲ 8.34%</span>
+            <span id="idxSp500Price" class="text-sm sm:text-base font-black font-mono text-white block mt-0.5">6,893.46</span>
+            <span id="idxSp500Change" class="text-[11px] sm:text-xs font-bold font-mono text-rose-400 block">YTD ▲ 0.51%</span>
           </div>
 
           <div class="glass-subcard p-2.5 sm:p-3.5 rounded-xl">
@@ -680,8 +682,8 @@
                 <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
               </a>
             </div>
-            <span id="idxNasdaqPrice" class="text-sm sm:text-base font-black font-mono text-white block mt-0.5">19,864.80</span>
-            <span id="idxNasdaqChange" class="text-[11px] sm:text-xs font-bold font-mono text-rose-400 block">YTD ▲ 7.88%</span>
+            <span id="idxNasdaqPrice" class="text-sm sm:text-base font-black font-mono text-white block mt-0.5">23,106.43</span>
+            <span id="idxNasdaqChange" class="text-[11px] sm:text-xs font-bold font-mono text-emerald-400 block">YTD ▼ 0.56%</span>
           </div>
         </div>
       </section>
@@ -701,7 +703,7 @@
 
         <!-- 六大資產圓環圖：左側 3 類 ＋ 中央放大圓環 ＋ 右側 3 類 -->
         <div class="py-1 sm:py-2 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-2 sm:gap-4 md:gap-6 items-center">
-          <!-- 左側分類（ETF 與海外部位） -->
+          <!-- 左側分類（台股與現金資產） -->
           <div class="flex flex-col gap-2 sm:gap-3 justify-center min-w-0">
             <div id="pillBox-twEtf" data-donut-interactive="true"
                  onclick="toggleSegmentHighlight('twEtf', event)"
@@ -712,48 +714,9 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0"></span>
                 <span class="truncate">台股 ETF</span>
               </span>
-              <span id="pillPct-twEtf" class="text-sm sm:text-base md:text-lg font-mono font-black text-sky-400 sm:text-slate-200 pl-4 sm:pl-0 shrink-0">19.8%</span>
+              <span id="pillPct-twEtf" class="text-sm sm:text-base md:text-lg font-mono font-black text-sky-400 sm:text-slate-200 pl-4 sm:pl-0 shrink-0">21.9%</span>
             </div>
 
-            <div id="pillBox-usEtf" data-donut-interactive="true"
-                 onclick="toggleSegmentHighlight('usEtf', event)"
-                 onmouseenter="handleDonutHover('usEtf')"
-                 onmouseleave="handleDonutLeave()"
-                 class="glass-btn px-2.5 py-2 sm:px-3.5 sm:py-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 cursor-pointer select-none">
-              <span class="text-xs sm:text-sm md:text-base font-bold text-white flex items-center gap-1.5 sm:gap-2 truncate">
-                <span class="w-2.5 h-2.5 rounded-full bg-indigo-400 shrink-0"></span>
-                <span class="truncate">美股 ETF</span>
-              </span>
-              <span id="pillPct-usEtf" class="text-sm sm:text-base md:text-lg font-mono font-black text-indigo-400 sm:text-slate-200 pl-4 sm:pl-0 shrink-0">17.9%</span>
-            </div>
-
-            <div id="pillBox-ib" data-donut-interactive="true"
-                 onclick="toggleSegmentHighlight('ib', event)"
-                 onmouseenter="handleDonutHover('ib')"
-                 onmouseleave="handleDonutLeave()"
-                 class="glass-btn px-2.5 py-2 sm:px-3.5 sm:py-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 cursor-pointer select-none">
-              <span class="text-xs sm:text-sm md:text-base font-bold text-white flex items-center gap-1.5 sm:gap-2 truncate">
-                <span class="w-2.5 h-2.5 rounded-full bg-purple-400 shrink-0"></span>
-                <span class="truncate">IB 部位</span>
-              </span>
-              <span id="pillPct-ib" class="text-sm sm:text-base md:text-lg font-mono font-black text-purple-400 sm:text-slate-200 pl-4 sm:pl-0 shrink-0">9.9%</span>
-            </div>
-          </div>
-
-          <!-- 中央放大圓環圖 -->
-          <div class="flex flex-col items-center justify-center shrink-0">
-            <div class="relative w-44 h-44 sm:w-64 sm:h-64 md:w-72 md:h-72 flex items-center justify-center">
-              <svg id="svgDonutChart" class="w-full h-full -rotate-90"></svg>
-              <div id="donutCenterInfo" class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none transition-all duration-200 px-2 sm:px-3">
-                <span id="donutCenterLabel" class="text-[11px] sm:text-xs md:text-sm text-slate-400 font-bold tracking-wider">總資產淨值</span>
-                <span id="donutCenterTotal" class="text-sm sm:text-xl md:text-2xl font-black font-mono text-white tracking-tight my-0.5 whitespace-nowrap">NT$2,316,994</span>
-                <span id="donutCenterSub" class="text-xs sm:text-sm md:text-base theme-accent-text font-mono font-bold">100.0%</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- 右側分類（個股與現金活存） -->
-          <div class="flex flex-col gap-2 sm:gap-3 justify-center min-w-0">
             <div id="pillBox-twStock" data-donut-interactive="true"
                  onclick="toggleSegmentHighlight('twStock', event)"
                  onmouseenter="handleDonutHover('twStock')"
@@ -763,19 +726,7 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
                 <span class="truncate">台股個股</span>
               </span>
-              <span id="pillPct-twStock" class="text-sm sm:text-base md:text-lg font-mono font-black text-amber-400 sm:text-slate-200 pl-4 sm:pl-0 shrink-0">16.5%</span>
-            </div>
-
-            <div id="pillBox-usStock" data-donut-interactive="true"
-                 onclick="toggleSegmentHighlight('usStock', event)"
-                 onmouseenter="handleDonutHover('usStock')"
-                 onmouseleave="handleDonutLeave()"
-                 class="glass-btn px-2.5 py-2 sm:px-3.5 sm:py-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 cursor-pointer select-none">
-              <span class="text-xs sm:text-sm md:text-base font-bold text-white flex items-center gap-1.5 sm:gap-2 truncate">
-                <span class="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0"></span>
-                <span class="truncate">美股個股</span>
-              </span>
-              <span id="pillPct-usStock" class="text-sm sm:text-base md:text-lg font-mono font-black text-rose-400 sm:text-slate-200 pl-4 sm:pl-0 shrink-0">13.9%</span>
+              <span id="pillPct-twStock" class="text-sm sm:text-base md:text-lg font-mono font-black text-amber-400 sm:text-slate-200 pl-4 sm:pl-0 shrink-0">13.6%</span>
             </div>
 
             <div id="pillBox-cash" data-donut-interactive="true"
@@ -787,7 +738,58 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
                 <span class="truncate">現金活存</span>
               </span>
-              <span id="pillPct-cash" class="text-sm sm:text-base md:text-lg font-mono font-black text-emerald-400 sm:text-slate-200 pl-4 sm:pl-0 shrink-0">21.9%</span>
+              <span id="pillPct-cash" class="text-sm sm:text-base md:text-lg font-mono font-black text-emerald-400 sm:text-slate-200 pl-4 sm:pl-0 shrink-0">17.4%</span>
+            </div>
+          </div>
+
+          <!-- 中央放大圓環圖 -->
+          <div class="flex flex-col items-center justify-center shrink-0">
+            <div class="relative w-44 h-44 sm:w-64 sm:h-64 md:w-72 md:h-72 flex items-center justify-center">
+              <svg id="svgDonutChart" class="w-full h-full -rotate-90"></svg>
+              <div id="donutCenterInfo" class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none transition-all duration-200 px-2 sm:px-3">
+                <span id="donutCenterLabel" class="text-[11px] sm:text-xs md:text-sm text-slate-400 font-bold tracking-wider">總資產淨值</span>
+                <span id="donutCenterTotal" class="text-sm sm:text-xl md:text-2xl font-black font-mono text-white tracking-tight my-0.5 whitespace-nowrap">NT$2,019,021</span>
+                <span id="donutCenterSub" class="text-xs sm:text-sm md:text-base theme-accent-text font-mono font-bold">100.0%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右側分類（美股與海外 IB 資產） -->
+          <div class="flex flex-col gap-2 sm:gap-3 justify-center min-w-0">
+            <div id="pillBox-usEtf" data-donut-interactive="true"
+                 onclick="toggleSegmentHighlight('usEtf', event)"
+                 onmouseenter="handleDonutHover('usEtf')"
+                 onmouseleave="handleDonutLeave()"
+                 class="glass-btn px-2.5 py-2 sm:px-3.5 sm:py-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 cursor-pointer select-none">
+              <span class="text-xs sm:text-sm md:text-base font-bold text-white flex items-center gap-1.5 sm:gap-2 truncate">
+                <span class="w-2.5 h-2.5 rounded-full bg-indigo-400 shrink-0"></span>
+                <span class="truncate">美股 ETF</span>
+              </span>
+              <span id="pillPct-usEtf" class="text-sm sm:text-base md:text-lg font-mono font-black text-indigo-400 sm:text-slate-200 pl-4 sm:pl-0 shrink-0">24.9%</span>
+            </div>
+
+            <div id="pillBox-usStock" data-donut-interactive="true"
+                 onclick="toggleSegmentHighlight('usStock', event)"
+                 onmouseenter="handleDonutHover('usStock')"
+                 onmouseleave="handleDonutLeave()"
+                 class="glass-btn px-2.5 py-2 sm:px-3.5 sm:py-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 cursor-pointer select-none">
+              <span class="text-xs sm:text-sm md:text-base font-bold text-white flex items-center gap-1.5 sm:gap-2 truncate">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0"></span>
+                <span class="truncate">美股個股</span>
+              </span>
+              <span id="pillPct-usStock" class="text-sm sm:text-base md:text-lg font-mono font-black text-rose-400 sm:text-slate-200 pl-4 sm:pl-0 shrink-0">12.4%</span>
+            </div>
+
+            <div id="pillBox-ib" data-donut-interactive="true"
+                 onclick="toggleSegmentHighlight('ib', event)"
+                 onmouseenter="handleDonutHover('ib')"
+                 onmouseleave="handleDonutLeave()"
+                 class="glass-btn px-2.5 py-2 sm:px-3.5 sm:py-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 cursor-pointer select-none">
+              <span class="text-xs sm:text-sm md:text-base font-bold text-white flex items-center gap-1.5 sm:gap-2 truncate">
+                <span class="w-2.5 h-2.5 rounded-full bg-purple-400 shrink-0"></span>
+                <span class="truncate">IB 部位</span>
+              </span>
+              <span id="pillPct-ib" class="text-sm sm:text-base md:text-lg font-mono font-black text-purple-400 sm:text-slate-200 pl-4 sm:pl-0 shrink-0">9.8%</span>
             </div>
           </div>
         </div>
@@ -801,42 +803,42 @@
             </h3>
             <div class="glass-btn flex items-center flex-wrap gap-1.5 text-xs sm:text-sm md:text-base font-mono font-black px-3.5 py-1.5 rounded-xl text-white">
               <span>總資產:</span>
-              <span id="structTotalAssetVal" class="text-white">NT$2,316,994</span>
+              <span id="structTotalAssetVal" class="text-white">NT$2,019,021</span>
               <span class="text-slate-400">｜</span>
-              <span>股票 <b id="stockRatioInStockHeader" class="theme-accent-text">78.1%</b></span>
+              <span>股票 <b id="stockRatioInStockHeader" class="theme-accent-text">82.6%</b></span>
               <span class="text-slate-500">·</span>
-              <span>現金 <b id="cashRatioInStockHeader" class="text-emerald-400">21.9%</b></span>
+              <span>現金 <b id="cashRatioInStockHeader" class="text-emerald-400">17.4%</b></span>
             </div>
           </div>
 
           <div class="glass-subcard p-3.5 sm:p-4 rounded-2xl space-y-3">
             <div class="flex items-center justify-between flex-wrap gap-1.5">
               <span class="text-sm sm:text-base font-black text-white">
-                股票總市值: <b id="equityTotalMvVal" class="font-mono text-base sm:text-lg text-white">NT$1,808,835</b>
+                股票總市值: <b id="equityTotalMvVal" class="font-mono text-base sm:text-lg text-white">NT$1,667,123</b>
               </span>
               <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm md:text-base font-mono font-black text-white">
-                <span>大盤 ETF: <b id="topSummaryEtfPct" class="text-white">48.4%</b></span>
+                <span>大盤 ETF: <b id="topSummaryEtfPct" class="text-white">56.7%</b></span>
                 <span class="text-slate-500">·</span>
-                <span>個股: <b id="topSummaryStockPct" class="text-white">38.9%</b></span>
+                <span>個股: <b id="topSummaryStockPct" class="text-white">31.5%</b></span>
                 <span class="text-slate-500">·</span>
-                <span>IB: <b id="topSummaryIbPct" class="text-purple-400">12.7%</b></span>
+                <span>IB: <b id="topSummaryIbPct" class="text-purple-400">11.8%</b></span>
               </div>
             </div>
 
             <div class="w-full h-4 rounded-full bg-black/25 overflow-hidden flex border border-white/10">
-              <div id="barTopTwEtf" class="h-full bg-sky-400 transition-all duration-300" style="width: 25.4%"></div>
-              <div id="barTopTwStock" class="h-full bg-amber-400 transition-all duration-300" style="width: 21.1%"></div>
-              <div id="barTopUsEtf" class="h-full bg-indigo-400 transition-all duration-300" style="width: 23.0%"></div>
-              <div id="barTopUsStock" class="h-full bg-rose-400 transition-all duration-300" style="width: 17.8%"></div>
-              <div id="barTopIb" class="h-full bg-purple-400 transition-all duration-300" style="width: 12.7%"></div>
+              <div id="barTopTwEtf" class="h-full bg-sky-400 transition-all duration-300" style="width: 26.5%"></div>
+              <div id="barTopTwStock" class="h-full bg-amber-400 transition-all duration-300" style="width: 16.5%"></div>
+              <div id="barTopUsEtf" class="h-full bg-indigo-400 transition-all duration-300" style="width: 30.2%"></div>
+              <div id="barTopUsStock" class="h-full bg-rose-400 transition-all duration-300" style="width: 15.0%"></div>
+              <div id="barTopIb" class="h-full bg-purple-400 transition-all duration-300" style="width: 11.8%"></div>
             </div>
 
             <div class="flex items-center gap-3 sm:gap-4 flex-wrap text-xs sm:text-sm font-mono font-bold text-slate-200 pt-0.5">
-              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0"></span>台股ETF <b id="topLegTwEtf" class="text-sky-400">25.4%</b></span>
-              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>台股個股 <b id="topLegTwStock" class="text-amber-400">21.1%</b></span>
-              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-400 shrink-0"></span>美股ETF <b id="topLegUsEtf" class="text-indigo-400">23.0%</b></span>
-              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0"></span>美股個股 <b id="topLegUsStock" class="text-rose-400">17.8%</b></span>
-              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-purple-400 shrink-0"></span>IB <b id="topLegIb" class="text-purple-400">12.7%</b></span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0"></span>台股ETF <b id="topLegTwEtf" class="text-sky-400">26.5%</b></span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>台股個股 <b id="topLegTwStock" class="text-amber-400">16.5%</b></span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-400 shrink-0"></span>美股ETF <b id="topLegUsEtf" class="text-indigo-400">30.2%</b></span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0"></span>美股個股 <b id="topLegUsStock" class="text-rose-400">15.0%</b></span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-purple-400 shrink-0"></span>IB <b id="topLegIb" class="text-purple-400">11.8%</b></span>
             </div>
           </div>
 
@@ -849,60 +851,60 @@
                     大盤 ETF 總數
                   </span>
                   <span class="glass-btn px-3 py-1 rounded-xl font-mono text-xs sm:text-sm font-black text-white">
-                    佔股票 <b id="etfTotalEquityPct" class="theme-accent-text text-sm sm:text-base">48.4%</b>
+                    佔股票 <b id="etfTotalEquityPct" class="theme-accent-text text-sm sm:text-base">56.7%</b>
                   </span>
                 </div>
 
                 <div class="flex items-baseline justify-between flex-wrap gap-2">
-                  <span id="etfBreakdownTotalMv" class="text-2xl sm:text-3xl font-black font-mono text-white">NT$874,698</span>
-                  <span class="text-xs sm:text-sm font-mono text-white font-black">台美股比例 <span id="etfTwUsSplitText" class="text-sm sm:text-base"><b class="text-sky-400">52.5%</b> <span class="text-slate-400">:</span> <b class="text-indigo-400">47.5%</b></span></span>
+                  <span id="etfBreakdownTotalMv" class="text-2xl sm:text-3xl font-black font-mono text-white">NT$945,358</span>
+                  <span class="text-xs sm:text-sm font-mono text-white font-black">台美股比例 <span id="etfTwUsSplitText" class="text-sm sm:text-base"><b class="text-sky-400">46.8%</b> <span class="text-slate-400">:</span> <b class="text-indigo-400">53.2%</b></span></span>
                 </div>
 
                 <div class="w-full h-3 rounded-full bg-black/25 overflow-hidden flex border border-white/10">
-                  <div id="barTwEtf" class="h-full bg-sky-400 transition-all duration-300" style="width: 52.5%"></div>
-                  <div id="barUsEtf" class="h-full bg-indigo-400 transition-all duration-300" style="width: 47.5%"></div>
+                  <div id="barTwEtf" class="h-full bg-sky-400 transition-all duration-300" style="width: 46.8%"></div>
+                  <div id="barUsEtf" class="h-full bg-indigo-400 transition-all duration-300" style="width: 53.2%"></div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-2.5 pt-1">
                   <div class="glass-subcard p-3 sm:p-3.5 rounded-xl space-y-1.5 min-w-0">
                     <div class="flex items-center justify-between gap-1 text-xs sm:text-sm font-bold">
                       <span class="text-sky-400 flex items-center gap-1 truncate"><span class="w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>🇹🇼 台股 ETF</span>
-                      <span class="hidden sm:inline font-mono text-slate-300 shrink-0">佔ETF <b id="twEtfSharePct" class="text-sky-400">52.5%</b></span>
+                      <span class="hidden sm:inline font-mono text-slate-300 shrink-0">佔ETF <b id="twEtfSharePct" class="text-sky-400">46.8%</b></span>
                     </div>
-                    <span id="twEtfMvVal" class="text-base sm:text-lg font-black font-mono text-white block truncate">NT$459,224</span>
+                    <span id="twEtfMvVal" class="text-base sm:text-lg font-black font-mono text-white block truncate">NT$442,514</span>
                     <div class="sm:hidden text-[11px] font-mono space-y-0.5 pt-1 border-t border-white/10">
                       <div class="flex items-center justify-between text-slate-300">
                         <span>佔ETF</span>
-                        <b id="twEtfSharePctMobile" class="text-sky-400">52.5%</b>
+                        <b id="twEtfSharePctMobile" class="text-sky-400">46.8%</b>
                       </div>
                       <div class="flex items-center justify-between text-slate-300">
                         <span>佔股票</span>
-                        <b id="twEtfEquityPctMobile" class="text-white">25.4%</b>
+                        <b id="twEtfEquityPctMobile" class="text-white">26.5%</b>
                       </div>
                     </div>
                     <div class="hidden sm:block text-xs sm:text-sm font-mono text-slate-300">
-                      佔股票 <b id="twEtfEquityPct" class="text-white">25.4%</b>
+                      佔股票 <b id="twEtfEquityPct" class="text-white">26.5%</b>
                     </div>
                   </div>
 
                   <div class="glass-subcard p-3 sm:p-3.5 rounded-xl space-y-1.5 min-w-0">
                     <div class="flex items-center justify-between gap-1 text-xs sm:text-sm font-bold">
                       <span class="text-indigo-400 flex items-center gap-1 truncate"><span class="w-2 h-2 rounded-full bg-indigo-400 shrink-0"></span>🇺🇸 美股 ETF</span>
-                      <span class="hidden sm:inline font-mono text-slate-300 shrink-0">佔ETF <b id="usEtfSharePct" class="text-indigo-400">47.5%</b></span>
+                      <span class="hidden sm:inline font-mono text-slate-300 shrink-0">佔ETF <b id="usEtfSharePct" class="text-indigo-400">53.2%</b></span>
                     </div>
-                    <span id="usEtfMvVal" class="text-base sm:text-lg font-black font-mono text-white block truncate">NT$415,475</span>
+                    <span id="usEtfMvVal" class="text-base sm:text-lg font-black font-mono text-white block truncate">NT$502,844</span>
                     <div class="sm:hidden text-[11px] font-mono space-y-0.5 pt-1 border-t border-white/10">
                       <div class="flex items-center justify-between text-slate-300">
                         <span>佔ETF</span>
-                        <b id="usEtfSharePctMobile" class="text-indigo-400">47.5%</b>
+                        <b id="usEtfSharePctMobile" class="text-indigo-400">53.2%</b>
                       </div>
                       <div class="flex items-center justify-between text-slate-300">
                         <span>佔股票</span>
-                        <b id="usEtfEquityPctMobile" class="text-white">23.0%</b>
+                        <b id="usEtfEquityPctMobile" class="text-white">30.2%</b>
                       </div>
                     </div>
                     <div class="hidden sm:block text-xs sm:text-sm font-mono text-slate-300">
-                      佔股票 <b id="usEtfEquityPct" class="text-white">23.0%</b>
+                      佔股票 <b id="usEtfEquityPct" class="text-white">30.2%</b>
                     </div>
                   </div>
                 </div>
@@ -924,7 +926,7 @@
                 </div>
                 <div class="pt-1.5 border-t border-white/10 flex items-center justify-between flex-wrap gap-1">
                   <span id="etfTargetLabelPct" class="text-xs sm:text-sm text-white font-bold">距離 60% 目標差額:</span>
-                  <span id="gapEtfText" class="text-xs sm:text-sm font-black font-mono text-amber-400">需再加碼 +NT$210,603</span>
+                  <span id="gapEtfText" class="text-xs sm:text-sm font-black font-mono text-amber-400">需再加碼 +NT$54,916</span>
                 </div>
               </div>
             </div>
@@ -937,60 +939,60 @@
                     個股部位總數
                   </span>
                   <span class="glass-btn px-3 py-1 rounded-xl font-mono text-xs sm:text-sm font-black text-white">
-                    佔股票 <b id="stockTotalEquityPct" class="theme-accent-text text-sm sm:text-base">38.9%</b>
+                    佔股票 <b id="stockTotalEquityPct" class="theme-accent-text text-sm sm:text-base">31.5%</b>
                   </span>
                 </div>
 
                 <div class="flex items-baseline justify-between flex-wrap gap-2">
-                  <span id="stockBreakdownTotalMv" class="text-2xl sm:text-3xl font-black font-mono text-white">NT$704,152</span>
-                  <span class="text-xs sm:text-sm font-mono text-white font-black">台美股比例 <span id="stockTwUsSplitText" class="text-sm sm:text-base"><b class="text-amber-400">54.2%</b> <span class="text-slate-400">:</span> <b class="text-rose-400">45.8%</b></span></span>
+                  <span id="stockBreakdownTotalMv" class="text-2xl sm:text-3xl font-black font-mono text-white">NT$524,335</span>
+                  <span class="text-xs sm:text-sm font-mono text-white font-black">台美股比例 <span id="stockTwUsSplitText" class="text-sm sm:text-base"><b class="text-amber-400">52.4%</b> <span class="text-slate-400">:</span> <b class="text-rose-400">47.6%</b></span></span>
                 </div>
 
                 <div class="w-full h-3 rounded-full bg-black/25 overflow-hidden flex border border-white/10">
-                  <div id="barTwStock" class="h-full bg-amber-400 transition-all duration-300" style="width: 54.2%"></div>
-                  <div id="barUsStock" class="h-full bg-rose-400 transition-all duration-300" style="width: 45.8%"></div>
+                  <div id="barTwStock" class="h-full bg-amber-400 transition-all duration-300" style="width: 52.4%"></div>
+                  <div id="barUsStock" class="h-full bg-rose-400 transition-all duration-300" style="width: 47.6%"></div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-2.5 pt-1">
                   <div class="glass-subcard p-3 sm:p-3.5 rounded-xl space-y-1.5 min-w-0">
                     <div class="flex items-center justify-between gap-1 text-xs sm:text-sm font-bold">
                       <span class="text-amber-400 flex items-center gap-1 truncate"><span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>🇹🇼 台股個股</span>
-                      <span class="hidden sm:inline font-mono text-slate-300 shrink-0">佔個股 <b id="twStockSharePct" class="text-amber-400">54.2%</b></span>
+                      <span class="hidden sm:inline font-mono text-slate-300 shrink-0">佔個股 <b id="twStockSharePct" class="text-amber-400">52.4%</b></span>
                     </div>
-                    <span id="twStockMvVal" class="text-base sm:text-lg font-black font-mono text-white block truncate">NT$381,454</span>
+                    <span id="twStockMvVal" class="text-base sm:text-lg font-black font-mono text-white block truncate">NT$274,628</span>
                     <div class="sm:hidden text-[11px] font-mono space-y-0.5 pt-1 border-t border-white/10">
                       <div class="flex items-center justify-between text-slate-300">
                         <span>佔個股</span>
-                        <b id="twStockSharePctMobile" class="text-amber-400">54.2%</b>
+                        <b id="twStockSharePctMobile" class="text-amber-400">52.4%</b>
                       </div>
                       <div class="flex items-center justify-between text-slate-300">
                         <span>佔股票</span>
-                        <b id="twStockEquityPctMobile" class="text-white">21.1%</b>
+                        <b id="twStockEquityPctMobile" class="text-white">16.5%</b>
                       </div>
                     </div>
                     <div class="hidden sm:block text-xs sm:text-sm font-mono text-slate-300">
-                      佔股票 <b id="twStockEquityPct" class="text-white">21.1%</b>
+                      佔股票 <b id="twStockEquityPct" class="text-white">16.5%</b>
                     </div>
                   </div>
 
                   <div class="glass-subcard p-3 sm:p-3.5 rounded-xl space-y-1.5 min-w-0">
                     <div class="flex items-center justify-between gap-1 text-xs sm:text-sm font-bold">
                       <span class="text-rose-400 flex items-center gap-1 truncate"><span class="w-2 h-2 rounded-full bg-rose-400 shrink-0"></span>🇺🇸 美股個股</span>
-                      <span class="hidden sm:inline font-mono text-slate-300 shrink-0">佔個股 <b id="usStockSharePct" class="text-rose-400">45.8%</b></span>
+                      <span class="hidden sm:inline font-mono text-slate-300 shrink-0">佔個股 <b id="usStockSharePct" class="text-rose-400">47.6%</b></span>
                     </div>
-                    <span id="usStockMvVal" class="text-base sm:text-lg font-black font-mono text-white block truncate">NT$322,697</span>
+                    <span id="usStockMvVal" class="text-base sm:text-lg font-black font-mono text-white block truncate">NT$249,707</span>
                     <div class="sm:hidden text-[11px] font-mono space-y-0.5 pt-1 border-t border-white/10">
                       <div class="flex items-center justify-between text-slate-300">
                         <span>佔個股</span>
-                        <b id="usStockSharePctMobile" class="text-rose-400">45.8%</b>
+                        <b id="usStockSharePctMobile" class="text-rose-400">47.6%</b>
                       </div>
                       <div class="flex items-center justify-between text-slate-300">
                         <span>佔股票</span>
-                        <b id="usStockEquityPctMobile" class="text-white">17.8%</b>
+                        <b id="usStockEquityPctMobile" class="text-white">15.0%</b>
                       </div>
                     </div>
                     <div class="hidden sm:block text-xs sm:text-sm font-mono text-slate-300">
-                      佔股票 <b id="usStockEquityPct" class="text-white">17.8%</b>
+                      佔股票 <b id="usStockEquityPct" class="text-white">15.0%</b>
                     </div>
                   </div>
                 </div>
@@ -1012,7 +1014,7 @@
                 </div>
                 <div class="pt-1.5 border-t border-white/10 flex items-center justify-between flex-wrap gap-1">
                   <span id="singleLimitLabelPct" class="text-xs sm:text-sm text-white font-bold">對比 20% 上限水位:</span>
-                  <span id="gapSingleText" class="text-xs sm:text-sm font-black font-mono text-rose-400">超重 +NT$342,385 (宜止盈)</span>
+                  <span id="gapSingleText" class="text-xs sm:text-sm font-black font-mono text-rose-400">超重 +NT$190,910 (宜止盈)</span>
                 </div>
               </div>
             </div>
@@ -1039,15 +1041,15 @@
             <div class="glass-subcard grid grid-cols-3 gap-2 p-2.5 rounded-xl font-mono text-center">
               <div>
                 <span class="text-[11px] text-slate-400 font-sans block">帳面股票市值</span>
-                <span id="levBookEquityVal" class="text-xs sm:text-sm font-black text-white block mt-0.5">NT$1,808,835</span>
+                <span id="levBookEquityVal" class="text-xs sm:text-sm font-black text-white block mt-0.5">NT$1,667,123</span>
               </div>
               <div>
                 <span class="text-[11px] text-slate-400 font-sans block">實質總曝險</span>
-                <span id="levRealExposureVal" class="text-xs sm:text-sm font-black text-amber-400 block mt-0.5">NT$2,005,400</span>
+                <span id="levRealExposureVal" class="text-xs sm:text-sm font-black text-amber-400 block mt-0.5">NT$1,861,950</span>
               </div>
               <div>
                 <span class="text-[11px] text-slate-400 font-sans block">有效槓桿倍數</span>
-                <span id="levEffectiveRatioVal" class="text-xs sm:text-sm font-black theme-accent-text block mt-0.5">1.11x</span>
+                <span id="levEffectiveRatioVal" class="text-xs sm:text-sm font-black theme-accent-text block mt-0.5">1.12x</span>
               </div>
             </div>
           </div>
@@ -1098,7 +1100,7 @@
               個別標的資產佔比排行
             </h3>
             <button type="button" id="btnToggleWeightRanking" class="glass-btn px-2.5 py-1 rounded-xl text-xs font-bold flex items-center gap-1 shrink-0">
-              <span id="textToggleWeightRanking">展開排行 (21)</span>
+              <span id="textToggleWeightRanking">展開排行 (18)</span>
               <i id="iconToggleWeightRanking" class="fa-solid fa-chevron-down text-[10px]"></i>
             </button>
           </div>
@@ -1113,34 +1115,34 @@
               各大銀行活存明細
             </h3>
             <span class="glass-btn text-xs sm:text-sm font-mono font-black text-white px-3 py-1 rounded-xl">
-              活存總額: NT$<span id="displayBankTotal">508,160</span>
+              活存總額: NT$<span id="displayBankTotal">349,693</span>
             </span>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs sm:text-sm font-bold">
             <div class="glass-subcard p-2.5 rounded-xl space-y-1">
               <span class="text-white block">郵局:</span>
-              <input type="number" step="any" inputmode="decimal" id="bankInput-post" value="231845" oninput="handleBankDepositChange('post', this.value)" class="bank-input w-full py-1 px-2 rounded-lg border font-mono font-bold text-sm">
+              <input type="number" step="any" inputmode="decimal" id="bankInput-post" value="178385" oninput="handleBankDepositChange('post', this.value)" class="bank-input w-full py-1 px-2 rounded-lg border font-mono font-bold text-sm">
             </div>
             <div class="glass-subcard p-2.5 rounded-xl space-y-1">
               <span class="text-white block">華南:</span>
-              <input type="number" step="any" inputmode="decimal" id="bankInput-huanan" value="103707" oninput="handleBankDepositChange('huanan', this.value)" class="bank-input w-full py-1 px-2 rounded-lg border font-mono font-bold text-sm">
+              <input type="number" step="any" inputmode="decimal" id="bankInput-huanan" value="59348" oninput="handleBankDepositChange('huanan', this.value)" class="bank-input w-full py-1 px-2 rounded-lg border font-mono font-bold text-sm">
             </div>
             <div class="glass-subcard p-2.5 rounded-xl space-y-1">
               <span class="text-white block">元大:</span>
-              <input type="number" step="any" inputmode="decimal" id="bankInput-yuanta" value="93673" oninput="handleBankDepositChange('yuanta', this.value)" class="bank-input w-full py-1 px-2 rounded-lg border font-mono font-bold text-sm">
+              <input type="number" step="any" inputmode="decimal" id="bankInput-yuanta" value="41283" oninput="handleBankDepositChange('yuanta', this.value)" class="bank-input w-full py-1 px-2 rounded-lg border font-mono font-bold text-sm">
             </div>
             <div class="glass-subcard p-2.5 rounded-xl space-y-1">
               <span class="text-white block">國泰:</span>
-              <input type="number" step="any" inputmode="decimal" id="bankInput-cathay" value="44259" oninput="handleBankDepositChange('cathay', this.value)" class="bank-input w-full py-1 px-2 rounded-lg border font-mono font-bold text-sm">
+              <input type="number" step="any" inputmode="decimal" id="bankInput-cathay" value="11634" oninput="handleBankDepositChange('cathay', this.value)" class="bank-input w-full py-1 px-2 rounded-lg border font-mono font-bold text-sm">
             </div>
             <div class="glass-subcard p-2.5 rounded-xl space-y-1">
               <span class="text-white block">LineBank:</span>
-              <input type="number" step="any" inputmode="decimal" id="bankInput-linebank" value="33798" oninput="handleBankDepositChange('linebank', this.value)" class="bank-input w-full py-1 px-2 rounded-lg border font-mono font-bold text-sm">
+              <input type="number" step="any" inputmode="decimal" id="bankInput-linebank" value="15323" oninput="handleBankDepositChange('linebank', this.value)" class="bank-input w-full py-1 px-2 rounded-lg border font-mono font-bold text-sm">
             </div>
             <div class="glass-subcard p-2.5 rounded-xl space-y-1">
               <span class="text-white block">合庫:</span>
-              <input type="number" step="any" inputmode="decimal" id="bankInput-tcb" value="878" oninput="handleBankDepositChange('tcb', this.value)" class="bank-input w-full py-1 px-2 rounded-lg border font-mono font-bold text-sm">
+              <input type="number" step="any" inputmode="decimal" id="bankInput-tcb" value="13576" oninput="handleBankDepositChange('tcb', this.value)" class="bank-input w-full py-1 px-2 rounded-lg border font-mono font-bold text-sm">
             </div>
           </div>
 
@@ -1148,9 +1150,9 @@
             <div class="glass-subcard p-2.5 rounded-xl flex items-center justify-between gap-3">
               <div class="min-w-0">
                 <span class="text-purple-400 block">🌐 IB 美金現金 (USD)</span>
-                <span id="ibUsdNtdPreview" class="text-xs font-mono text-slate-400 block mt-0.5">折合台幣 ≈ NT$53,657</span>
+                <span id="ibUsdNtdPreview" class="text-xs font-mono text-slate-400 block mt-0.5">折合台幣 ≈ NT$30,144</span>
               </div>
-              <input type="number" step="any" inputmode="decimal" id="bankInput-ib_usd" value="1656.61" oninput="handleBankDepositChange('ib_usd', this.value)" class="bank-input w-32 py-1.5 px-2.5 rounded-lg border text-right font-mono font-bold text-sm shrink-0">
+              <input type="number" step="any" inputmode="decimal" id="bankInput-ib_usd" value="911.15" oninput="handleBankDepositChange('ib_usd', this.value)" class="bank-input w-32 py-1.5 px-2.5 rounded-lg border text-right font-mono font-bold text-sm shrink-0">
             </div>
 
             <div class="glass-subcard p-2.5 rounded-xl flex items-center justify-between gap-3">
@@ -1161,7 +1163,7 @@
                 </span>
                 <span class="text-xs text-slate-400 block mt-0.5">Google Finance 自動更新，亦可手動微調</span>
               </div>
-              <input type="number" step="0.0001" inputmode="decimal" id="usdTwdRateInput" value="32.3899" oninput="handleUsdTwdRateChange(this.value)" class="w-28 py-1.5 px-2.5 rounded-lg border text-right font-mono font-bold text-sm shrink-0">
+              <input type="number" step="0.0001" inputmode="decimal" id="usdTwdRateInput" value="33.0835" oninput="handleUsdTwdRateChange(this.value)" class="w-28 py-1.5 px-2.5 rounded-lg border text-right font-mono font-bold text-sm shrink-0">
             </div>
           </div>
         </div>
@@ -1174,10 +1176,10 @@
         <div class="flex items-center justify-between gap-1.5">
           <div class="glass-subcard flex items-center gap-1 p-0.5 rounded-lg sm:rounded-xl overflow-x-auto no-scrollbar flex-1">
             <button onclick="filterHoldings('ALL')" id="filterBtn-ALL" class="filter-btn glass-btn-active px-2 py-1 sm:px-2.5 rounded-md sm:rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap">
-              全部(<span id="count-ALL">21</span>)
+              全部(<span id="count-ALL">18</span>)
             </button>
             <button onclick="filterHoldings('TW')" id="filterBtn-TW" class="filter-btn glass-pill-idle px-2 py-1 sm:px-2.5 rounded-md sm:rounded-lg text-xs sm:text-sm font-bold text-slate-300 whitespace-nowrap">
-              🇹🇼台股(<span id="count-TW">11</span>)
+              🇹🇼台股(<span id="count-TW">8</span>)
             </button>
             <button onclick="filterHoldings('US')" id="filterBtn-US" class="filter-btn glass-pill-idle px-2 py-1 sm:px-2.5 rounded-md sm:rounded-lg text-xs sm:text-sm font-bold text-slate-300 whitespace-nowrap">
               🇺🇸美股(<span id="count-US">6</span>)
@@ -1189,10 +1191,10 @@
               ETF(<span id="count-ETF">8</span>)
             </button>
             <button onclick="filterHoldings('STOCK')" id="filterBtn-STOCK" class="filter-btn glass-pill-idle px-2 py-1 sm:px-2.5 rounded-md sm:rounded-lg text-xs sm:text-sm font-bold text-slate-300 whitespace-nowrap">
-              個股(<span id="count-STOCK">13</span>)
+              個股(<span id="count-STOCK">10</span>)
             </button>
-            <button onclick="filterHoldings('CLOSED')" id="filterBtn-CLOSED" class="filter-btn glass-pill-idle hidden px-2 py-1 sm:px-2.5 rounded-md sm:rounded-lg text-xs sm:text-sm font-bold text-slate-300 whitespace-nowrap">
-              已清倉(<span id="count-CLOSED">0</span>)
+            <button onclick="filterHoldings('CLOSED')" id="filterBtn-CLOSED" class="filter-btn glass-pill-idle px-2 py-1 sm:px-2.5 rounded-md sm:rounded-lg text-xs sm:text-sm font-bold text-slate-300 whitespace-nowrap">
+              已清倉(<span id="count-CLOSED">3</span>)
             </button>
           </div>
 
@@ -1253,14 +1255,14 @@
             <div class="lg:col-span-7 space-y-2">
               <div class="flex justify-between items-baseline font-mono">
                 <span class="text-sm sm:text-base text-white font-bold">目標達成率:</span>
-                <span id="planTargetPct" class="text-2xl sm:text-4xl font-black theme-accent-text">92.68%</span>
+                <span id="planTargetPct" class="text-2xl sm:text-4xl font-black theme-accent-text">80.76%</span>
               </div>
               <div class="w-full h-3.5 rounded-full bg-black/25 overflow-hidden border border-white/15 p-0.5">
-                <div id="planProgressBar" class="h-full rounded-full theme-progress-fill transition-all duration-500" style="width: 92.68%"></div>
+                <div id="planProgressBar" class="h-full rounded-full theme-progress-fill transition-all duration-500" style="width: 80.76%"></div>
               </div>
               <div class="flex justify-between text-xs sm:text-sm font-bold pt-1">
-                <span class="text-slate-300">目前總資產: <span id="planCurrentMv" class="text-white font-mono font-black">NT$2,316,994</span></span>
-                <span class="text-slate-300">距離達標僅差: <span id="planGapValue" class="theme-accent-secondary-text font-mono font-black">NT$183,006</span></span>
+                <span class="text-slate-300">目前總資產: <span id="planCurrentMv" class="text-white font-mono font-black">NT$2,019,021</span></span>
+                <span class="text-slate-300">距離達標僅差: <span id="planGapValue" class="theme-accent-secondary-text font-mono font-black">NT$480,979</span></span>
               </div>
             </div>
 
@@ -1283,10 +1285,10 @@
               <span class="text-white flex items-center gap-1.5">
                 <i class="fa-solid fa-stairs theme-accent-text"></i> 長期千萬資產階梯進度
               </span>
-              <span id="ladderOverallPct" class="theme-accent-text font-mono font-black">23.17% (距千萬)</span>
+              <span id="ladderOverallPct" class="theme-accent-text font-mono font-black">20.19% (距千萬)</span>
             </div>
             <div class="w-full h-2.5 rounded-full bg-black/25 overflow-hidden border border-white/15 p-0.5">
-              <div id="ladderProgressBar" class="h-full rounded-full theme-progress-fill transition-all duration-500" style="width: 23.17%"></div>
+              <div id="ladderProgressBar" class="h-full rounded-full theme-progress-fill transition-all duration-500" style="width: 20.19%"></div>
             </div>
             <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold pt-0.5">
               <div class="glass-subcard p-2 rounded-xl">
@@ -1315,27 +1317,30 @@
             <div class="glass-subcard flex items-center gap-1.5 px-2.5 py-1 rounded-xl font-mono text-xs sm:text-sm font-bold shrink-0">
               <span class="w-2 h-2 rounded-full theme-accent-dot"></span>
               <span class="text-white">總數:</span>
-              <b id="legPlanTotalOnly" class="theme-accent-text">231.7萬</b>
+              <b id="legPlanTotalOnly" class="theme-accent-text">201.9萬</b>
             </div>
           </div>
 
-          <div id="planChartContainer" class="glass-subcard relative w-full h-[220px] sm:h-[250px] rounded-2xl p-2 sm:p-4 overflow-visible select-none touch-pan-y">
-            <svg id="svgPlanTotalChart" class="w-full h-full overflow-visible cursor-crosshair"></svg>
-            <div id="planChartTooltip" class="glass-card hidden absolute z-30 pointer-events-none px-2.5 py-1.5 rounded-xl text-xs font-mono space-y-1 min-w-[166px] max-w-[230px]">
-              <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-0.5">
-                <span id="ttPlanDate" class="font-bold theme-accent-text">2026/1/5</span>
-                <span id="ttPlanWan" class="glass-subcard text-[11px] px-1.5 py-0.5 rounded theme-accent-text font-bold">183.3萬</span>
+          <div id="planChartContainer" class="glass-subcard relative w-full h-[238px] sm:h-[268px] rounded-2xl p-2 sm:p-3.5 flex flex-col justify-between overflow-hidden select-none touch-pan-y">
+            <div id="planChartReadoutBar" class="flex items-center justify-between gap-1.5 text-[11px] sm:text-xs font-mono pb-1 border-b border-white/10 min-h-[22px] shrink-0">
+              <span id="planReadoutHint" class="text-slate-400 font-sans">點擊或滑動節點檢視各月淨值明細</span>
+              <div id="planReadoutActive" class="hidden w-full flex items-center justify-between gap-1.5 flex-wrap">
+                <span class="font-bold text-white">
+                  <span id="ttPlanDate" class="theme-accent-text">2026/12/11</span>
+                  <span class="mx-1 text-slate-500">·</span>
+                  <span id="ttPlanTotal" class="font-black">NT$2,019,021</span>
+                  <span id="ttPlanWan" class="theme-accent-text ml-1">(201.9萬)</span>
+                </span>
+                <span id="ttPlanBreakdown" class="flex items-center gap-2 text-[10.5px] sm:text-xs text-slate-300">
+                  <span>台 <b class="text-sky-400">71.3萬</b></span>
+                  <span>美 <b class="text-indigo-400">76.8萬</b></span>
+                  <span>IB <b class="text-purple-400">21.8萬</b></span>
+                  <span>現 <b class="text-emerald-400">32.0萬</b></span>
+                </span>
               </div>
-              <div class="flex items-baseline justify-between gap-2">
-                <span class="text-slate-400 text-[11px]">總資產:</span>
-                <span id="ttPlanTotal" class="text-xs sm:text-sm font-black text-white">NT$1,833,198</span>
-              </div>
-              <div id="ttPlanBreakdown" class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[11px] text-slate-300 pt-0.5 border-t border-white/10">
-                <span>台股: <b class="text-sky-400">38.8萬</b></span>
-                <span>美股: <b class="text-indigo-400">48.1萬</b></span>
-                <span>IB: <b class="text-purple-400">14.4萬</b></span>
-                <span>現金: <b class="text-emerald-400">82.0萬</b></span>
-              </div>
+            </div>
+            <div class="relative flex-1 w-full min-h-0 pt-1">
+              <svg id="svgPlanTotalChart" class="w-full h-full overflow-visible cursor-crosshair"></svg>
             </div>
           </div>
         </section>
@@ -1549,7 +1554,7 @@
       <div class="glass-subcard p-3.5 rounded-2xl space-y-2.5">
         <div class="flex items-center justify-between text-xs font-bold">
           <span class="text-white">最後雲端互通時間:</span>
-          <span id="modalSyncTimeDisplay" class="font-mono theme-accent-text">2026/11/28 11:20:00</span>
+          <span id="modalSyncTimeDisplay" class="font-mono theme-accent-text">2026/12/11 18:00:00</span>
         </div>
         <div class="grid grid-cols-2 gap-2">
           <button onclick="uploadToCloud()" class="glass-btn glass-btn-active py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5">
@@ -1669,15 +1674,15 @@
           </div>
           <div>
             <span class="text-[10px] text-slate-400 font-sans block">持有成本 (<span id="txSummaryCurr0">TWD</span>)</span>
-            <span id="txSummaryCost" class="text-sm sm:text-base font-black theme-accent-secondary-text block mt-0.5">239,439</span>
+            <span id="txSummaryCost" class="text-sm sm:text-base font-black theme-accent-secondary-text block mt-0.5">239,423</span>
           </div>
           <div>
             <span class="text-[10px] text-slate-400 font-sans block">均價 (成本÷股數)</span>
-            <span id="txSummaryAvg" class="text-sm sm:text-base font-black text-white block mt-0.5">80.08</span>
+            <span id="txSummaryAvg" class="text-sm sm:text-base font-black text-white block mt-0.5">80.07</span>
           </div>
           <div>
             <span class="text-[10px] text-slate-400 font-sans block">目前市價 (<span id="txSummaryCurr2">TWD</span>)</span>
-            <span id="txSummaryCur" class="text-sm sm:text-base font-black theme-accent-text block mt-0.5">86.15</span>
+            <span id="txSummaryCur" class="text-sm sm:text-base font-black theme-accent-text block mt-0.5">86.50</span>
           </div>
         </div>
 
@@ -1914,7 +1919,7 @@
       showToast(`🔤 介面字體已切換為「${labelMap[size]}」`);
     }
 
-    /* ==================== 狀態與預設投資組合資料 ==================== */
+    /* ==================== 狀態與 2026/12/11 最新投資組合資料 ==================== */
     let currentMainTab = 1;
     let activeTimeframe = 'YTD';
     let activeFilter = 'ALL';
@@ -1936,24 +1941,24 @@
     let deletedHistoryBackup = null;
     let deletedTxBackup = null;
 
-    let usTwdRate = 32.3899;
+    let usTwdRate = 33.0835;
     let monthlyDeposit = 45000;
     let targetGoalAmount = 2500000;
     let targetEtfRatio = 60;
     let maxSingleRatio = 20;
     let brokerFeeDiscount = 0.28;
-    let currentMonthMemo = '';
+    let currentMonthMemo = '12月持股再平衡：出清台光電、台達電，加碼 0050、00631L 與 QQQM';
     let lastLiveStats = null;
-    let archivedPnl = { realized: 4360, overflow: 0 };
+    let archivedPnl = { realized: 20456, overflow: 0 };
 
     let bankDeposits = {
-      post: 231845,
-      huanan: 103707,
-      yuanta: 93673,
-      cathay: 44259,
-      linebank: 33798,
-      tcb: 878,
-      ib_usd: 1656.61
+      post: 178385,
+      huanan: 59348,
+      yuanta: 41283,
+      cathay: 11634,
+      linebank: 15323,
+      tcb: 13576,
+      ib_usd: 911.15
     };
 
     const LEVERAGE_MULTIPLIERS = {
@@ -1963,30 +1968,31 @@
     };
 
     const STOCK_DATABASE = {
-      '0050': { name: '元大台灣50', market: 'TW', category: 'ETF', price: 86.15 },
-      '00923': { name: '群益台ESG低碳50', market: 'TW', category: 'ETF', price: 32.06 },
-      '00631L': { name: '元大台灣50正2', market: 'TW', category: 'ETF', price: 54.50 },
+      '0050': { name: '元大台灣50', market: 'TW', category: 'ETF', price: 86.50 },
+      '00923': { name: '群益台ESG低碳50', market: 'TW', category: 'ETF', price: 31.16 },
+      '00631L': { name: '元大台灣50正2', market: 'TW', category: 'ETF', price: 22.00 },
       '0056': { name: '元大高股息', market: 'TW', category: 'ETF', price: 37.50 },
       '00878': { name: '國泰永續高股息', market: 'TW', category: 'ETF', price: 22.80 },
       '00919': { name: '群益台灣精選高息', market: 'TW', category: 'ETF', price: 23.60 },
-      '2002': { name: '中鋼', market: 'TW', category: 'STOCK', price: 19.70 },
-      '2383': { name: '台光電', market: 'TW', category: 'STOCK', price: 2286.87 },
-      '2308': { name: '台達電', market: 'TW', category: 'STOCK', price: 1581.07 },
-      '2330': { name: '台積電', market: 'TW', category: 'STOCK', price: 1979.13 },
-      '2454': { name: '聯發科', market: 'TW', category: 'STOCK', price: 1732.02 },
-      '2646': { name: '星宇航空', market: 'TW', category: 'STOCK', price: 22.45 },
-      '3017': { name: '奇鋐', market: 'TW', category: 'STOCK', price: 1719.04 },
-      '3081': { name: '聯亞', market: 'TW', category: 'STOCK', price: 1621.74 },
-      'VOO': { name: '先鋒標普500 ETF', market: 'US', category: 'ETF', price: 660.12 },
-      'QQQ': { name: '那斯達克100 ETF', market: 'US', category: 'ETF', price: 636.85 },
-      'QQQM': { name: '那斯達克微型 ETF', market: 'US', category: 'ETF', price: 263.40 },
-      'QLD': { name: 'ProShares 兩倍做多納指100', market: 'IB', category: 'ETF', price: 82.50 },
-      'SOXL': { name: 'Direxion 三倍做多半導體', market: 'IB', category: 'ETF', price: 78.40 },
-      'NVDA': { name: '輝達', market: 'US', category: 'STOCK', price: 196.42 },
-      'MSFT': { name: '微軟', market: 'US', category: 'STOCK', price: 428.50 },
-      'GOOG': { name: 'Alphabet (谷歌)', market: 'US', category: 'STOCK', price: 325.10 },
-      'AAPL': { name: '蘋果公司', market: 'IB', category: 'STOCK', price: 268.30 },
-      'IBKR': { name: '盈透證券集團', market: 'IB', category: 'STOCK', price: 78.90 }
+      '2002': { name: '中鋼', market: 'TW', category: 'STOCK', price: 16.95 },
+      '2383': { name: '台光電', market: 'TW', category: 'STOCK', price: 3775.00 },
+      '2308': { name: '台達電', market: 'TW', category: 'STOCK', price: 971.00 },
+      '2330': { name: '台積電', market: 'TW', category: 'STOCK', price: 2020.00 },
+      '2454': { name: '聯發科', market: 'TW', category: 'STOCK', price: 3510.00 },
+      '2646': { name: '星宇航空', market: 'TW', category: 'STOCK', price: 17.65 },
+      '3017': { name: '奇鋐', market: 'TW', category: 'STOCK', price: 2360.00 },
+      '3081': { name: '聯亞', market: 'TW', category: 'STOCK', price: 1420.00 },
+      'VOO': { name: '先鋒標普500 ETF', market: 'US', category: 'ETF', price: 633.02 },
+      'QQQ': { name: '那斯達克100 ETF', market: 'US', category: 'ETF', price: 626.53 },
+      'QQQM': { name: '那斯達克微型 ETF', market: 'US', category: 'ETF', price: 257.95 },
+      'QLD': { name: 'ProShares 兩倍做多納指100', market: 'IB', category: 'ETF', price: 66.07 },
+      'SOXL': { name: 'Direxion 三倍做多半導體', market: 'IB', category: 'ETF', price: 30.14 },
+      'SSO': { name: 'ProShares 兩倍做多標普500', market: 'IB', category: 'ETF', price: 55.24 },
+      'NVDA': { name: '輝達', market: 'US', category: 'STOCK', price: 119.22 },
+      'MSFT': { name: '微軟', market: 'US', category: 'STOCK', price: 422.28 },
+      'GOOG': { name: 'Alphabet (谷歌)', market: 'US', category: 'STOCK', price: 258.92 },
+      'AAPL': { name: '蘋果公司', market: 'IB', category: 'STOCK', price: 327.68 },
+      'IBKR': { name: '盈透證券集團', market: 'IB', category: 'STOCK', price: 75.14 }
     };
 
     const OTC_TW_SYMBOLS = new Set(['3081', '8069', '5347', '6488', '3293', '5274', '6510', '3529', '5483', '6182', '8299']);
@@ -1998,7 +2004,7 @@
         return `https://www.google.com/finance/quote/${encodeURIComponent(sym)}:${ex}`;
       }
       const usExMap = {
-        'VOO': 'NYSEARCA', 'QLD': 'NYSEARCA', 'SOXL': 'NYSEARCA', 'SPY': 'NYSEARCA', 'IVV': 'NYSEARCA', 'VT': 'NYSEARCA', 'VTI': 'NYSEARCA',
+        'VOO': 'NYSEARCA', 'QLD': 'NYSEARCA', 'SOXL': 'NYSEARCA', 'SSO': 'NYSEARCA', 'SPY': 'NYSEARCA', 'IVV': 'NYSEARCA', 'VT': 'NYSEARCA', 'VTI': 'NYSEARCA',
         'QQQ': 'NASDAQ', 'QQQM': 'NASDAQ', 'NVDA': 'NASDAQ', 'MSFT': 'NASDAQ', 'GOOG': 'NASDAQ', 'AAPL': 'NASDAQ', 'IBKR': 'NASDAQ'
       };
       const ex = usExMap[sym] || 'NASDAQ';
@@ -2006,73 +2012,74 @@
     }
 
     let holdings = [
-      { id: 'tw-0050', market: 'TW', symbol: '0050', name: '元大台灣50', category: 'ETF', shares: 2990, exactTotalCost: 239439, avgPrice: 80.08, currentPrice: 86.15, link: getGoogleFinanceUrl('0050', 'TW'), transactions: [] },
-      { id: 'tw-00923', market: 'TW', symbol: '00923', name: '群益台ESG低碳50', category: 'ETF', shares: 4000, exactTotalCost: 112640, avgPrice: 28.16, currentPrice: 32.06, link: getGoogleFinanceUrl('00923', 'TW'), transactions: [] },
-      { id: 'tw-00631l', market: 'TW', symbol: '00631L', name: '元大台灣50正2', category: 'ETF', shares: 1347, exactTotalCost: 65330, avgPrice: 48.50, currentPrice: 54.50, link: getGoogleFinanceUrl('00631L', 'TW'), transactions: [] },
-      { id: 'us-voo', market: 'US', symbol: 'VOO', name: '先鋒標普500 ETF', category: 'ETF', shares: 7.5, exactTotalCost: 4230, avgPrice: 564.00, currentPrice: 660.12, link: getGoogleFinanceUrl('VOO', 'US'), transactions: [] },
-      { id: 'us-qqq', market: 'US', symbol: 'QQQ', name: '那斯達克100 ETF', category: 'ETF', shares: 6.2, exactTotalCost: 3441, avgPrice: 555.00, currentPrice: 636.85, link: getGoogleFinanceUrl('QQQ', 'US'), transactions: [] },
-      { id: 'us-qqqm', market: 'US', symbol: 'QQQM', name: '那斯達克微型 ETF', category: 'ETF', shares: 14.9, exactTotalCost: 3397.2, avgPrice: 228.00, currentPrice: 263.40, link: getGoogleFinanceUrl('QQQM', 'US'), transactions: [] },
-      { id: 'ib-qld', market: 'IB', symbol: 'QLD', name: 'ProShares 兩倍做多納指100', category: 'ETF', shares: 32, exactTotalCost: 2272, avgPrice: 71.00, currentPrice: 82.50, link: getGoogleFinanceUrl('QLD', 'IB'), transactions: [] },
-      { id: 'ib-soxl', market: 'IB', symbol: 'SOXL', name: 'Direxion 三倍做多半導體', category: 'ETF', shares: 24, exactTotalCost: 1512, avgPrice: 63.00, currentPrice: 78.40, link: getGoogleFinanceUrl('SOXL', 'IB'), transactions: [] },
-      { id: 'tw-2002', market: 'TW', symbol: '2002', name: '中鋼', category: 'STOCK', shares: 2566, exactTotalCost: 52603, avgPrice: 20.50, currentPrice: 19.70, link: getGoogleFinanceUrl('2002', 'TW'), transactions: [] },
-      { id: 'tw-2383', market: 'TW', symbol: '2383', name: '台光電', category: 'STOCK', shares: 23, exactTotalCost: 41400, avgPrice: 1800.00, currentPrice: 2286.87, link: getGoogleFinanceUrl('2383', 'TW'), transactions: [] },
-      { id: 'tw-2308', market: 'TW', symbol: '2308', name: '台達電', category: 'STOCK', shares: 25, exactTotalCost: 31250, avgPrice: 1250.00, currentPrice: 1581.07, link: getGoogleFinanceUrl('2308', 'TW'), transactions: [] },
-      { id: 'tw-2330', market: 'TW', symbol: '2330', name: '台積電', category: 'STOCK', shares: 43, exactTotalCost: 68800, avgPrice: 1600.00, currentPrice: 1979.13, link: getGoogleFinanceUrl('2330', 'TW'), transactions: [] },
-      { id: 'tw-2454', market: 'TW', symbol: '2454', name: '聯發科', category: 'STOCK', shares: 31, exactTotalCost: 46500, avgPrice: 1500.00, currentPrice: 1732.02, link: getGoogleFinanceUrl('2454', 'TW'), transactions: [] },
-      { id: 'tw-2646', market: 'TW', symbol: '2646', name: '星宇航空', category: 'STOCK', shares: 1000, exactTotalCost: 23500, avgPrice: 23.50, currentPrice: 22.45, link: getGoogleFinanceUrl('2646', 'TW'), transactions: [] },
-      { id: 'tw-3017', market: 'TW', symbol: '3017', name: '奇鋐', category: 'STOCK', shares: 28, exactTotalCost: 39200, avgPrice: 1400.00, currentPrice: 1719.04, link: getGoogleFinanceUrl('3017', 'TW'), transactions: [] },
-      { id: 'tw-3081', market: 'TW', symbol: '3081', name: '聯亞', category: 'STOCK', shares: 18, exactTotalCost: 23400, avgPrice: 1300.00, currentPrice: 1621.74, link: getGoogleFinanceUrl('3081', 'TW'), transactions: [] },
-      { id: 'us-nvda', market: 'US', symbol: 'NVDA', name: '輝達', category: 'STOCK', shares: 22, exactTotalCost: 3564, avgPrice: 162.00, currentPrice: 196.42, link: getGoogleFinanceUrl('NVDA', 'US'), transactions: [] },
-      { id: 'us-msft', market: 'US', symbol: 'MSFT', name: '微軟', category: 'STOCK', shares: 6.5, exactTotalCost: 2535, avgPrice: 390.00, currentPrice: 428.50, link: getGoogleFinanceUrl('MSFT', 'US'), transactions: [] },
-      { id: 'us-goog', market: 'US', symbol: 'GOOG', name: 'Alphabet (谷歌)', category: 'STOCK', shares: 8.8, exactTotalCost: 2420, avgPrice: 275.00, currentPrice: 325.10, link: getGoogleFinanceUrl('GOOG', 'US'), transactions: [] },
-      { id: 'ib-aapl', market: 'IB', symbol: 'AAPL', name: '蘋果公司', category: 'STOCK', shares: 5.5, exactTotalCost: 1292.5, avgPrice: 235.00, currentPrice: 268.30, link: getGoogleFinanceUrl('AAPL', 'IB'), transactions: [] },
-      { id: 'ib-ibkr', market: 'IB', symbol: 'IBKR', name: '盈透證券集團', category: 'STOCK', shares: 14, exactTotalCost: 924, avgPrice: 66.00, currentPrice: 78.90, link: getGoogleFinanceUrl('IBKR', 'IB'), transactions: [] }
+      { id: 'tw-0050', market: 'TW', symbol: '0050', name: '元大台灣50', category: 'ETF', shares: 2990, exactTotalCost: 239423, avgPrice: 80.07, currentPrice: 86.50, link: getGoogleFinanceUrl('0050', 'TW'), transactions: [] },
+      { id: 'tw-00923', market: 'TW', symbol: '00923', name: '群益台ESG低碳50', category: 'ETF', shares: 3430, exactTotalCost: 71258, avgPrice: 20.77, currentPrice: 31.16, link: getGoogleFinanceUrl('00923', 'TW'), transactions: [] },
+      { id: 'tw-00631l', market: 'TW', symbol: '00631L', name: '元大台灣50正2', category: 'ETF', shares: 3500, exactTotalCost: 94609, avgPrice: 27.03, currentPrice: 22.00, link: getGoogleFinanceUrl('00631L', 'TW'), transactions: [] },
+      { id: 'us-voo', market: 'US', symbol: 'VOO', name: '先鋒標普500 ETF', category: 'ETF', shares: 14.40874, exactTotalCost: 8306.80, avgPrice: 600.95, currentPrice: 633.02, link: getGoogleFinanceUrl('VOO', 'US'), transactions: [] },
+      { id: 'us-qqq', market: 'US', symbol: 'QQQ', name: '那斯達克100 ETF', category: 'ETF', shares: 3.49593, exactTotalCost: 1708.01, avgPrice: 499.53, currentPrice: 626.53, link: getGoogleFinanceUrl('QQQ', 'US'), transactions: [] },
+      { id: 'us-qqqm', market: 'US', symbol: 'QQQM', name: '那斯達克微型 ETF', category: 'ETF', shares: 15.0765, exactTotalCost: 4162.65, avgPrice: 276.05, currentPrice: 257.95, link: getGoogleFinanceUrl('QQQM', 'US'), transactions: [] },
+      { id: 'ib-qld', market: 'IB', symbol: 'QLD', name: 'ProShares 兩倍做多納指100', category: 'ETF', shares: 32, exactTotalCost: 2272, avgPrice: 71.00, currentPrice: 66.07, link: getGoogleFinanceUrl('QLD', 'IB'), transactions: [] },
+      { id: 'ib-soxl', market: 'IB', symbol: 'SOXL', name: 'Direxion 三倍做多半導體', category: 'ETF', shares: 24, exactTotalCost: 1512, avgPrice: 63.00, currentPrice: 30.14, link: getGoogleFinanceUrl('SOXL', 'IB'), transactions: [] },
+      { id: 'tw-2002', market: 'TW', symbol: '2002', name: '中鋼', category: 'STOCK', shares: 3000, exactTotalCost: 65116, avgPrice: 21.71, currentPrice: 16.95, link: getGoogleFinanceUrl('2002', 'TW'), transactions: [] },
+      { id: 'tw-2330', market: 'TW', symbol: '2330', name: '台積電', category: 'STOCK', shares: 15, exactTotalCost: 34303, avgPrice: 2286.87, currentPrice: 2020.00, link: getGoogleFinanceUrl('2330', 'TW'), transactions: [] },
+      { id: 'tw-2454', market: 'TW', symbol: '2454', name: '聯發科', category: 'STOCK', shares: 49, exactTotalCost: 86043, avgPrice: 1755.98, currentPrice: 3510.00, link: getGoogleFinanceUrl('2454', 'TW'), transactions: [] },
+      { id: 'tw-2646', market: 'TW', symbol: '2646', name: '星宇航空', category: 'STOCK', shares: 1137, exactTotalCost: 31877, avgPrice: 28.04, currentPrice: 17.65, link: getGoogleFinanceUrl('2646', 'TW'), transactions: [] },
+      { id: 'tw-3081', market: 'TW', symbol: '3081', name: '聯亞', category: 'STOCK', shares: 1, exactTotalCost: 0, avgPrice: 0, currentPrice: 1420.00, link: getGoogleFinanceUrl('3081', 'TW'), transactions: [] },
+      { id: 'us-nvda', market: 'US', symbol: 'NVDA', name: '輝達', category: 'STOCK', shares: 22, exactTotalCost: 2975.59, avgPrice: 140.23, currentPrice: 119.22, link: getGoogleFinanceUrl('NVDA', 'US'), transactions: [] },
+      { id: 'us-msft', market: 'US', symbol: 'MSFT', name: '微軟', category: 'STOCK', shares: 3, exactTotalCost: 1330.93, avgPrice: 468.84, currentPrice: 422.28, link: getGoogleFinanceUrl('MSFT', 'US'), transactions: [] },
+      { id: 'us-goog', market: 'US', symbol: 'GOOG', name: 'Alphabet (谷歌)', category: 'STOCK', shares: 14, exactTotalCost: 3133.01, avgPrice: 237.09, currentPrice: 258.92, link: getGoogleFinanceUrl('GOOG', 'US'), transactions: [] },
+      { id: 'ib-aapl', market: 'IB', symbol: 'AAPL', name: '蘋果公司', category: 'STOCK', shares: 5.5, exactTotalCost: 1292.5, avgPrice: 235.00, currentPrice: 327.68, link: getGoogleFinanceUrl('AAPL', 'IB'), transactions: [] },
+      { id: 'ib-ibkr', market: 'IB', symbol: 'IBKR', name: '盈透證券集團', category: 'STOCK', shares: 14, exactTotalCost: 924, avgPrice: 66.00, currentPrice: 75.14, link: getGoogleFinanceUrl('IBKR', 'IB'), transactions: [] },
+      { id: 'tw-2383', market: 'TW', symbol: '2383', name: '台光電', category: 'STOCK', shares: 0, exactTotalCost: 0, avgPrice: 4358.00, currentPrice: 3775.00, link: getGoogleFinanceUrl('2383', 'TW'), transactions: [{ id: 'tx-1211-2383', type: 'SELL', date: '2026-12-11', shares: 4, price: 4675, fee: 0, note: '12月獲利出清', applied: true, realizedPnl: 1184 }] },
+      { id: 'tw-2308', market: 'TW', symbol: '2308', name: '台達電', category: 'STOCK', shares: 0, exactTotalCost: 0, avgPrice: 1989.71, currentPrice: 971.00, link: getGoogleFinanceUrl('2308', 'TW'), transactions: [{ id: 'tx-1211-2308', type: 'SELL', date: '2026-12-11', shares: 21, price: 1335, fee: 0, note: '12月停損出清', applied: true, realizedPnl: -13872 }] },
+      { id: 'tw-3017', market: 'TW', symbol: '3017', name: '奇鋐', category: 'STOCK', shares: 0, exactTotalCost: 0, avgPrice: 2126.75, currentPrice: 2360.00, link: getGoogleFinanceUrl('3017', 'TW'), transactions: [{ id: 'tx-1211-3017', type: 'SELL', date: '2026-12-11', shares: 8, price: 3095, fee: 0, note: '12月波段獲利出清', applied: true, realizedPnl: 7637 }] }
     ];
 
     let historyMonthlyData = [
-      { date: '2026/1/5', tw: 388200, us: 481350, ib: 143800, cash: 819848, total: 1833198, principal: 1185000, pnl: 148200, memo: '年初資產基準盤點與年度配置啟動' },
-      { date: '2026/2/3', tw: 412500, us: 505200, ib: 152400, cash: 805100, total: 1875200, principal: 1215000, pnl: 168900, memo: '春節前加碼大盤 ETF 並維持安全現金水位' },
-      { date: '2026/3/4', tw: 438900, us: 528400, ib: 161200, cash: 792400, total: 1920900, principal: 1248000, pnl: 192400, memo: 'AI 權值股領漲，持續定期定額投入' },
-      { date: '2026/4/6', tw: 425100, us: 512600, ib: 156800, cash: 818900, total: 1913400, principal: 1275000, pnl: 171200, memo: '四月震盪回檔紀律持有，未受波動影響' },
-      { date: '2026/5/5', tw: 468400, us: 554200, ib: 172500, cash: 786300, total: 1981400, principal: 1305000, pnl: 215800, memo: '五月除權息前夕逢低分批加碼 0050' },
-      { date: '2026/6/3', tw: 512800, us: 589600, ib: 185400, cash: 752100, total: 2039900, principal: 1338000, pnl: 249600, memo: '總資產正式突破 200 萬里程碑' },
-      { date: '2026/7/6', tw: 564200, us: 625800, ib: 198200, cash: 718400, total: 2106600, principal: 1365000, pnl: 284500, memo: '夏季半導體旺季帶動淨值穩步墊高' },
-      { date: '2026/8/5', tw: 548900, us: 618400, ib: 192600, cash: 742800, total: 2102700, principal: 1388000, pnl: 268200, memo: '保留充足流動資金應對八月波動' },
-      { date: '2026/9/4', tw: 615400, us: 658200, ib: 208500, cash: 695200, total: 2177300, principal: 1412000, pnl: 304100, memo: '第三季季底再平衡，提升大盤 ETF 比例' },
-      { date: '2026/10/5', tw: 698500, us: 692400, ib: 218600, cash: 632400, total: 2241900, principal: 1435000, pnl: 332800, memo: '台美科技股創高，波段獲利穩健' },
-      { date: '2026/11/4', tw: 775400, us: 718200, ib: 224500, cash: 558900, total: 2277000, principal: 1448000, pnl: 342600, memo: '十一月檢視槓桿曝險並控管個股集中度' }
+      { date: '2026/1/5', tw: 388010, us: 480585, ib: 144157, cash: 820446, total: 1833198, principal: 879489, pnl: 133263, memo: '年初資產基準盤點與年度配置啟動' },
+      { date: '2026/2/5', tw: 389094, us: 479257, ib: 133134, cash: 842789, total: 1844274, principal: 964601, pnl: 36884, memo: '春節前加碼 0050 並新增雙鴻' },
+      { date: '2026/3/5', tw: 437780, us: 477370, ib: 218081, cash: 671858, total: 1805089, principal: 1040069, pnl: 93162, memo: '三月配置奇鋐、光聖、聯亞並定期定額 VOO' },
+      { date: '2026/4/5', tw: 457818, us: 491791, ib: 218032, cash: 708236, total: 1875877, principal: 1076070, pnl: 91571, memo: '四月加碼 QQQ 與 0050，維持穩健現金水位' },
+      { date: '2026/5/9', tw: 691086, us: 611044, ib: 296661, cash: 639668, total: 2238459, principal: 1142103, pnl: 456689, memo: '五月台美科技股大漲，總資產突破 223 萬' },
+      { date: '2026/6/6', tw: 830718, us: 605127, ib: 291308, cash: 587613, total: 2314766, principal: 1224146, pnl: 503008, memo: '六月買進台積電、台達電並加碼聯發科' },
+      { date: '2026/7/5', tw: 867206, us: 613720, ib: 293733, cash: 557899, total: 2332558, principal: 1271482, pnl: 503177, memo: '七月淨值創新高 233 萬，持續定期定額' },
+      { date: '2026/8/2', tw: 751615, us: 640405, ib: 260767, cash: 569674, total: 2222461, principal: 1245783, pnl: 407004, memo: '八月獲利了結光聖、聯亞、金像電控管波動' },
+      { date: '2026/9/5', tw: 785966, us: 670054, ib: 273295, cash: 661788, total: 2391103, principal: 1249046, pnl: 480269, memo: '九月調節部分聯發科與奇鋐鎖定獲利' },
+      { date: '2026/10/5', tw: 885031, us: 701690, ib: 295974, cash: 658948, total: 2541643, principal: 1288671, pnl: 594024, memo: '十月總資產突破 254 萬里程碑' },
+      { date: '2026/11/1', tw: 840678, us: 738172, ib: 268234, cash: 508160, total: 2355244, principal: 1457739, pnl: 389346, memo: '十一月建倉 00631L 與 QQQM，加碼 GOOG' },
+      { date: '2026/12/11', tw: 712985, us: 767994, ib: 218493, cash: 319549, total: 2019021, principal: 1582937, pnl: 116536, memo: '十二月出清台光電與台達電，加碼 0050、00631L 與 QQQM' }
     ];
 
     let dailySnapshots = [];
     let liveSyncedMetrics = {
-      'YTD': { taiex: 36.60, sp500: 8.34, nasdaq: 7.88 },
-      '6M': { taiex: 12.40, sp500: 3.80, nasdaq: 4.20 },
-      '1Q': { taiex: -4.85, sp500: -0.65, nasdaq: -0.35 },
-      '1M': { taiex: -11.32, sp500: 0.45, nasdaq: 0.88 },
-      '1W': { taiex: -8.86, sp500: 0.31, nasdaq: 1.09 }
+      'YTD': { taiex: 25.61, sp500: 0.51, nasdaq: -0.56 },
+      '6M': { taiex: -1.96, sp500: -8.23, nasdaq: -11.06 },
+      '1Q': { taiex: -19.59, sp500: -8.72, nasdaq: -5.73 },
+      '1M': { taiex: -10.17, sp500: -7.05, nasdaq: -12.40 },
+      '1W': { taiex: 0.14, sp500: -2.44, nasdaq: -2.04 }
     };
 
     let currentIndices = {
-      taiex: { price: 23185.40, pct: 36.60 },
-      sp500: { price: 6051.25, pct: 8.34 },
-      nasdaq: { price: 19864.80, pct: 7.88 }
+      taiex: { price: 36866.52, pct: 25.61 },
+      sp500: { price: 6893.46, pct: 0.51 },
+      nasdaq: { price: 23106.43, pct: -0.56 }
     };
 
     /* ==================== 本機狀態載入與儲存 ==================== */
     function saveHoldingsState() {
-      safeStorage.setItem('eddie_portfolio_holdings_v3', JSON.stringify(holdings));
+      safeStorage.setItem('eddie_portfolio_holdings_v4', JSON.stringify(holdings));
     }
 
     function saveBankDepositsState() {
-      safeStorage.setItem('eddie_portfolio_banks_v3', JSON.stringify(bankDeposits));
+      safeStorage.setItem('eddie_portfolio_banks_v4', JSON.stringify(bankDeposits));
     }
 
     function saveArchivedPnlState() {
-      safeStorage.setItem('eddie_portfolio_archived_pnl', JSON.stringify(archivedPnl));
+      safeStorage.setItem('eddie_portfolio_archived_pnl_v4', JSON.stringify(archivedPnl));
     }
 
     function saveHistorySnapshotsState() {
-      safeStorage.setItem('eddie_portfolio_history_v3', JSON.stringify(historyMonthlyData));
+      safeStorage.setItem('eddie_portfolio_history_v4', JSON.stringify(historyMonthlyData));
       safeStorage.setItem('eddie_portfolio_month_memo', currentMonthMemo);
     }
 
@@ -2087,14 +2094,13 @@
           h.currentPrice = STOCK_DATABASE[sym].price;
         }
       });
-      usTwdRate = 32.3899;
-      safeStorage.setItem('eddie_portfolio_ustwd', usTwdRate);
+      usTwdRate = 33.0835;
+      safeStorage.setItem('eddie_portfolio_ustwd_v4', usTwdRate);
       currentIndices = {
-        taiex: { price: 23185.40, pct: 36.60 },
-        sp500: { price: 6051.25, pct: 8.34 },
-        nasdaq: { price: 19864.80, pct: 7.88 }
+        taiex: { price: 36866.52, pct: 25.61 },
+        sp500: { price: 6893.46, pct: 0.51 },
+        nasdaq: { price: 23106.43, pct: -0.56 }
       };
-      // 清除異常自動紀錄點
       historyMonthlyData = historyMonthlyData.filter(r => r.total > 500000 && r.total < 4500000);
       dailySnapshots = dailySnapshots.filter(d => d.totalMv > 500000 && d.totalMv < 4500000);
       saveHoldingsState();
@@ -2103,12 +2109,12 @@
       syncInputFields();
       updateIndicesDisplay();
       recalculateAll(false);
-      showToast('♻️ 已還原乾淨股價與匯率基準！');
+      showToast('♻️ 已還原 2026/12/11 最新股價與匯率基準！');
     }
 
     function loadSavedState() {
       try {
-        const savedHoldings = safeStorage.getItem('eddie_portfolio_holdings_v3');
+        const savedHoldings = safeStorage.getItem('eddie_portfolio_holdings_v4');
         if (savedHoldings) {
           const parsed = JSON.parse(savedHoldings);
           if (Array.isArray(parsed) && parsed.length > 0) {
@@ -2116,7 +2122,6 @@
               const sym = String(h.symbol || '').trim().toUpperCase();
               const dbRef = STOCK_DATABASE[sym];
               let curP = parseFloat(h.currentPrice) || 0;
-              // 僅在市價極端異常（如誤抓 35,000 點大盤指數）時才還原基準市價
               if (dbRef && dbRef.price > 0 && (curP > dbRef.price * 6 || curP < dbRef.price * 0.12)) {
                 curP = dbRef.price;
               }
@@ -2129,13 +2134,13 @@
             });
           }
         }
-        const savedBanks = safeStorage.getItem('eddie_portfolio_banks_v3');
+        const savedBanks = safeStorage.getItem('eddie_portfolio_banks_v4');
         if (savedBanks) bankDeposits = { ...bankDeposits, ...JSON.parse(savedBanks) };
 
-        const savedArchived = safeStorage.getItem('eddie_portfolio_archived_pnl');
+        const savedArchived = safeStorage.getItem('eddie_portfolio_archived_pnl_v4');
         if (savedArchived) archivedPnl = { ...archivedPnl, ...JSON.parse(savedArchived) };
 
-        const savedHistory = safeStorage.getItem('eddie_portfolio_history_v3');
+        const savedHistory = safeStorage.getItem('eddie_portfolio_history_v4');
         if (savedHistory) {
           const parsedH = JSON.parse(savedHistory);
           if (Array.isArray(parsedH) && parsedH.length > 0) {
@@ -2154,7 +2159,7 @@
         const savedMemo = safeStorage.getItem('eddie_portfolio_month_memo');
         if (savedMemo !== null) currentMonthMemo = savedMemo;
 
-        const savedRate = parseFloat(safeStorage.getItem('eddie_portfolio_ustwd'));
+        const savedRate = parseFloat(safeStorage.getItem('eddie_portfolio_ustwd_v4'));
         if (!isNaN(savedRate) && savedRate > 15 && savedRate < 60) usTwdRate = savedRate;
 
         const savedDep = parseFloat(safeStorage.getItem('eddie_portfolio_monthly_dep'));
@@ -2268,7 +2273,7 @@
 
       historyMonthlyData.forEach((row, idx) => {
         const eq = (Number(row.tw) || 0) + (Number(row.us) || 0) + (Number(row.ib) || 0);
-        const cost = Math.max(10000, Number(row.principal) || 1185000);
+        const cost = Math.max(10000, Number(row.principal) || 879489);
         const pnl = Number(row.pnl) || 0;
         if (idx === 0) {
           const initRet = pnl / cost;
@@ -2352,7 +2357,7 @@
       const chartTotalMv = displayEquityMv + cashTotal;
       const totalInvestmentPnl = unrealizedPnlNtd + realizedPnlNtd;
 
-      const baseRow = historyMonthlyData[0] || { total: 1833198, principal: 1185000, pnl: 148200 };
+      const baseRow = historyMonthlyData[0] || { total: 1833198, principal: 879489, pnl: 133263 };
       const netAssetDelta = totalMv - (Number(baseRow.total) || 1833198);
       const netAssetDeltaPct = (Number(baseRow.total) || 1833198) > 0 ? (netAssetDelta / baseRow.total) * 100 : 0;
 
@@ -2553,9 +2558,9 @@
       if (currentMainTab === 1) renderSvgLineChart();
     }
 
-    /* ==================== 每月首筆自動紀錄點 ＆ 每日盤後收盤自動紀錄 ==================== */
-    function ensureMonthlyFirstCheckpoint(stats) {
-      if (!stats || !stats.totalMv || stats.totalMv <= 0) return;
+    /* ==================== 每月首筆修改持股自動紀錄 ＆ 每日盤後收盤自動紀錄 ==================== */
+    function ensureMonthlyFirstCheckpoint(stats, customMemo) {
+      if (!stats || !stats.totalMv || stats.totalMv <= 0) return false;
       const now = new Date();
       const ymPrefix = `${now.getFullYear()}/${now.getMonth() + 1}/`;
       const existsThisMonth = historyMonthlyData.some(r => String(r.date || '').startsWith(ymPrefix));
@@ -2570,10 +2575,14 @@
           total: Math.round(stats.totalMv),
           principal: Math.round(stats.totalCost),
           pnl: Math.round(stats.totalInvestmentPnl),
-          memo: `${now.getMonth() + 1}月首筆自動紀錄點`
+          memo: customMemo || `${now.getMonth() + 1}月首筆修改持股自動紀錄`
         });
         saveHistorySnapshotsState();
+        renderHistoryTable(lastLiveStats);
+        if (currentMainTab === 4) renderPlanTotalChart(lastLiveStats);
+        return true;
       }
+      return false;
     }
 
     function recordDailyClosingSnapshot(stats) {
@@ -2585,9 +2594,9 @@
       const dayKey = `${yyyy}-${mm}-${dd}`;
       const label = `${now.getMonth() + 1}/${now.getDate()}`;
 
-      // 台北時間 05:00 ~ 09:00 為美股剛收盤、台股尚未開盤；13:35 後台股亦已收盤
+      // 台北時間 05:05 後為美股收盤、13:35 後台股亦已收盤
       const mins = now.getHours() * 60 + now.getMinutes();
-      const isBothClosed = (mins >= 300 && mins < 540) || (mins >= 815);
+      const isBothClosed = (mins >= 305 && mins < 540) || (mins >= 815);
 
       const entry = {
         dayKey,
@@ -2621,7 +2630,7 @@
     }
 
     /* ==================== 圓環圖 ==================== */
-    let lastDonutState = { twEtfMv: 459224, twStockMv: 381454, usEtfMv: 415475, usStockMv: 322697, ibMv: 230000, cashTotal: 508160, totalMv: 2317010 };
+    let lastDonutState = { twEtfMv: 442514, twStockMv: 274628, usEtfMv: 502844, usStockMv: 249707, ibMv: 197430, cashTotal: 349693, totalMv: 2016816 };
 
     function renderDonutChart(state) {
       if (state) lastDonutState = state;
@@ -2881,7 +2890,7 @@
       const rate = parseFloat(val);
       if (!isNaN(rate) && rate > 0) {
         usTwdRate = rate;
-        safeStorage.setItem('eddie_portfolio_ustwd', usTwdRate);
+        safeStorage.setItem('eddie_portfolio_ustwd_v4', usTwdRate);
         recalculateAll(false);
       }
     }
@@ -3130,6 +3139,12 @@
       }
       saveHoldingsState();
       recalculateAll(false);
+      if (lastLiveStats) {
+        if ((field === 'shares' || field === 'avgPrice') && ensureMonthlyFirstCheckpoint(lastLiveStats)) {
+          showToast('📅 已自動建立本月首筆持股異動快照！');
+        }
+        recordDailyClosingSnapshot(lastLiveStats);
+      }
     }
 
     function deleteHolding(id) {
@@ -3160,6 +3175,10 @@
       holdings.splice(idx, 1);
       saveHoldingsState();
       recalculateAll(false);
+      if (lastLiveStats) {
+        ensureMonthlyFirstCheckpoint(lastLiveStats);
+        recordDailyClosingSnapshot(lastLiveStats);
+      }
       showToast(`🗑️ 已刪除 ${deletedHoldingBackup.item.symbol}`, () => {
         if (deletedHoldingBackup) {
           holdings.splice(deletedHoldingBackup.index, 0, deletedHoldingBackup.item);
@@ -3221,7 +3240,7 @@
           curEl.value = dbInfo.price;
           curEl.dataset.autoFilled = '1';
         }
-      } else if (/^00\d+/.test(sym) || ['VOO', 'QQQ', 'QQQM', 'QLD', 'TQQQ', 'VT', 'VTI', 'SPY', 'IVV', 'SCHD', 'SMH', 'SOXX', 'TLT', 'SGOV', 'VWRA'].includes(sym)) {
+      } else if (/^00\d+/.test(sym) || ['VOO', 'QQQ', 'QQQM', 'QLD', 'SSO', 'TQQQ', 'VT', 'VTI', 'SPY', 'IVV', 'SCHD', 'SMH', 'SOXX', 'TLT', 'SGOV', 'VWRA'].includes(sym)) {
         detectedCat = 'ETF';
       }
 
@@ -3279,6 +3298,10 @@
 
       saveHoldingsState();
       recalculateAll(false);
+      if (lastLiveStats) {
+        ensureMonthlyFirstCheckpoint(lastLiveStats);
+        recordDailyClosingSnapshot(lastLiveStats);
+      }
       closeAddHoldingModal();
       showToast(`✅ 已新增 ${sym} ${name}`);
     }
@@ -3550,6 +3573,10 @@
 
       saveHoldingsState();
       recalculateAll(false);
+      if (lastLiveStats) {
+        ensureMonthlyFirstCheckpoint(lastLiveStats);
+        recordDailyClosingSnapshot(lastLiveStats);
+      }
       openTxModal(h.id);
       showToast(currentTxType === 'BUY' ? `✅ 已記錄買入 ${h.symbol} ${sh} 股` : `✅ 已記錄賣出 ${h.symbol} ${sh} 股`);
     }
@@ -3857,7 +3884,8 @@
     function renderPlanTotalChart(liveStats) {
       const svg = document.getElementById('svgPlanTotalChart');
       const container = document.getElementById('planChartContainer');
-      const tooltip = document.getElementById('planChartTooltip');
+      const hintEl = document.getElementById('planReadoutHint');
+      const activeBar = document.getElementById('planReadoutActive');
       if (!svg || !container) return;
 
       const cs = getComputedStyle(document.body);
@@ -3866,6 +3894,7 @@
       const isLight = currentThemeMode === 'light';
       const gridStroke = isLight ? 'rgba(15, 23, 42, 0.12)' : 'rgba(255, 255, 255, 0.12)';
       const axisText = isLight ? '#334155' : '#cbd5e1';
+      const dotStroke = isLight ? '#ffffff' : '#060b19';
 
       const series = historyMonthlyData.map(d => ({
         date: d.date.replace('2026/', ''), fullDate: d.date,
@@ -3880,9 +3909,10 @@
       }
 
       const activeGoal = Math.max(100000, Number(targetGoalAmount) || 2500000);
-      const w = Math.max(300, container.clientWidth - 24);
-      const h = Math.max(170, container.clientHeight - 24);
-      const padL = 44, padR = 14, padT = 16, padB = 24;
+      const svgWrap = svg.parentElement || container;
+      const w = Math.max(290, svgWrap.clientWidth || (container.clientWidth - 20));
+      const h = Math.max(150, svgWrap.clientHeight || (container.clientHeight - 46));
+      const padL = 44, padR = 14, padT = 14, padB = 22;
       const plotW = w - padL - padR;
       const plotH = h - padT - padB;
 
@@ -3908,7 +3938,7 @@
       const goalBadgeText = `目標 ${isPrivacyMasked ? '•••萬' : `${Math.round(activeGoal / 10000)}萬`}`;
       const goalBadgeW = Math.max(72, goalBadgeText.length * 8 + 14);
       const goalBadgeX = padL + 6;
-      const goalBadgeY = Math.max(4, goalY - 19);
+      const goalBadgeY = Math.max(2, goalY - 18);
       gridHtml += `
         <line x1="${padL}" y1="${goalY}" x2="${w - padR}" y2="${goalY}" stroke="${goalCol}" stroke-dasharray="4,4" stroke-width="1.3" opacity="0.85"></line>
         <rect x="${goalBadgeX}" y="${goalBadgeY}" width="${goalBadgeW}" height="16" rx="4" fill="${isLight ? '#ffffff' : '#060b19'}" fill-opacity="0.82" stroke="${goalCol}" stroke-opacity="0.6" stroke-width="0.9"></rect>
@@ -3925,8 +3955,6 @@
         }
       });
 
-      const dotsHtml = series.map((s, i) => `<circle cx="${getX(i)}" cy="${getY(s.total)}" r="3.5" fill="${lineCol}" stroke="${isLight ? '#ffffff' : '#060b19'}" stroke-width="1.5"></circle>`).join('');
-
       svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
       svg.innerHTML = `
         <defs>
@@ -3938,13 +3966,15 @@
         ${gridHtml}
         <polygon points="${areaPts}" fill="url(#planAreaGrad)"></polygon>
         <polyline fill="none" stroke="${lineCol}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(' ')}"></polyline>
-        ${dotsHtml}
         ${labelsHtml}
-        <line id="planCrosshair" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="${lineCol}" stroke-width="1" stroke-dasharray="2,2" opacity="0"></line>
+        <line id="planCrosshair" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="${lineCol}" stroke-width="1.1" stroke-dasharray="2,2" opacity="0"></line>
+        <g id="planActiveDotGroup" opacity="0" pointer-events="none">
+          <circle id="planActiveHalo" cx="0" cy="0" r="9.5" fill="${lineCol}" opacity="0.26"></circle>
+          <circle id="planActiveDot" cx="0" cy="0" r="5.2" fill="${lineCol}" stroke="${dotStroke}" stroke-width="2"></circle>
+        </g>
       `;
 
-      const showPlanTooltipAt = (clientX) => {
-        if (!tooltip) return;
+      const showPlanPointAt = (clientX) => {
         const rect = svg.getBoundingClientRect();
         const ratio = Math.max(0, Math.min(1, (clientX - rect.left - padL) / Math.max(1, plotW)));
         const idx = Math.round(ratio * (series.length - 1));
@@ -3952,35 +3982,44 @@
         if (!item) return;
 
         const cx = getX(idx);
+        const cy = getY(item.total);
         const cross = document.getElementById('planCrosshair');
+        const dotGrp = document.getElementById('planActiveDotGroup');
+        const halo = document.getElementById('planActiveHalo');
+        const dot = document.getElementById('planActiveDot');
         if (cross) { cross.setAttribute('x1', cx); cross.setAttribute('x2', cx); cross.setAttribute('opacity', '0.85'); }
+        if (halo) { halo.setAttribute('cx', cx); halo.setAttribute('cy', cy); }
+        if (dot) { dot.setAttribute('cx', cx); dot.setAttribute('cy', cy); }
+        if (dotGrp) dotGrp.setAttribute('opacity', '1');
+
+        if (hintEl) hintEl.classList.add('hidden');
+        if (activeBar) activeBar.classList.remove('hidden');
 
         document.getElementById('ttPlanDate').innerText = item.fullDate;
-        document.getElementById('ttPlanWan').innerText = isPrivacyMasked ? '••••萬' : `${(item.total / 10000).toFixed(1)}萬`;
+        document.getElementById('ttPlanWan').innerText = isPrivacyMasked ? '(••••萬)' : `(${(item.total / 10000).toFixed(1)}萬)`;
         document.getElementById('ttPlanTotal').innerText = isPrivacyMasked ? 'NT$ •••••••' : `NT$${Math.round(item.total).toLocaleString()}`;
         document.getElementById('ttPlanBreakdown').innerHTML = isPrivacyMasked
-          ? `<span>台股: <b>•••</b></span><span>美股: <b>•••</b></span><span>IB: <b>•••</b></span><span>現金: <b>•••</b></span>`
-          : `<span>台股: <b>${(item.tw / 10000).toFixed(1)}萬</b></span>
-             <span>美股: <b>${(item.us / 10000).toFixed(1)}萬</b></span>
-             <span>IB: <b>${(item.ib / 10000).toFixed(1)}萬</b></span>
-             <span>現金: <b>${(item.cash / 10000).toFixed(1)}萬</b></span>`;
-
-        tooltip.classList.remove('hidden');
-        tooltip.style.left = `${cx > w * 0.55 ? Math.max(8, cx - 180) : Math.min(w - 180, cx + 10)}px`;
-        tooltip.style.top = '10px';
+          ? `<span>台 <b>•••</b></span><span>美 <b>•••</b></span><span>IB <b>•••</b></span><span>現 <b>•••</b></span>`
+          : `<span>台 <b class="text-sky-400">${(item.tw / 10000).toFixed(1)}萬</b></span>
+             <span>美 <b class="text-indigo-400">${(item.us / 10000).toFixed(1)}萬</b></span>
+             <span>IB <b class="text-purple-400">${(item.ib / 10000).toFixed(1)}萬</b></span>
+             <span>現 <b class="text-emerald-400">${(item.cash / 10000).toFixed(1)}萬</b></span>`;
       };
 
-      const hidePlanTooltip = () => {
-        if (tooltip) tooltip.classList.add('hidden');
+      const hidePlanPoint = () => {
+        if (activeBar) activeBar.classList.add('hidden');
+        if (hintEl) hintEl.classList.remove('hidden');
         const cross = document.getElementById('planCrosshair');
+        const dotGrp = document.getElementById('planActiveDotGroup');
         if (cross) cross.setAttribute('opacity', '0');
+        if (dotGrp) dotGrp.setAttribute('opacity', '0');
       };
 
-      svg.onmousemove = (e) => showPlanTooltipAt(e.clientX);
-      svg.onmouseleave = hidePlanTooltip;
-      svg.ontouchstart = (e) => { if (e.touches[0]) showPlanTooltipAt(e.touches[0].clientX); };
-      svg.ontouchmove = (e) => { if (e.touches[0]) showPlanTooltipAt(e.touches[0].clientX); };
-      svg.ontouchend = () => setTimeout(hidePlanTooltip, 1500);
+      svg.onmousemove = (e) => showPlanPointAt(e.clientX);
+      svg.onclick = (e) => showPlanPointAt(e.clientX);
+      svg.onmouseleave = hidePlanPoint;
+      svg.ontouchstart = (e) => { if (e.touches[0]) showPlanPointAt(e.touches[0].clientX); };
+      svg.ontouchmove = (e) => { if (e.touches[0]) showPlanPointAt(e.touches[0].clientX); };
     }
 
     /* ==================== 第一介面：投組 vs 跨市場純投資走勢折線圖 ==================== */
@@ -4029,7 +4068,8 @@
     function renderSvgLineChart() {
       const svg = document.getElementById('svgLineChart');
       const container = document.getElementById('mainChartContainer');
-      const tooltip = document.getElementById('mainChartTooltip');
+      const hintEl = document.getElementById('mainReadoutHint');
+      const activeBar = document.getElementById('mainReadoutActive');
       if (!svg || !container) return;
 
       const cs = getComputedStyle(document.body);
@@ -4040,6 +4080,7 @@
       const isLight = currentThemeMode === 'light';
       const gridStroke = isLight ? 'rgba(15, 23, 42, 0.12)' : 'rgba(255, 255, 255, 0.12)';
       const axisText = isLight ? '#334155' : '#cbd5e1';
+      const dotStroke = isLight ? '#ffffff' : '#060b19';
 
       let liveEquityMv = 0, liveTotalCost = 0, liveRealizedNtd = Number(archivedPnl.realized) || 0;
       holdings.forEach(h => {
@@ -4119,37 +4160,37 @@
         'YTD': {
           labels: ytdSlice.map(p => p.label),
           alpha: ytdSlice.map(p => p.pct),
-          taiex: buildInterpolatedBench(ytdSlice.length, synced.taiex !== null ? synced.taiex : 36.60, [-4.5, -6.2, -7.8, -3.2, -1.5, 2.4, -6.8, -1.2, 8.5]),
-          sp500: buildInterpolatedBench(ytdSlice.length, synced.sp500 !== null ? synced.sp500 : 8.34, [0.6, -2.8, -1.5, 0.8, 1.4, 2.2, -0.8, 2.1, 3.6]),
-          nasdaq: buildInterpolatedBench(ytdSlice.length, synced.nasdaq !== null ? synced.nasdaq : 7.88, [0.9, -4.1, -2.2, 1.4, 2.1, 2.9, -1.4, 1.5, 1.8])
+          taiex: buildInterpolatedBench(ytdSlice.length, synced.taiex !== null ? synced.taiex : 25.61, [-4.5, -6.2, -7.8, -3.2, -1.5, 2.4, -6.8, -1.2, 8.5]),
+          sp500: buildInterpolatedBench(ytdSlice.length, synced.sp500 !== null ? synced.sp500 : 0.51, [0.6, -2.8, -1.5, 0.8, 1.4, 2.2, -0.8, 2.1, 3.6]),
+          nasdaq: buildInterpolatedBench(ytdSlice.length, synced.nasdaq !== null ? synced.nasdaq : -0.56, [0.9, -4.1, -2.2, 1.4, 2.1, 2.9, -1.4, 1.5, 1.8])
         },
         '6M': {
           labels: sixMSlice.map(p => p.label),
           alpha: sixMSlice.map(p => p.pct),
-          taiex: buildInterpolatedBench(sixMSlice.length, synced.taiex !== null ? synced.taiex : 12.40, [2.8, -4.5, 1.4, 7.8]),
-          sp500: buildInterpolatedBench(sixMSlice.length, synced.sp500 !== null ? synced.sp500 : 3.80, [0.9, -1.8, 0.8, 2.1]),
-          nasdaq: buildInterpolatedBench(sixMSlice.length, synced.nasdaq !== null ? synced.nasdaq : 4.20, [0.8, -2.6, -0.4, 0.9])
+          taiex: buildInterpolatedBench(sixMSlice.length, synced.taiex !== null ? synced.taiex : -1.96, [2.8, -4.5, 1.4, 7.8]),
+          sp500: buildInterpolatedBench(sixMSlice.length, synced.sp500 !== null ? synced.sp500 : -8.23, [0.9, -1.8, 0.8, 2.1]),
+          nasdaq: buildInterpolatedBench(sixMSlice.length, synced.nasdaq !== null ? synced.nasdaq : -11.06, [0.8, -2.6, -0.4, 0.9])
         },
         '1Q': {
           labels: oneQSlice.map(p => p.label),
           alpha: oneQSlice.map(p => p.pct),
-          taiex: buildInterpolatedBench(oneQSlice.length, synced.taiex !== null ? synced.taiex : -4.85, [6.4]),
-          sp500: buildInterpolatedBench(oneQSlice.length, synced.sp500 !== null ? synced.sp500 : -0.65, [1.8]),
-          nasdaq: buildInterpolatedBench(oneQSlice.length, synced.nasdaq !== null ? synced.nasdaq : -0.35, [1.2])
+          taiex: buildInterpolatedBench(oneQSlice.length, synced.taiex !== null ? synced.taiex : -19.59, [6.4]),
+          sp500: buildInterpolatedBench(oneQSlice.length, synced.sp500 !== null ? synced.sp500 : -8.72, [1.8]),
+          nasdaq: buildInterpolatedBench(oneQSlice.length, synced.nasdaq !== null ? synced.nasdaq : -5.73, [1.2])
         },
         '1M': {
           labels: m1Labels,
           alpha: m1Alpha,
-          taiex: buildInterpolatedBench(m1Labels.length, synced.taiex !== null ? synced.taiex : -11.32, [0.8, -0.5, -1.2]),
-          sp500: buildInterpolatedBench(m1Labels.length, synced.sp500 !== null ? synced.sp500 : 0.45, [-0.5, -0.1, 0.4]),
-          nasdaq: buildInterpolatedBench(m1Labels.length, synced.nasdaq !== null ? synced.nasdaq : 0.88, [-0.4, 0.1, 0.5])
+          taiex: buildInterpolatedBench(m1Labels.length, synced.taiex !== null ? synced.taiex : -10.17, [0.8, -0.5, -1.2]),
+          sp500: buildInterpolatedBench(m1Labels.length, synced.sp500 !== null ? synced.sp500 : -7.05, [-0.5, -0.1, 0.4]),
+          nasdaq: buildInterpolatedBench(m1Labels.length, synced.nasdaq !== null ? synced.nasdaq : -12.40, [-0.4, 0.1, 0.5])
         },
         '1W': {
           labels: w1Labels,
           alpha: w1Alpha,
-          taiex: buildInterpolatedBench(w1Labels.length, synced.taiex !== null ? synced.taiex : -8.86, [-0.4, -1.2, -0.8]),
-          sp500: buildInterpolatedBench(w1Labels.length, synced.sp500 !== null ? synced.sp500 : 0.31, [0.1, -0.2, 0.1]),
-          nasdaq: buildInterpolatedBench(w1Labels.length, synced.nasdaq !== null ? synced.nasdaq : 1.09, [0.2, -0.1, 0.3])
+          taiex: buildInterpolatedBench(w1Labels.length, synced.taiex !== null ? synced.taiex : 0.14, [-0.4, -1.2, -0.8]),
+          sp500: buildInterpolatedBench(w1Labels.length, synced.sp500 !== null ? synced.sp500 : -2.44, [0.1, -0.2, 0.1]),
+          nasdaq: buildInterpolatedBench(w1Labels.length, synced.nasdaq !== null ? synced.nasdaq : -2.04, [0.2, -0.1, 0.3])
         }
       };
 
@@ -4163,9 +4204,10 @@
       setLeg('legendSp500Val', ds.sp500[lastIdx]);
       setLeg('legendNasdaqVal', ds.nasdaq[lastIdx]);
 
-      const w = Math.max(300, container.clientWidth - 16);
-      const h = Math.max(165, container.clientHeight - 16);
-      const padL = 40, padR = 12, padT = 14, padB = 22;
+      const svgWrap = svg.parentElement || container;
+      const w = Math.max(290, svgWrap.clientWidth || (container.clientWidth - 16));
+      const h = Math.max(145, svgWrap.clientHeight || (container.clientHeight - 44));
+      const padL = 40, padR = 12, padT = 12, padB = 22;
       const plotW = w - padL - padR;
       const plotH = h - padT - padB;
 
@@ -4211,41 +4253,61 @@
         ${buildLine(ds.taiex, colTaiex, 1.9)}
         ${buildLine(ds.alpha, colPort, 2.7)}
         ${xLabels}
-        <line id="mainCrosshair" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="${colPort}" stroke-width="1" stroke-dasharray="2,2" opacity="0"></line>
+        <line id="mainCrosshair" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="${colPort}" stroke-width="1.1" stroke-dasharray="2,2" opacity="0"></line>
+        <g id="mainActiveDotsGroup" opacity="0" pointer-events="none">
+          <circle id="mainDotNasdaq" cx="0" cy="0" r="4.2" fill="${colNasdaq}" stroke="${dotStroke}" stroke-width="1.6"></circle>
+          <circle id="mainDotSp500" cx="0" cy="0" r="4.2" fill="${colSp500}" stroke="${dotStroke}" stroke-width="1.6"></circle>
+          <circle id="mainDotTaiex" cx="0" cy="0" r="4.5" fill="${colTaiex}" stroke="${dotStroke}" stroke-width="1.8"></circle>
+          <circle id="mainHaloAlpha" cx="0" cy="0" r="9.5" fill="${colPort}" opacity="0.26"></circle>
+          <circle id="mainDotAlpha" cx="0" cy="0" r="5.4" fill="${colPort}" stroke="${dotStroke}" stroke-width="2"></circle>
+        </g>
       `;
 
-      const showMainTooltipAt = (clientX) => {
-        if (!tooltip) return;
+      const showMainPointAt = (clientX) => {
         const rect = svg.getBoundingClientRect();
         const ratio = Math.max(0, Math.min(1, (clientX - rect.left - padL) / Math.max(1, plotW)));
         const idx = Math.round(ratio * lastIdx);
 
         const cx = getX(idx);
         const cross = document.getElementById('mainCrosshair');
+        const dotsGrp = document.getElementById('mainActiveDotsGroup');
         if (cross) { cross.setAttribute('x1', cx); cross.setAttribute('x2', cx); cross.setAttribute('opacity', '0.85'); }
+
+        const setPt = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) { el.setAttribute('cx', cx); el.setAttribute('cy', getY(val)); }
+        };
+        setPt('mainDotNasdaq', ds.nasdaq[idx]);
+        setPt('mainDotSp500', ds.sp500[idx]);
+        setPt('mainDotTaiex', ds.taiex[idx]);
+        setPt('mainHaloAlpha', ds.alpha[idx]);
+        setPt('mainDotAlpha', ds.alpha[idx]);
+        if (dotsGrp) dotsGrp.setAttribute('opacity', '1');
+
+        if (hintEl) hintEl.classList.add('hidden');
+        if (activeBar) activeBar.classList.remove('hidden');
 
         document.getElementById('ttMainDate').innerText = ds.labels[idx];
         document.getElementById('ttMainAlpha').innerText = `投組 ${fmtPct(ds.alpha[idx])}`;
         document.getElementById('ttMainTaiex').innerText = fmtPct(ds.taiex[idx]);
         document.getElementById('ttMainSp500').innerText = fmtPct(ds.sp500[idx]);
         document.getElementById('ttMainNasdaq').innerText = fmtPct(ds.nasdaq[idx]);
-
-        tooltip.classList.remove('hidden');
-        tooltip.style.left = `${cx > w * 0.52 ? Math.max(6, cx - 210) : Math.min(w - 210, cx + 8)}px`;
-        tooltip.style.top = '8px';
       };
 
-      const hideMainTooltip = () => {
-        if (tooltip) tooltip.classList.add('hidden');
+      const hideMainPoint = () => {
+        if (activeBar) activeBar.classList.add('hidden');
+        if (hintEl) hintEl.classList.remove('hidden');
         const cross = document.getElementById('mainCrosshair');
+        const dotsGrp = document.getElementById('mainActiveDotsGroup');
         if (cross) cross.setAttribute('opacity', '0');
+        if (dotsGrp) dotsGrp.setAttribute('opacity', '0');
       };
 
-      svg.onmousemove = (e) => showMainTooltipAt(e.clientX);
-      svg.onmouseleave = hideMainTooltip;
-      svg.ontouchstart = (e) => { if (e.touches[0]) showMainTooltipAt(e.touches[0].clientX); };
-      svg.ontouchmove = (e) => { if (e.touches[0]) showMainTooltipAt(e.touches[0].clientX); };
-      svg.ontouchend = () => setTimeout(hideMainTooltip, 1500);
+      svg.onmousemove = (e) => showMainPointAt(e.clientX);
+      svg.onclick = (e) => showMainPointAt(e.clientX);
+      svg.onmouseleave = hideMainPoint;
+      svg.ontouchstart = (e) => { if (e.touches[0]) showMainPointAt(e.touches[0].clientX); };
+      svg.ontouchmove = (e) => { if (e.touches[0]) showMainPointAt(e.touches[0].clientX); };
     }
 
     /* ==================== 純 Google Finance 行情同步與雲端互通 ==================== */
@@ -4254,7 +4316,7 @@
     }
 
     function updateSyncTimeDisplay(customTs = null) {
-      const ts = customTs || safeStorage.getItem('eddie_portfolio_last_sync') || '2026/11/28 11:20:00';
+      const ts = customTs || safeStorage.getItem('eddie_portfolio_last_sync') || '2026/12/11 18:00:00';
       if (customTs) safeStorage.setItem('eddie_portfolio_last_sync', customTs);
       const shortTs = String(ts).replace(/^20\d\d\//, '').replace(/:\d\d$/, '');
       const topEl = document.getElementById('topBarSyncTime');
@@ -4444,7 +4506,7 @@
         '          if (matched) sheetRowsMatched++;',
         '        }',
         '      }',
-        '      var reqs = [], reqKeys = [], usEx = { "VOO":"NYSEARCA","QLD":"NYSEARCA","SOXL":"NYSEARCA","SPY":"NYSEARCA","IVV":"NYSEARCA","VT":"NYSEARCA","VTI":"NYSEARCA","QQQ":"NASDAQ","QQQM":"NASDAQ","NVDA":"NASDAQ","MSFT":"NASDAQ","GOOG":"NASDAQ","AAPL":"NASDAQ","IBKR":"NASDAQ" };',
+        '      var reqs = [], reqKeys = [], usEx = { "VOO":"NYSEARCA","QLD":"NYSEARCA","SOXL":"NYSEARCA","SSO":"NYSEARCA","SPY":"NYSEARCA","IVV":"NYSEARCA","VT":"NYSEARCA","VTI":"NYSEARCA","QQQ":"NASDAQ","QQQM":"NASDAQ","NVDA":"NASDAQ","MSFT":"NASDAQ","GOOG":"NASDAQ","AAPL":"NASDAQ","IBKR":"NASDAQ" };',
         '      for (var s = 0; s < symList.length; s++) {',
         '        var pt = symList[s].split(":"), mk = (pt[0] || "").toUpperCase(), sy = (pt[1] || pt[0] || "").toUpperCase();',
         '        if (!sy || quotes[sy] > 0) continue;',
@@ -4459,7 +4521,7 @@
         '        }',
         '      }',
         '      if (!usdTwd) { reqKeys.push("GF_FX"); reqs.push({ url: "https://www.google.com/finance/quote/USD-TWD", muteHttpExceptions: true }); }',
-        '      if (!indices.taiex.price) { reqKeys.push("GF_TWII"); reqs.push({ url: "https://www.google.com/finance/quote/TAIEX:TPE", muteHttpExceptions: true }); }',
+        '      if (!indices.taiex.price) { reqKeys.push("GF_TWII"); reqs.push({ url: "https://www.google.com/finance/quote/IX0001:TPE", muteHttpExceptions: true }); }',
         '      if (!indices.sp500.price) { reqKeys.push("GF_SP500"); reqs.push({ url: "https://www.google.com/finance/quote/.INX:INDEXSP", muteHttpExceptions: true }); }',
         '      if (!indices.nasdaq.price) { reqKeys.push("GF_NASDAQ"); reqs.push({ url: "https://www.google.com/finance/quote/.IXIC:INDEXNASDAQ", muteHttpExceptions: true }); }',
         '      if (reqs.length > 0) {',
@@ -4469,7 +4531,7 @@
         '            try {',
         '              var rk = reqKeys[r], html = resps[r].getContentText();',
         '              if (rk === "GF_FX" && !usdTwd) { var fx = extractGfPriceBySymbol(html, ["USD", "USDTWD"]); if (fx > 20 && fx < 45) usdTwd = fx; }',
-        '              else if (rk === "GF_TWII" && !indices.taiex.price) { var twP = extractGfPriceBySymbol(html, ["TAIEX"]); if (twP > 5000 && twP < 60000) indices.taiex.price = twP; }',
+        '              else if (rk === "GF_TWII" && !indices.taiex.price) { var twP = extractGfPriceBySymbol(html, ["IX0001", "TAIEX"]); if (twP > 5000 && twP < 60000) indices.taiex.price = twP; }',
         '              else if (rk === "GF_SP500" && !indices.sp500.price) { var spP = extractGfPriceBySymbol(html, [".INX"]); if (spP > 1000 && spP < 30000) indices.sp500.price = spP; }',
         '              else if (rk === "GF_NASDAQ" && !indices.nasdaq.price) { var nqP = extractGfPriceBySymbol(html, [".IXIC"]); if (nqP > 3000 && nqP < 80000) indices.nasdaq.price = nqP; }',
         '              else if (rk.indexOf("GF:") === 0 && !quotes[rk.slice(3)]) { var gp = extractGfPriceBySymbol(html, [rk.slice(3)]); if (gp > 0) quotes[rk.slice(3)] = gp; }',
@@ -4478,7 +4540,7 @@
         '        } catch (fErr) { fetchWarning = fErr.toString(); }',
         '      }',
         '      var qTime = Utilities.formatDate(new Date(), "Asia/Taipei", "yyyy/MM/dd HH:mm:ss");',
-        '      result = { status: "success", timestamp: qTime, sheetName: qSheet ? qSheet.getName() : "", sheetRowsMatched: sheetRowsMatched, fetchWarning: fetchWarning, quotes: quotes, sheetQuotes: sheetQuotes, indices: indices, usdTwd: usdTwd || 32.3899 };',
+        '      result = { status: "success", timestamp: qTime, sheetName: qSheet ? qSheet.getName() : "", sheetRowsMatched: sheetRowsMatched, fetchWarning: fetchWarning, quotes: quotes, sheetQuotes: sheetQuotes, indices: indices, usdTwd: usdTwd || 33.0835 };',
         '    }',
         '  } catch (err) { result = { status: "error", message: err.toString() }; }',
         '  var out = JSON.stringify(result);',
@@ -4625,7 +4687,6 @@
           sourceNote = '尚未綁定 Google Apps Script 網址（請貼上 /exec 網址並儲存）';
         }
 
-        // 若未綁定 GAS 或仍有缺漏標的，精準比對 Google Finance 該標的報價
         const missingHoldings = activeHoldings.filter(h => {
           const s = String(h.symbol || '').toUpperCase();
           return !(Number(quotesMap[s]) > 0);
@@ -4642,7 +4703,7 @@
           }
           if (!fetchedIndices.taiex.price) {
             directJobs.push(
-              fetchDirectGoogleFinancePrice('https://www.google.com/finance/quote/TAIEX:TPE', ['TAIEX'])
+              fetchDirectGoogleFinancePrice('https://www.google.com/finance/quote/IX0001:TPE', ['IX0001', 'TAIEX'])
                 .then(p => { if (p > 5000 && p < 60000) fetchedIndices.taiex.price = p; })
                 .catch(() => {})
             );
@@ -4678,7 +4739,6 @@
           ]);
         }
 
-        // 套用試算表自然曆報酬率 (YTD / 6M / 1Q / 1M / 1W)，兼容底線、空格與無分隔寫法
         ['YTD', '6M', '1Q', '1M', '1W'].forEach(tf => {
           const findMetric = (prefixes) => {
             for (const p of prefixes) {
@@ -4700,7 +4760,7 @@
 
         if (fetchedRate) {
           usTwdRate = Number(fetchedRate.toFixed(4));
-          safeStorage.setItem('eddie_portfolio_ustwd', usTwdRate);
+          safeStorage.setItem('eddie_portfolio_ustwd_v4', usTwdRate);
           const rateInp = document.getElementById('usdTwdRateInput');
           if (rateInp) rateInp.value = usTwdRate.toFixed(4);
         }
@@ -4722,7 +4782,6 @@
           const newP = Number(quotesMap[sym]);
           const prevP = parseFloat(h.currentPrice) || 0;
           const isFromSheet = Number(sheetQuotesMap[sym]) > 0;
-          // 來自試算表「即時行情」的價格直接採信；外部補抓僅過濾極端跑馬燈雜訊（0.15x ~ 5x）
           const isReasonable = newP > 0 && (isFromSheet || prevP <= 0 || (newP >= prevP * 0.15 && newP <= prevP * 5));
           if (isReasonable) {
             h.currentPrice = Number(newP.toFixed(2));
@@ -4737,7 +4796,6 @@
         recalculateAll(false);
 
         if (lastLiveStats) {
-          ensureMonthlyFirstCheckpoint(lastLiveStats);
           recordDailyClosingSnapshot(lastLiveStats);
         }
 
@@ -4745,7 +4803,6 @@
         const tsDisplay = serverTs || `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
         updateSyncTimeDisplay(tsDisplay);
 
-        // 更新診斷面板
         const diagBox = document.getElementById('syncDiagnosticBox');
         const diagSum = document.getElementById('syncDiagSummary');
         const diagMiss = document.getElementById('syncDiagMissingList');
@@ -4803,7 +4860,6 @@
           }
         }
 
-        // 超長明細自動分段上傳
         const chunkSize = 3600;
         const totalChunks = Math.ceil(payloadStr.length / chunkSize);
         for (let i = 0; i < totalChunks; i++) {
@@ -4849,7 +4905,7 @@
         if (d.targetGoalAmount !== undefined) { targetGoalAmount = parseFloat(d.targetGoalAmount) || 2500000; safeStorage.setItem('eddie_portfolio_goal_amount', targetGoalAmount); }
         if (d.targetEtfRatio !== undefined) { targetEtfRatio = parseFloat(d.targetEtfRatio) || 60; safeStorage.setItem('eddie_portfolio_etf_target', targetEtfRatio); }
         if (d.maxSingleRatio !== undefined) { maxSingleRatio = parseFloat(d.maxSingleRatio) || 20; safeStorage.setItem('eddie_portfolio_single_limit', maxSingleRatio); }
-        if (d.usTwdRate) { usTwdRate = parseFloat(d.usTwdRate) || usTwdRate; safeStorage.setItem('eddie_portfolio_ustwd', usTwdRate); }
+        if (d.usTwdRate) { usTwdRate = parseFloat(d.usTwdRate) || usTwdRate; safeStorage.setItem('eddie_portfolio_ustwd_v4', usTwdRate); }
         if (Array.isArray(d.historyMonthlyData) && d.historyMonthlyData.length > 0) historyMonthlyData = d.historyMonthlyData;
         if (d.currentMonthMemo !== undefined) currentMonthMemo = String(d.currentMonthMemo || '');
         if (Array.isArray(d.dailySnapshots)) { dailySnapshots = d.dailySnapshots; saveDailySnapshotsState(); }
@@ -5008,7 +5064,7 @@
           if (d.targetGoalAmount !== undefined) { targetGoalAmount = parseFloat(d.targetGoalAmount) || 2500000; safeStorage.setItem('eddie_portfolio_goal_amount', targetGoalAmount); }
           if (d.targetEtfRatio !== undefined) { targetEtfRatio = parseFloat(d.targetEtfRatio) || 60; safeStorage.setItem('eddie_portfolio_etf_target', targetEtfRatio); }
           if (d.maxSingleRatio !== undefined) { maxSingleRatio = parseFloat(d.maxSingleRatio) || 20; safeStorage.setItem('eddie_portfolio_single_limit', maxSingleRatio); }
-          if (d.usTwdRate) { usTwdRate = parseFloat(d.usTwdRate) || usTwdRate; safeStorage.setItem('eddie_portfolio_ustwd', usTwdRate); }
+          if (d.usTwdRate) { usTwdRate = parseFloat(d.usTwdRate) || usTwdRate; safeStorage.setItem('eddie_portfolio_ustwd_v4', usTwdRate); }
           if (Array.isArray(d.historyMonthlyData) && d.historyMonthlyData.length > 0) historyMonthlyData = d.historyMonthlyData;
           if (d.currentMonthMemo !== undefined) currentMonthMemo = String(d.currentMonthMemo || '');
           if (Array.isArray(d.dailySnapshots)) { dailySnapshots = d.dailySnapshots; saveDailySnapshotsState(); }
@@ -5106,7 +5162,31 @@
       }, undoCallback ? 4800 : 2800);
     }
 
-    /* ==================== 視窗大小變更與啟動初始化 ==================== */
+    /* ==================== 視窗大小變更與每日收盤自動排程檢查 ==================== */
+    function checkAndTriggerMarketCloseSync() {
+      if (!getGasUrl() || isSyncingQuotes) return;
+      const now = new Date();
+      const day = now.getDay();
+      if (day === 0 || day === 6) return;
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const todayKey = `${yyyy}-${mm}-${dd}`;
+      const mins = now.getHours() * 60 + now.getMinutes();
+
+      // 美股盤後 (台北時間 05:05 後) 與台股盤後 (台北時間 13:35 後) 各自動更新一次收盤淨值
+      const usCloseSlot = mins >= 305 ? `${todayKey}_US` : '';
+      const twCloseSlot = mins >= 815 ? `${todayKey}_TW` : '';
+      const targetSlot = twCloseSlot || usCloseSlot;
+      if (!targetSlot) return;
+
+      const lastSlot = safeStorage.getItem('eddie_portfolio_last_close_slot');
+      if (lastSlot !== targetSlot) {
+        safeStorage.setItem('eddie_portfolio_last_close_slot', targetSlot);
+        syncLiveQuotes(true);
+      }
+    }
+
     window.addEventListener('resize', () => {
       if (currentMainTab === 1) renderSvgLineChart();
       if (currentMainTab === 4) recalculateAll(true);
@@ -5122,6 +5202,7 @@
       recalculateAll(false);
       updateIndicesDisplay();
       renderSvgLineChart();
+      if (lastLiveStats) recordDailyClosingSnapshot(lastLiveStats);
 
       if (hasMagicLink) {
         showToast('📲 已自動綁定雲端網址，正在同步資料...');
@@ -5129,6 +5210,8 @@
       } else if (getGasUrl()) {
         syncLiveQuotes(true);
       }
+
+      setInterval(checkAndTriggerMarketCloseSync, 5 * 60 * 1000);
     });
   </script>
 </body>
