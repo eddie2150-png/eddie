@@ -692,10 +692,10 @@
     .liquid-dock-shell {
       position: relative;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       align-items: center;
       width: 100%;
-      max-width: 344px;
+      max-width: 382px;
       height: 58px;
       padding: 5px;
       border-radius: 9999px;
@@ -739,7 +739,7 @@
       top: 5px;
       left: 5px;
       bottom: 5px;
-      width: calc((100% - 10px) / 4);
+      width: calc((100% - 10px) / 5);
       border-radius: 9999px;
       pointer-events: none;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.10) 100%);
@@ -897,6 +897,25 @@
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
     input[type="number"] { -moz-appearance: textfield; }
+
+    /* ==================== Tab 5：雙帳戶獨立 ETF 速度表樣式 ==================== */
+    .compass-gauge-needle { transform-origin: 110px 108px; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    .compass-row { background: rgba(255, 255, 255, 0.055); border: 1px solid rgba(255, 255, 255, 0.10); }
+    body[data-mode="light"] .compass-row { background: rgba(15, 23, 42, 0.04); border-color: rgba(15, 23, 42, 0.08); }
+    .compass-pill { background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.14); }
+    body[data-mode="light"] .compass-pill { background: rgba(255, 255, 255, 0.90); border-color: rgba(15, 23, 42, 0.09); }
+    .compass-status-badge { background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.32); }
+    body[data-mode="light"] .compass-status-badge { background: rgba(2, 132, 199, 0.12); color: #0284c7; border-color: rgba(2, 132, 199, 0.24); }
+    .bank-chip { padding: 0.25rem 0.6rem; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.05); color: #94a3b8; transition: all 0.15s ease; }
+    .bank-chip.is-on { background: rgba(56, 189, 248, 0.20); border-color: rgba(56, 189, 248, 0.50); color: #38bdf8; }
+    body[data-mode="light"] .bank-chip { background: rgba(15,23,42,0.04); border-color: rgba(15,23,42,0.12); color: #64748b; }
+    body[data-mode="light"] .bank-chip.is-on { background: rgba(2, 132, 199, 0.14); border-color: rgba(2, 132, 199, 0.45); color: #0284c7; }
+    .sim-num-input { width: 4.8rem; text-align: right; padding: 0.2rem 0.4rem; border-radius: 0.5rem; background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.20); font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 0.78rem; color: #fff; }
+    body[data-mode="light"] .sim-num-input { background: rgba(255,255,255,0.92); border-color: rgba(15,23,42,0.18); color: #0f172a; }
+    .sim-num-input:focus { outline: none; border-color: var(--accent-main); }
+    .sim-step-btn { width: 1.55rem; height: 1.55rem; border-radius: 0.45rem; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.85rem; background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.16); color: #e2e8f0; transition: transform 0.12s ease; }
+    .sim-step-btn:active { transform: scale(0.92); }
+    body[data-mode="light"] .sim-step-btn { background: rgba(15,23,42,0.06); border-color: rgba(15,23,42,0.14); color: #1e293b; }
   </style>
 </head>
 <body data-season="winter" data-mode="dark" data-font-size="md" class="flex flex-col justify-between">
@@ -953,7 +972,7 @@
             個人總資產淨值
           </span>
           <span id="kpiVsNov1Badge" class="glass-subcard text-xs px-2.5 py-0.5 rounded-full font-mono font-bold theme-accent-text whitespace-nowrap shrink-0">
-            12/18 收盤基準
+            12/28 收盤基準
           </span>
         </div>
 
@@ -1022,15 +1041,14 @@
               <span>投組 vs 跨市場走勢</span>
             </h2>
             <span id="currentPeriodLabel" class="text-[11px] sm:text-xs font-mono font-bold text-slate-400 block mt-0.5">
-              大盤 2025/12/31 – 12/18 · 投組 1/5 起
+              大盤 2025/12/31 – 12/28 · 投組 1/5 起
             </span>
           </div>
 
-          <div class="glass-subcard grid grid-cols-5 sm:flex items-center gap-0.5 sm:gap-1 p-0.5 rounded-xl w-full sm:w-auto shrink-0">
+          <div class="glass-subcard grid grid-cols-4 sm:flex items-center gap-0.5 sm:gap-1 p-0.5 rounded-xl w-full sm:w-auto shrink-0">
             <button onclick="switchTimeframe('1W')" id="tfBtn-1W" class="tf-btn glass-pill-idle px-2 sm:px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold text-slate-300 text-center">週</button>
             <button onclick="switchTimeframe('1M')" id="tfBtn-1M" class="tf-btn glass-pill-idle px-2 sm:px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold text-slate-300 text-center">月</button>
             <button onclick="switchTimeframe('1Q')" id="tfBtn-1Q" class="tf-btn glass-pill-idle px-2 sm:px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold text-slate-300 text-center">季</button>
-            <button onclick="switchTimeframe('6M')" id="tfBtn-6M" class="tf-btn glass-pill-idle px-2 sm:px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold text-slate-300 text-center">6M</button>
             <button onclick="switchTimeframe('YTD')" id="tfBtn-YTD" class="tf-btn glass-btn-active px-2 sm:px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold text-center">YTD</button>
           </div>
         </div>
@@ -1042,15 +1060,15 @@
           </button>
           <button type="button" id="legendCard-taiex" onclick="toggleChartLine('taiex')" class="glass-subcard flex items-center gap-1.5 p-2 rounded-xl truncate text-left cursor-pointer active:scale-95 transition">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
-            <span class="text-white truncate">加權: <b id="legendTaiexVal" class="text-emerald-400">+32.71%</b></span>
+            <span class="text-white truncate">加權: <b id="legendTaiexVal" class="text-emerald-400">+30.75%</b></span>
           </button>
           <button type="button" id="legendCard-sp500" onclick="toggleChartLine('sp500')" class="glass-subcard flex items-center gap-1.5 p-2 rounded-xl truncate text-left cursor-pointer active:scale-95 transition">
             <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
-            <span class="text-white truncate">標普: <b id="legendSp500Val" class="text-amber-400">+6.66%</b></span>
+            <span class="text-white truncate">標普: <b id="legendSp500Val" class="text-amber-400">+8.55%</b></span>
           </button>
           <button type="button" id="legendCard-nasdaq" onclick="toggleChartLine('nasdaq')" class="glass-subcard flex items-center gap-1.5 p-2 rounded-xl truncate text-left cursor-pointer active:scale-95 transition">
             <span class="w-2.5 h-2.5 rounded-full bg-fuchsia-400 shrink-0"></span>
-            <span class="text-white truncate">那指: <b id="legendNasdaqVal" class="text-fuchsia-400">+10.21%</b></span>
+            <span class="text-white truncate">那指: <b id="legendNasdaqVal" class="text-fuchsia-400">+10.91%</b></span>
           </button>
         </div>
 
@@ -1059,11 +1077,11 @@
           <div id="mainChartReadoutBar" class="flex items-center justify-between text-[10px] sm:text-xs font-mono pb-1 border-b border-white/10 h-[38px] sm:h-[22px] overflow-hidden shrink-0">
             <span id="mainReadoutHint" class="text-slate-400 font-sans leading-tight">觸控或滑動檢視數據 ｜ 點上方圖例可開關折線</span>
             <div id="mainReadoutActive" class="hidden w-full flex flex-col sm:flex-row sm:items-center justify-between gap-y-0.5 sm:gap-1 leading-tight">
-              <span class="font-bold text-white shrink-0"><span id="ttMainDate" class="theme-accent-text">12/18</span> <span id="ttMainAlpha">投組 --</span></span>
+              <span class="font-bold text-white shrink-0"><span id="ttMainDate" class="theme-accent-text">12/28</span> <span id="ttMainAlpha">投組 --</span></span>
               <span class="flex items-center flex-wrap gap-x-2 text-[10px] sm:text-xs shrink-0">
-                <span>加權<b id="ttMainTaiex" class="text-emerald-400 ml-0.5">+32.71%</b></span>
-                <span>標普<b id="ttMainSp500" class="text-amber-400 ml-0.5">+6.66%</b></span>
-                <span>那指<b id="ttMainNasdaq" class="text-fuchsia-400 ml-0.5">+10.21%</b></span>
+                <span>加權<b id="ttMainTaiex" class="text-emerald-400 ml-0.5">+30.75%</b></span>
+                <span>標普<b id="ttMainSp500" class="text-amber-400 ml-0.5">+8.55%</b></span>
+                <span>那指<b id="ttMainNasdaq" class="text-fuchsia-400 ml-0.5">+10.91%</b></span>
               </span>
             </div>
           </div>
@@ -1076,32 +1094,32 @@
           <div class="glass-subcard p-2.5 sm:p-3.5 rounded-xl">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-white truncate">🇹🇼 加權大盤</span>
-              <a href="https://www.google.com/finance/quote/IX0001:TPE" target="_blank" rel="noopener noreferrer" class="theme-accent-text hover:opacity-80">
+              <a href="https://finance.yahoo.com/quote/%5ETWII/" target="_blank" rel="noopener noreferrer" class="theme-accent-text hover:opacity-80">
                 <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
               </a>
             </div>
-            <span id="idxTaiexPrice" class="text-sm sm:text-base font-black font-mono text-white block mt-0.5">38,437.38</span>
-            <span id="idxTaiexChange" class="text-[11px] sm:text-xs font-bold font-mono text-rose-400 block">YTD ▲ 32.71%</span>
+            <span id="idxTaiexPrice" class="text-sm sm:text-base font-black font-mono text-white block mt-0.5">37,870.34</span>
+            <span id="idxTaiexChange" class="text-[11px] sm:text-xs font-bold font-mono text-rose-400 block">YTD ▲ 30.75%</span>
           </div>
           <div class="glass-subcard p-2.5 sm:p-3.5 rounded-xl">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-white truncate">🇺🇸 S&amp;P 500</span>
-              <a href="https://www.google.com/finance/quote/.INX:INDEXSP" target="_blank" rel="noopener noreferrer" class="theme-accent-text hover:opacity-80">
+              <a href="https://finance.yahoo.com/quote/%5EGSPC/" target="_blank" rel="noopener noreferrer" class="theme-accent-text hover:opacity-80">
                 <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
               </a>
             </div>
-            <span id="idxSp500Price" class="text-sm sm:text-base font-black font-mono text-white block mt-0.5">7,301.33</span>
-            <span id="idxSp500Change" class="text-[11px] sm:text-xs font-bold font-mono text-rose-400 block">YTD ▲ 6.66%</span>
+            <span id="idxSp500Price" class="text-sm sm:text-base font-black font-mono text-white block mt-0.5">7,430.93</span>
+            <span id="idxSp500Change" class="text-[11px] sm:text-xs font-bold font-mono text-rose-400 block">YTD ▲ 8.55%</span>
           </div>
           <div class="glass-subcard p-2.5 sm:p-3.5 rounded-xl">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-white truncate">🇺🇸 那指100</span>
-              <a href="https://www.google.com/finance/quote/NDX:INDEXNASDAQ" target="_blank" rel="noopener noreferrer" class="theme-accent-text hover:opacity-80">
+              <a href="https://finance.yahoo.com/quote/%5ENDX/" target="_blank" rel="noopener noreferrer" class="theme-accent-text hover:opacity-80">
                 <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
               </a>
             </div>
-            <span id="idxNasdaqPrice" class="text-sm sm:text-base font-black font-mono text-white block mt-0.5">27,826.76</span>
-            <span id="idxNasdaqChange" class="text-[11px] sm:text-xs font-bold font-mono text-rose-400 block">YTD ▲ 10.21%</span>
+            <span id="idxNasdaqPrice" class="text-sm sm:text-base font-black font-mono text-white block mt-0.5">28,003.51</span>
+            <span id="idxNasdaqChange" class="text-[11px] sm:text-xs font-bold font-mono text-rose-400 block">YTD ▲ 10.91%</span>
           </div>
         </div>
       </section>
@@ -1723,7 +1741,231 @@
         </section>
       </div>
     </div>
-  </main>
+
+    <!-- ==================== 【第五介面】雙帳戶獨立 ETF 速度表 (Tab 5) ==================== -->
+    <div id="tabView-5" class="hidden space-y-4">
+      <!-- 頂部控制列：視圖切換 + Beta 週期 + 同步實測 -->
+      <div class="glass-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="inline-flex items-center gap-1">
+          <button type="button" id="speedViewBtn-TWD" onclick="switchSpeedView('TWD')" class="glass-btn-active px-3 py-1 rounded-xl text-xs font-black">🇹🇼 台幣</button>
+          <button type="button" id="speedViewBtn-USD" onclick="switchSpeedView('USD')" class="glass-pill-idle px-3 py-1 rounded-xl text-xs font-bold text-slate-300">🇺🇸 美金 IB</button>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="betaWinBtn-60" onclick="switchBetaWindow('60')" class="glass-btn-active px-2 py-1 rounded-lg text-[11px] font-bold">60D</button>
+          <button type="button" id="betaWinBtn-252" onclick="switchBetaWindow('252')" class="glass-pill-idle px-2 py-1 rounded-lg text-[11px] font-bold text-slate-400">252D</button>
+          <button type="button" onclick="syncHoldingsBeta(false)" class="glass-btn px-2.5 py-1 rounded-xl text-[11px] font-bold text-slate-300 flex items-center gap-1.5">
+            <i id="syncBetaIcon" class="fa-solid fa-arrows-rotate theme-accent-text"></i>
+            <span id="compassUpdatedAt">同步 Beta</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 單一速度表容器（台／美一鍵切換） -->
+      <div id="dualSpeedometerGrid" class="grid grid-cols-1 gap-4">
+        <!-- ① 台幣速度表（元大 / 國泰等台幣銀行） -->
+        <section id="speedCard-TWD" class="glass-card rounded-3xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-base font-black text-white">🇹🇼 台幣 ETF 速度表</span>
+              <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full compass-pill text-slate-300">TWD</span>
+            </div>
+            <button type="button" onclick="resetSingleSandbox('TWD', false)" class="glass-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-300 flex items-center gap-1">
+              <i class="fa-solid fa-rotate-left text-[10px] theme-accent-text"></i><span>還原真實</span>
+            </button>
+          </div>
+
+          <!-- 速度表 + 讀數 -->
+          <div class="flex items-center justify-between gap-3">
+            <div class="w-44 sm:w-48 shrink-0">
+              <svg viewBox="0 0 220 124" class="w-full h-auto overflow-visible">
+                <defs>
+                  <linearGradient id="speedGradTwd" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.62"></stop>
+                    <stop offset="36%" stop-color="#34d399" stop-opacity="0.72"></stop>
+                    <stop offset="68%" stop-color="#fbbf24" stop-opacity="0.78"></stop>
+                    <stop offset="100%" stop-color="#fb7185" stop-opacity="0.85"></stop>
+                  </linearGradient>
+                </defs>
+                <path d="M 26 108 A 84 84 0 0 1 194 108" fill="none" stroke="url(#speedGradTwd)" stroke-width="12" stroke-linecap="round"></path>
+                <g id="speedTicks-TWD" font-family="JetBrains Mono" font-size="8" font-weight="700" fill="#94a3b8"></g>
+                <g id="speedNeedle-TWD" class="compass-gauge-needle" style="transform: rotate(-90deg);">
+                  <line x1="110" y1="108" x2="110" y2="36" stroke="#38bdf8" stroke-width="3.4" stroke-linecap="round"></line>
+                  <circle cx="110" cy="108" r="7.5" fill="#0f172a" stroke="#38bdf8" stroke-width="3"></circle>
+                  <circle cx="110" cy="108" r="2.6" fill="#38bdf8"></circle>
+                </g>
+              </svg>
+            </div>
+            <div class="flex-1 text-right space-y-1 min-w-0">
+              <div class="flex items-baseline justify-end gap-1 font-mono">
+                <span id="speedBig-TWD" class="text-4xl font-black theme-accent-text tracking-tight">0</span>
+                <span class="text-xs font-black theme-accent-text opacity-85">km/h</span>
+              </div>
+              <div class="text-xs font-mono text-slate-400">倍率 <b id="betaBig-TWD" class="text-white">0.00x</b></div>
+              <div class="flex justify-end pt-0.5">
+                <span id="cruiseBadge-TWD" class="compass-status-badge px-2.5 py-0.5 rounded-full text-[11px] font-black">穩健巡航</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 連結台幣銀行（點選剔除緊急備用金） -->
+          <div class="glass-subcard rounded-2xl p-3 space-y-2">
+            <div class="flex items-center justify-between text-[11px] font-bold">
+              <span class="text-slate-400">連結台幣現金帳戶（可剔除備用金）</span>
+              <span id="linkedBankSum-TWD" class="font-mono text-sky-400">NT$ 0</span>
+            </div>
+            <div id="bankChips-TWD" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- 總資金 / ±1% / 剩餘現金 -->
+          <div class="glass-subcard rounded-2xl p-3.5 space-y-2 text-xs font-bold">
+            <div class="flex items-baseline justify-between gap-2">
+              <span id="totalCapBig-TWD" class="text-xl sm:text-2xl font-black font-mono theme-accent-text">NT$ 0</span>
+              <span id="cashPctBadge-TWD" class="text-[11px] font-mono px-2 py-0.5 rounded-full compass-pill text-amber-400">現金 0%</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400">大盤每變動 1%：</span>
+              <span id="onePctDelta-TWD" class="font-mono theme-accent-text">± NT$ 0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400">剩餘可用現金：</span>
+              <span id="remainCash-TWD" class="font-mono text-amber-400">NT$ 0</span>
+            </div>
+            <div class="compass-pill rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2">
+              <label for="capInput-TWD" class="text-[11px] text-slate-400 shrink-0">微調總資金 (NT$)</label>
+              <input id="capInput-TWD" type="number" step="10000" min="0" oninput="handleDualCapInput('TWD', this.value)" class="sim-num-input" style="width: 7.2rem;">
+            </div>
+          </div>
+
+          <!-- ETF 股數即時調整列表（無分類標籤） -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between px-1 text-xs font-black text-slate-300">
+              <span>ETF 股數調整（即時加減速）</span>
+              <span id="etfCount-TWD" class="text-[11px] font-mono text-slate-400">0 檔</span>
+            </div>
+            <div id="etfList-TWD" class="space-y-1.5"></div>
+          </div>
+
+          <!-- 底部 3 列總結 -->
+          <div class="glass-subcard rounded-2xl p-3.5 space-y-2 text-xs font-bold">
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400">已購 ETF 市值</span>
+              <span id="sumEtfMv-TWD" class="font-mono text-white">NT$ 0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400">加權曝險市值</span>
+              <span id="sumBetaMv-TWD" class="font-mono theme-accent-text">NT$ 0</span>
+            </div>
+            <div class="flex items-center justify-between pt-1.5 border-t border-white/10">
+              <span class="text-slate-300">加減速建議</span>
+              <span id="actionHint-TWD" class="text-right text-sky-400">--</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ② 美金速度表（IB 帳戶） -->
+        <section id="speedCard-USD" class="hidden glass-card rounded-3xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-base font-black text-white">🇺🇸 美金 IB 速度表</span>
+              <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full compass-pill text-purple-400">USD</span>
+            </div>
+            <button type="button" onclick="resetSingleSandbox('USD', false)" class="glass-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-300 flex items-center gap-1">
+              <i class="fa-solid fa-rotate-left text-[10px] theme-accent-text"></i><span>還原真實</span>
+            </button>
+          </div>
+
+          <!-- 速度表 + 讀數 -->
+          <div class="flex items-center justify-between gap-3">
+            <div class="w-44 sm:w-48 shrink-0">
+              <svg viewBox="0 0 220 124" class="w-full h-auto overflow-visible">
+                <defs>
+                  <linearGradient id="speedGradUsd" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#818cf8" stop-opacity="0.65"></stop>
+                    <stop offset="38%" stop-color="#34d399" stop-opacity="0.72"></stop>
+                    <stop offset="68%" stop-color="#fbbf24" stop-opacity="0.78"></stop>
+                    <stop offset="100%" stop-color="#fb7185" stop-opacity="0.85"></stop>
+                  </linearGradient>
+                </defs>
+                <path d="M 26 108 A 84 84 0 0 1 194 108" fill="none" stroke="url(#speedGradUsd)" stroke-width="12" stroke-linecap="round"></path>
+                <g id="speedTicks-USD" font-family="JetBrains Mono" font-size="8" font-weight="700" fill="#94a3b8"></g>
+                <g id="speedNeedle-USD" class="compass-gauge-needle" style="transform: rotate(-90deg);">
+                  <line x1="110" y1="108" x2="110" y2="36" stroke="#c084fc" stroke-width="3.4" stroke-linecap="round"></line>
+                  <circle cx="110" cy="108" r="7.5" fill="#0f172a" stroke="#c084fc" stroke-width="3"></circle>
+                  <circle cx="110" cy="108" r="2.6" fill="#c084fc"></circle>
+                </g>
+              </svg>
+            </div>
+            <div class="flex-1 text-right space-y-1 min-w-0">
+              <div class="flex items-baseline justify-end gap-1 font-mono">
+                <span id="speedBig-USD" class="text-4xl font-black text-purple-400 tracking-tight">0</span>
+                <span class="text-xs font-black text-purple-400 opacity-85">km/h</span>
+              </div>
+              <div class="text-xs font-mono text-slate-400">倍率 <b id="betaBig-USD" class="text-white">0.00x</b></div>
+              <div class="flex justify-end pt-0.5">
+                <span id="cruiseBadge-USD" class="compass-status-badge px-2.5 py-0.5 rounded-full text-[11px] font-black">穩健巡航</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 連結 IB 美金現金 -->
+          <div class="glass-subcard rounded-2xl p-3 space-y-2">
+            <div class="flex items-center justify-between text-[11px] font-bold">
+              <span class="text-slate-400">連結美金現金帳戶</span>
+              <span id="linkedBankSum-USD" class="font-mono text-purple-400">US$ 0.00</span>
+            </div>
+            <div id="bankChips-USD" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- 總資金 / ±1% / 剩餘美金現金 -->
+          <div class="glass-subcard rounded-2xl p-3.5 space-y-2 text-xs font-bold">
+            <div class="flex items-baseline justify-between gap-2">
+              <span id="totalCapBig-USD" class="text-xl sm:text-2xl font-black font-mono text-purple-400">US$ 0</span>
+              <span id="cashPctBadge-USD" class="text-[11px] font-mono px-2 py-0.5 rounded-full compass-pill text-amber-400">現金 0%</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400">大盤每變動 1%：</span>
+              <span id="onePctDelta-USD" class="font-mono text-purple-400">± US$ 0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400">剩餘可用美金：</span>
+              <span id="remainCash-USD" class="font-mono text-amber-400">US$ 0</span>
+            </div>
+            <div class="compass-pill rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2">
+              <label for="capInput-USD" class="text-[11px] text-slate-400 shrink-0">微調總資金 (US$)</label>
+              <input id="capInput-USD" type="number" step="500" min="0" oninput="handleDualCapInput('USD', this.value)" class="sim-num-input" style="width: 7.2rem;">
+            </div>
+          </div>
+
+          <!-- IB ETF 股數即時調整列表（無分類標籤） -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between px-1 text-xs font-black text-slate-300">
+              <span>IB ETF 股數調整（即時加減速）</span>
+              <span id="etfCount-USD" class="text-[11px] font-mono text-slate-400">0 檔</span>
+            </div>
+            <div id="etfList-USD" class="space-y-1.5"></div>
+          </div>
+
+          <!-- 底部 3 列總結 -->
+          <div class="glass-subcard rounded-2xl p-3.5 space-y-2 text-xs font-bold">
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400">已購 ETF 市值</span>
+              <span id="sumEtfMv-USD" class="font-mono text-white">US$ 0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400">加權曝險市值</span>
+              <span id="sumBetaMv-USD" class="font-mono text-purple-400">US$ 0</span>
+            </div>
+            <div class="flex items-center justify-between pt-1.5 border-t border-white/10">
+              <span class="text-slate-300">加減速建議</span>
+              <span id="actionHint-USD" class="text-right text-purple-400">--</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="text-center text-[11px] text-slate-500">🔒 本頁為完全獨立之加減速試算沙盒，修改股數與資金不會影響其他分頁真實帳務</div>
+    </div>
+  </main>  </main>  </main>  </main>
 
   <!-- ==================== IG 懸浮膠囊 × iOS 26 清透液態玻璃底部 Dock ==================== -->
   <nav id="floatingBottomNav" aria-label="主導航列">
@@ -1775,6 +2017,16 @@
         </svg>
         <svg class="ico-solid" width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
           <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zm0 3.5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"></path>
+        </svg>
+      </button>
+
+      <!-- Tab 5：持股 Beta 風險（波動心電圖） -->
+      <button type="button" id="mainTab-5" class="liquid-dock-btn" onclick="handleDockClick(5)" aria-label="風險 Beta">
+        <svg class="ico-outline" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="2 12 6 12 9 4 14 20 17 12 22 12"></polyline>
+        </svg>
+        <svg class="ico-solid" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="2 12 6 12 9 4 14 20 17 12 22 12"></polyline>
         </svg>
       </button>
     </div>
@@ -2207,15 +2459,42 @@ function handleRequest(e) {
       if (!usdTwd && fb.usdTwd) usdTwd = fb.usdTwd;
       result = { status:'success', timestamp:Utilities.formatDate(new Date(),'Asia/Taipei','yyyy/MM/dd HH:mm:ss'), sheetName:sh?sh.getName():'', sheetRowsMatched:rowsMatched, fetchWarning:fb.fetchWarning, quotes:quotes, sheetQuotes:sheetQuotes, indices:indices, usdTwd:usdTwd||33.1139 };
     } else if (action === 'benchmark_history') {
+      var fetchYahooHistory = function(symbol, tz) {
+        try {
+          var cache = CacheService.getScriptCache();
+          var cacheKey = 'yh_hist_' + symbol;
+          var cached = cache.get(cacheKey);
+          if (cached) return JSON.parse(cached);
+          var url = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(symbol) + '?range=2y&interval=1d';
+          var resp = UrlFetchApp.fetch(url, { muteHttpExceptions: true, headers: { 'User-Agent': 'Mozilla/5.0' } });
+          if (resp.getResponseCode() !== 200) return [];
+          var json = JSON.parse(resp.getContentText());
+          var res = json && json.chart && json.chart.result && json.chart.result[0];
+          if (!res || !res.timestamp || !res.indicators || !res.indicators.quote || !res.indicators.quote[0]) return [];
+          var ts = res.timestamp, closes = res.indicators.quote[0].close || [], map = {};
+          for (var yi = 0; yi < ts.length; yi++) {
+            var v = closes[yi];
+            if (v === null || v === undefined || !isFinite(v) || v <= 0) continue;
+            var dStr = Utilities.formatDate(new Date(ts[yi] * 1000), tz, 'yyyy-MM-dd');
+            map[dStr] = Number(Number(v).toFixed(2));
+          }
+          var out = Object.keys(map).sort().map(function(d) { return { date: d, close: map[d] }; });
+          if (out.length > 0) cache.put(cacheKey, JSON.stringify(out), 900);
+          return out;
+        } catch (ye) { return []; }
+      };
+      var yTaiex = fetchYahooHistory('^TWII', 'Asia/Taipei');
+      var ySp500 = fetchYahooHistory('^GSPC', 'America/New_York');
+      var yNasdaq = fetchYahooHistory('^NDX', 'America/New_York');
       var bh = ss.getSheetByName('大盤歷史');
-      if (!bh) {
+      if (!bh && (!yTaiex.length || !ySp500.length || !yNasdaq.length)) {
         bh = ss.insertSheet('大盤歷史');
-        bh.getRange('A1').setFormula('=GOOGLEFINANCE("TPE:IX0001","close",DATE(2025,12,26),TODAY())');
+        bh.getRange('A1').setFormula('=GOOGLEFINANCE("TPE:TAIEX","close",DATE(2025,12,26),TODAY())');
         bh.getRange('C1').setFormula('=GOOGLEFINANCE("INDEXSP:.INX","close",DATE(2025,12,26),TODAY())');
         bh.getRange('E1').setFormula('=GOOGLEFINANCE("INDEXNASDAQ:NDX","close",DATE(2025,12,26),TODAY())');
         SpreadsheetApp.flush();
       }
-      var bv = bh.getDataRange().getValues(), bd = bh.getDataRange().getDisplayValues();
+      var bv = bh ? bh.getDataRange().getValues() : [], bd = bh ? bh.getDataRange().getDisplayValues() : [];
       var parseCol = function(dc, vc) {
         var out = [];
         for (var bi = 1; bi < bv.length; bi++) {
@@ -2226,7 +2505,7 @@ function handleRequest(e) {
         }
         return out;
       };
-      result = { status:'success', type:'benchmark_history', data:{ taiex:parseCol(0,1), sp500:parseCol(2,3), nasdaq:parseCol(4,5) } };
+      result = { status:'success', type:'benchmark_history', data:{ taiex: yTaiex.length ? yTaiex : parseCol(0,1), sp500: ySp500.length ? ySp500 : parseCol(2,3), nasdaq: yNasdaq.length ? yNasdaq : parseCol(4,5) } };
     } else if (action === 'nav_history') {
       var ns = ss.getSheetByName('每日淨值紀錄'), list = [];
       if (ns && ns.getLastRow() >= 2) {
@@ -2659,7 +2938,7 @@ function recordDailyClosingNav(forceWeekend) {
     let pendingCloudNavDeleteTimers = {};
     let hiddenCloudNavDays = new Set();
 
-    let usTwdRate = 33.0935;
+    let usTwdRate = 33.0495;
     let monthlyDeposit = 45000;
     let targetGoalAmount = 2500000;
     let targetEtfRatio = 60;
@@ -2751,27 +3030,7 @@ function recordDailyClosingNav(forceWeekend) {
 
     const DEFAULT_BENCHMARK_HISTORY = {
       taiex: [
-        { date: '2025-12-31', close: 28963.60 }, { date: '2026-01-02', close: 29349.81 }, { date: '2026-01-05', close: 30105.04 },
-        { date: '2026-01-09', close: 30288.96 }, { date: '2026-01-16', close: 31408.70 }, { date: '2026-01-22', close: 31746.08 },
-        { date: '2026-01-29', close: 32536.27 }, { date: '2026-02-05', close: 31801.27 }, { date: '2026-02-23', close: 33773.26 },
-        { date: '2026-03-02', close: 35095.09 }, { date: '2026-03-09', close: 32110.42 }, { date: '2026-03-16', close: 33342.51 },
-        { date: '2026-03-23', close: 32722.50 }, { date: '2026-03-30', close: 32518.16 }, { date: '2026-04-07', close: 33229.82 },
-        { date: '2026-04-14', close: 36296.12 }, { date: '2026-04-21', close: 37605.11 }, { date: '2026-04-27', close: 39616.63 },
-        { date: '2026-04-28', close: 39521.73 }, { date: '2026-05-05', close: 40769.29 }, { date: '2026-05-12', close: 41898.32 },
-        { date: '2026-05-19', close: 40175.56 }, { date: '2026-05-26', close: 43525.37 }, { date: '2026-06-02', close: 45557.31 },
-        { date: '2026-06-08', close: 43502.78 }, { date: '2026-06-15', close: 45396.99 }, { date: '2026-06-18', close: 46465.20 },
-        { date: '2026-06-23', close: 47100.65 }, { date: '2026-06-30', close: 46125.91 }, { date: '2026-07-06', close: 46556.39 },
-        { date: '2026-07-14', close: 44737.95 }, { date: '2026-07-21', close: 44232.87 }, { date: '2026-07-28', close: 41603.36 },
-        { date: '2026-08-03', close: 43386.41 }, { date: '2026-08-10', close: 44928.76 }, { date: '2026-08-17', close: 45857.27 },
-        { date: '2026-08-24', close: 44762.32 }, { date: '2026-08-31', close: 46128.47 }, { date: '2026-09-04', close: 46551.13 },
-        { date: '2026-09-11', close: 46184.85 }, { date: '2026-09-18', close: 47180.75 }, { date: '2026-09-29', close: 47631.96 },
-        { date: '2026-10-05', close: 49712.04 }, { date: '2026-10-06', close: 49822.55 }, { date: '2026-10-13', close: 48341.31 },
-        { date: '2026-10-20', close: 46292.93 }, { date: '2026-10-29', close: 46368.33 }, { date: '2026-11-05', close: 41574.72 },
-        { date: '2026-11-11', close: 44257.15 }, { date: '2026-11-18', close: 40194.91 }, { date: '2026-11-19', close: 38426.89 },
-        { date: '2026-11-20', close: 36033.29 }, { date: '2026-11-24', close: 40122.35 }, { date: '2026-11-25', close: 38195.43 },
-        { date: '2026-12-02', close: 41252.01 }, { date: '2026-12-08', close: 38976.81 }, { date: '2026-12-11', close: 36814.39 },
-        { date: '2026-12-14', close: 37028.17 }, { date: '2026-12-15', close: 36102.06 }, { date: '2026-12-16', close: 36866.52 },
-        { date: '2026-12-17', close: 38267.23 }, { date: '2026-12-18', close: 38437.38 }
+        { date: '2025-12-31', close: 28963.6 }, { date: '2026-01-02', close: 29349.81 }, { date: '2026-01-05', close: 30105.04 }, { date: '2026-01-09', close: 30288.96 }, { date: '2026-01-16', close: 31408.7 }, { date: '2026-01-22', close: 31746.08 }, { date: '2026-01-29', close: 32536.27 }, { date: '2026-02-05', close: 31801.27 }, { date: '2026-02-23', close: 33773.26 }, { date: '2026-03-02', close: 35095.09 }, { date: '2026-03-09', close: 32110.42 }, { date: '2026-03-16', close: 33342.51 }, { date: '2026-03-23', close: 32722.5 }, { date: '2026-03-30', close: 32518.16 }, { date: '2026-04-07', close: 33229.82 }, { date: '2026-04-14', close: 36296.12 }, { date: '2026-04-21', close: 37605.11 }, { date: '2026-04-27', close: 39616.63 }, { date: '2026-04-28', close: 39521.73 }, { date: '2026-05-05', close: 40769.29 }, { date: '2026-05-12', close: 41898.32 }, { date: '2026-05-19', close: 40175.56 }, { date: '2026-05-26', close: 43525.37 }, { date: '2026-06-02', close: 45557.31 }, { date: '2026-06-08', close: 43502.78 }, { date: '2026-06-15', close: 45396.99 }, { date: '2026-06-18', close: 46465.2 }, { date: '2026-06-23', close: 47100.65 }, { date: '2026-06-29', close: 44999.9 }, { date: '2026-06-30', close: 46125.91 }, { date: '2026-07-06', close: 46556.39 }, { date: '2026-07-14', close: 44737.95 }, { date: '2026-07-21', close: 44232.87 }, { date: '2026-07-28', close: 41603.36 }, { date: '2026-08-03', close: 43386.41 }, { date: '2026-08-10', close: 44928.76 }, { date: '2026-08-17', close: 45857.27 }, { date: '2026-08-24', close: 44762.32 }, { date: '2026-08-31', close: 46128.47 }, { date: '2026-09-04', close: 46551.13 }, { date: '2026-09-11', close: 46184.85 }, { date: '2026-09-18', close: 47180.75 }, { date: '2026-09-29', close: 47631.96 }, { date: '2026-09-30', close: 47940.13 }, { date: '2026-10-05', close: 49712.04 }, { date: '2026-10-06', close: 49822.55 }, { date: '2026-10-13', close: 48341.31 }, { date: '2026-10-20', close: 46292.93 }, { date: '2026-10-29', close: 46368.33 }, { date: '2026-11-05', close: 41574.72 }, { date: '2026-11-11', close: 44257.15 }, { date: '2026-11-18', close: 40194.91 }, { date: '2026-11-19', close: 38426.89 }, { date: '2026-11-20', close: 36033.29 }, { date: '2026-11-24', close: 40122.35 }, { date: '2026-11-25', close: 38195.43 }, { date: '2026-11-30', close: 41119.55 }, { date: '2026-12-02', close: 41252.01 }, { date: '2026-12-08', close: 38976.81 }, { date: '2026-12-11', close: 36814.39 }, { date: '2026-12-14', close: 37028.17 }, { date: '2026-12-15', close: 36102.06 }, { date: '2026-12-16', close: 36866.52 }, { date: '2026-12-17', close: 38267.23 }, { date: '2026-12-18', close: 38437.38 }, { date: '2026-12-24', close: 38040.02 }, { date: '2026-12-28', close: 37870.34 }
       ],
       sp500: [
         { date: '2025-12-31', close: 6845.50 }, { date: '2026-01-02', close: 6858.47 }, { date: '2026-01-05', close: 6902.05 },
@@ -2779,7 +3038,7 @@ function recordDailyClosingNav(forceWeekend) {
         { date: '2026-01-30', close: 6939.03 }, { date: '2026-02-02', close: 6976.44 }, { date: '2026-02-03', close: 6917.81 },
         { date: '2026-02-04', close: 6882.72 }, { date: '2026-02-27', close: 6878.88 }, { date: '2026-03-30', close: 6344.00 },
         { date: '2026-03-31', close: 6528.52 }, { date: '2026-04-30', close: 7209.01 }, { date: '2026-05-29', close: 7580.06 },
-        { date: '2026-06-18', close: 7500.58 }, { date: '2026-06-30', close: 7499.36 }, { date: '2026-07-31', close: 7489.72 },
+        { date: '2026-06-18', close: 7500.58 }, { date: '2026-06-29', close: 7440.43 }, { date: '2026-06-30', close: 7499.36 }, { date: '2026-07-31', close: 7489.72 },
         { date: '2026-08-31', close: 7686.14 }, { date: '2026-09-18', close: 7650.50 }, { date: '2026-09-30', close: 7651.54 },
         { date: '2026-10-09', close: 7812.00 }, { date: '2026-10-30', close: 7580.07 }, { date: '2026-11-04', close: 7688.62 },
         { date: '2026-11-17', close: 7340.53 }, { date: '2026-11-18', close: 7323.63 }, { date: '2026-11-19', close: 7175.83 },
@@ -2789,7 +3048,7 @@ function recordDailyClosingNav(forceWeekend) {
         { date: '2026-12-04', close: 7297.07 }, { date: '2026-12-07', close: 7222.54 }, { date: '2026-12-08', close: 7257.08 },
         { date: '2026-12-09', close: 7258.07 }, { date: '2026-12-10', close: 7046.57 }, { date: '2026-12-11', close: 7066.17 },
         { date: '2026-12-14', close: 6984.58 }, { date: '2026-12-15', close: 6893.46 }, { date: '2026-12-16', close: 6974.08 },
-        { date: '2026-12-17', close: 7196.60 }, { date: '2026-12-18', close: 7301.33 }
+        { date: '2026-12-17', close: 7196.60 }, { date: '2026-12-18', close: 7301.33 }, { date: '2026-12-23', close: 7378.44 }, { date: '2026-12-24', close: 7430.93 }
       ],
       nasdaq: [
         { date: '2025-12-31', close: 25249.85 }, { date: '2026-01-05', close: 25402.39 }, { date: '2026-01-30', close: 25552.39 },
@@ -2797,7 +3056,7 @@ function recordDailyClosingNav(forceWeekend) {
         { date: '2026-02-12', close: 24687.61 }, { date: '2026-02-17', close: 24701.60 }, { date: '2026-02-20', close: 25012.62 },
         { date: '2026-02-23', close: 24708.94 }, { date: '2026-02-25', close: 25329.04 }, { date: '2026-02-27', close: 24960.04 },
         { date: '2026-03-31', close: 23740.19 }, { date: '2026-04-30', close: 27452.12 }, { date: '2026-05-29', close: 30333.18 },
-        { date: '2026-06-18', close: 30406.19 }, { date: '2026-06-30', close: 30276.35 }, { date: '2026-07-31', close: 28274.20 },
+        { date: '2026-06-18', close: 30406.19 }, { date: '2026-06-29', close: 29774.75 }, { date: '2026-06-30', close: 30276.35 }, { date: '2026-07-31', close: 28274.20 },
         { date: '2026-08-31', close: 29456.97 }, { date: '2026-09-18', close: 29644.17 }, { date: '2026-09-30', close: 30408.50 },
         { date: '2026-10-06', close: 31224.47 }, { date: '2026-10-09', close: 30883.00 }, { date: '2026-10-30', close: 28384.85 },
         { date: '2026-11-18', close: 27116.26 }, { date: '2026-11-19', close: 26517.05 }, { date: '2026-11-20', close: 25028.98 },
@@ -2807,7 +3066,7 @@ function recordDailyClosingNav(forceWeekend) {
         { date: '2026-12-07', close: 26454.18 }, { date: '2026-12-08', close: 26691.38 }, { date: '2026-12-09', close: 26852.44 },
         { date: '2026-12-10', close: 25980.12 }, { date: '2026-12-11', close: 26312.85 }, { date: '2026-12-14', close: 25951.63 },
         { date: '2026-12-15', close: 25728.48 }, { date: '2026-12-16', close: 26252.68 }, { date: '2026-12-17', close: 27406.29 },
-        { date: '2026-12-18', close: 27826.76 }
+        { date: '2026-12-18', close: 27826.76 }, { date: '2026-12-24', close: 28003.51 }
       ]
     };
 
@@ -2819,14 +3078,14 @@ function recordDailyClosingNav(forceWeekend) {
 
     let dailySnapshots = [];
     let liveSyncedMetrics = {
-      'YTD': { taiex: null, sp500: null, nasdaq: null }, '6M': { taiex: null, sp500: null, nasdaq: null },
+      'YTD': { taiex: null, sp500: null, nasdaq: null },
       '1Q': { taiex: null, sp500: null, nasdaq: null }, '1M': { taiex: null, sp500: null, nasdaq: null },
       '1W': { taiex: null, sp500: null, nasdaq: null }
     };
     let currentIndices = {
-      taiex: { price: 38437.38, pct: 32.71 },
-      sp500: { price: 7301.33, pct: 6.66 },
-      nasdaq: { price: 27826.76, pct: 10.21 }
+      taiex: { price: 37870.34, pct: 30.75 },
+      sp500: { price: 7430.93, pct: 8.55 },
+      nasdaq: { price: 28003.51, pct: 10.91 }
     };
 
     /* ==================== 日期、假日與大盤基準工具（v3.55 各指數獨立鎖定實際最新收盤日） ==================== */
@@ -2886,6 +3145,17 @@ function recordDailyClosingNav(forceWeekend) {
       }
       return chosen;
     }
+    function getBenchCloseOnOrAfter(series, targetIso) {
+      if (!Array.isArray(series) || series.length === 0) return null;
+      for (let i = 0; i < series.length; i++) {
+        if (series[i].date >= targetIso) return series[i].close;
+      }
+      return series[series.length - 1].close;
+    }
+    function getLocalTodayIso() {
+      const n = new Date();
+      return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+    }
     function getYtdStartIso(endIso) {
       const validDates = [];
       historyMonthlyData.forEach(r => { const k = toIsoDate(r.date); if (k && (Number(r.tw)||0)+(Number(r.us)||0)+(Number(r.ib)||0) > 0 && Number(r.principal) > 0) validDates.push(k); });
@@ -2901,17 +3171,26 @@ function recordDailyClosingNav(forceWeekend) {
       const yr = Number(String(endIso || getEffectiveTodayIso()).slice(0, 4));
       return Number.isFinite(yr) ? `${yr - 1}-12-31` : '2025-12-31';
     }
-    /* 大盤專用：真實往前推日曆區間，不截斷到投組首日 */
+    /* 大盤專用：統一對齊牛牛 週K / 月K / 季K / 年K（WTD / MTD / QTD / YTD），取上一週期最後交易日收盤為基準 */
     function getCalendarStartIsoRaw(endIso, tf) {
       if (tf === 'YTD') return getStandardYtdStartIso(endIso);
-      const m = String(endIso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      if (!m) return '2026-01-05';
-      let y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
-      if (tf === '1W') return utcMsToIso(Date.UTC(y, mo - 1, d - 7));
-      mo -= (tf === '1M' ? 1 : (tf === '1Q' ? 3 : 6));
-      while (mo <= 0) { mo += 12; y -= 1; }
-      const maxD = new Date(Date.UTC(y, mo, 0)).getUTCDate();
-      return `${y}-${String(mo).padStart(2, '0')}-${String(Math.min(d, maxD)).padStart(2, '0')}`;
+      const m = String(endIso || getLocalTodayIso()).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return '2025-12-31';
+      const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+      if (tf === '1W') {
+        const dt = new Date(Date.UTC(y, mo - 1, d));
+        const dow = dt.getUTCDay(); // 0=日, 1=一 ... 6=六
+        const daysSincePrevSun = dow === 0 ? 7 : dow;
+        return utcMsToIso(Date.UTC(y, mo - 1, d - daysSincePrevSun));
+      }
+      if (tf === '1M') {
+        return utcMsToIso(Date.UTC(y, mo - 1, 0)); // 上個月最後一天
+      }
+      if (tf === '1Q') {
+        const qStartMo = Math.floor((mo - 1) / 3) * 3; // 0, 3, 6, 9
+        return utcMsToIso(Date.UTC(y, qStartMo, 0)); // 上一季最後一天 (去年12/31, 3/31, 6/30, 9/30)
+      }
+      return getStandardYtdStartIso(endIso);
     }
     /* 鎖定單一指數實際最新有收盤價的日期，避免台美股不同步或未同步時基準跑偏 */
     function getBenchmarkLatestIso(key) {
@@ -2920,13 +3199,15 @@ function recordDailyClosingNav(forceWeekend) {
       return getEffectiveMarketTradeIso(key === 'taiex' ? 'TW' : 'US');
     }
     function getBenchmarkReturnPct(key, startIso, endIso) {
-      const s = benchmarkHistory[key] || [], b = getBenchCloseOnOrBefore(s, startIso), e = getBenchCloseOnOrBefore(s, endIso);
+      const s = benchmarkHistory[key] || [];
+      const b = getBenchCloseOnOrBefore(s, startIso);
+      const e = getBenchCloseOnOrBefore(s, endIso);
       return (b > 0 && e > 0) ? ((e / b) - 1) * 100 : null;
     }
     function getBenchmarkPeriodReturn(key, tf) {
       const kEndIso = getBenchmarkLatestIso(key);
       const kStartIso = getCalendarStartIsoRaw(kEndIso, tf);
-      return getBenchmarkReturnPct(key, kStartIso, kEndIso);
+      return getBenchmarkReturnPct(key, kStartIso, kEndIso, tf);
     }
     /* 以三大指數中「實際已收盤並有資料」的最新日期作為基準日（不再虛推至尚未同步的今天） */
     function getLatestBenchmarkEndIso() {
@@ -2960,10 +3241,9 @@ function recordDailyClosingNav(forceWeekend) {
         ? `大盤 ${benchStartIso.replace(/-/g, '/')} – ${shortDateFmt(endIso)} · 投組 ${shortDateFmt(portStartIso)} 起${syncNote}`
         : `自然年度：${benchStartIso.replace(/-/g, '/')} – ${shortDateFmt(endIso)}${syncNote}`;
       const map = {
-        '1W': `近 7 日：${shortDateFmt(startIso)} – ${shortDateFmt(endIso)}${syncNote}`,
-        '1M': `近 1 月：${shortDateFmt(startIso)} – ${shortDateFmt(endIso)}${syncNote}`,
-        '1Q': `近 1 季：${shortDateFmt(startIso)} – ${shortDateFmt(endIso)}${syncNote}`,
-        '6M': `近半年：${shortDateFmt(startIso)} – ${shortDateFmt(endIso)}${syncNote}`,
+        '1W': `當週 WTD（基準 ${shortDateFmt(startIso)} 收盤 – ${shortDateFmt(endIso)}）${syncNote}`,
+        '1M': `當月 MTD（基準 ${shortDateFmt(startIso)} 收盤 – ${shortDateFmt(endIso)}）${syncNote}`,
+        '1Q': `當季 QTD（基準 ${shortDateFmt(startIso)} 收盤 – ${shortDateFmt(endIso)}）${syncNote}`,
         'YTD': ytdText
       };
       lbl.innerText = map[activeTimeframe] || map.YTD;
@@ -3001,14 +3281,14 @@ function recordDailyClosingNav(forceWeekend) {
         nasdaq: DEFAULT_BENCHMARK_HISTORY.nasdaq.map(p => ({ ...p }))
       };
       saveBenchmarkHistoryState();
-      currentIndices = { taiex: { price: 38437.38, pct: 32.71 }, sp500: { price: 7301.33, pct: 6.66 }, nasdaq: { price: 27826.76, pct: 10.21 } };
+      currentIndices = { taiex: { price: 37870.34, pct: 30.75 }, sp500: { price: 7430.93, pct: 8.55 }, nasdaq: { price: 28003.51, pct: 10.91 } };
       saveHoldingsState();
       syncInputFields();
       updateBaselineBadge();
       updatePeriodLabel();
       updateIndicesDisplay();
       recalculateAll(false);
-      showToast('♻️ 已還原 2026/12/18 收盤股價、匯率與大盤歷史基準！');
+      showToast('♻️ 已還原最新收盤基準、匯率與大盤歷史數據！');
     }
 
     function loadSavedState() {
@@ -4270,6 +4550,32 @@ function recordDailyClosingNav(forceWeekend) {
         catch (e) { clearTimeout(t); throw e; }
       }));
     }
+    async function fetchDirectYahooHistory(symbol, tz) {
+      const targetUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=2y&interval=1d`;
+      const proxies = [`https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`, `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`, `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`];
+      const fmt = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' });
+      return Promise.any(proxies.map(async u => {
+        const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 8000);
+        try {
+          const r = await fetch(u, { signal: ctrl.signal }); clearTimeout(t);
+          if (!r.ok) throw new Error('HTTP');
+          const json = await r.json();
+          const res = json?.chart?.result?.[0];
+          const ts = res?.timestamp, closes = res?.indicators?.quote?.[0]?.close;
+          if (!Array.isArray(ts) || !Array.isArray(closes)) throw new Error('NoSeries');
+          const map = new Map();
+          for (let i = 0; i < ts.length; i++) {
+            const v = closes[i];
+            if (typeof v !== 'number' || !Number.isFinite(v) || v <= 0) continue;
+            const dStr = fmt.format(new Date(ts[i] * 1000));
+            if (/^\d{4}-\d{2}-\d{2}$/.test(dStr)) map.set(dStr, Number(v.toFixed(2)));
+          }
+          const out = Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0])).map(([date, close]) => ({ date, close }));
+          if (out.length < 5) throw new Error('TooShort');
+          return out;
+        } catch (e) { clearTimeout(t); throw e; }
+      }));
+    }
 
     async function syncLiveQuotes(silent = false) {
       if (isSyncingQuotes) return; isSyncingQuotes = true;
@@ -4290,9 +4596,12 @@ function recordDailyClosingNav(forceWeekend) {
             if (qR.value.timestamp) sTs = qR.value.timestamp;
             note = `試算表「${qR.value.sheetName || '即時行情'}」讀取 ${qR.value.sheetRowsMatched || 0} 筆`;
           } else note = 'GAS 未完成，改用即時備援';
+          let gotFreshBenchFromGas = false;
           if (bhR.status === 'fulfilled' && bhR.value?.status === 'success' && bhR.value.data) {
             const bd = bhR.value.data;
-            benchmarkHistory = { taiex: mergeBenchmarkSeries(benchmarkHistory.taiex, bd.taiex), sp500: mergeBenchmarkSeries(benchmarkHistory.sp500, bd.sp500), nasdaq: mergeBenchmarkSeries(benchmarkHistory.nasdaq, bd.nasdaq) };
+            const useOrMerge = (defArr, incArr) => (Array.isArray(incArr) && incArr.length >= 60) ? mergeBenchmarkSeries([], incArr) : mergeBenchmarkSeries(defArr, incArr);
+            benchmarkHistory = { taiex: useOrMerge(benchmarkHistory.taiex, bd.taiex), sp500: useOrMerge(benchmarkHistory.sp500, bd.sp500), nasdaq: useOrMerge(benchmarkHistory.nasdaq, bd.nasdaq) };
+            if ((bd.taiex?.length || 0) >= 60 && (bd.sp500?.length || 0) >= 60 && (bd.nasdaq?.length || 0) >= 60) gotFreshBenchFromGas = true;
             saveBenchmarkHistoryState();
           }
           if (navR.status === 'fulfilled' && navR.value?.status === 'success' && Array.isArray(navR.value.dailySnapshots)) {
@@ -4319,7 +4628,7 @@ function recordDailyClosingNav(forceWeekend) {
           await Promise.race([Promise.allSettled(jobs), new Promise(r => setTimeout(r, 11000))]);
         }
 
-        ['YTD','6M','1Q','1M','1W'].forEach(tf => {
+        ['YTD','1Q','1M','1W'].forEach(tf => {
           const findM = (ps) => { for (const p of ps) { for (const k of [`${p}_${tf}`, `${p} ${tf}`, `${p}${tf}`]) { const v = qMap[k] !== undefined ? qMap[k] : qMap[k.toUpperCase()]; if (v !== undefined && !isNaN(Number(v))) return Number(v); } } return null; };
           const tw = findM(['TAIEX','TWII','加權','加權指數','台灣加權指數','台灣大盤']), sp = findM(['SP500','GSPC','.INX','標普','標普500','S&P 500']), nq = findM(['NDX','NASDAQ100','那斯達克100','納斯達克100','那指100']);
           if (tw !== null) liveSyncedMetrics[tf].taiex = tw; if (sp !== null) liveSyncedMetrics[tf].sp500 = sp; if (nq !== null) liveSyncedMetrics[tf].nasdaq = nq;
@@ -4328,11 +4637,29 @@ function recordDailyClosingNav(forceWeekend) {
         if (fRate) { usTwdRate = Number(fRate.toFixed(4)); safeStorage.setItem('eddie_portfolio_ustwd_v4', usTwdRate); const ri = document.getElementById('usdTwdRateInput'); if (ri) ri.value = usTwdRate.toFixed(4); }
 
         const twTradeIso = getEffectiveMarketTradeIso('TW'), usTradeIso = getEffectiveMarketTradeIso('US');
+        const needDirectBench = getBenchmarkLatestIso('taiex') < twTradeIso || getBenchmarkLatestIso('sp500') < usTradeIso || getBenchmarkLatestIso('nasdaq') < usTradeIso || (benchmarkHistory.taiex?.length || 0) < 100;
         let bUpd = false;
-        const updB = (key, price, minV, maxV, iso) => { if (!(price > minV && price < maxV)) return; currentIndices[key].price = price; if (!isTradingDay(iso, key==='taiex'?'TW':'US')) return; benchmarkHistory[key] = mergeBenchmarkSeries(benchmarkHistory[key], [{ date: iso, close: price }]); bUpd = true; };
-        if (fIdx.taiex) updB('taiex', fIdx.taiex.price, 5000, 80000, twTradeIso);
-        if (fIdx.sp500) updB('sp500', fIdx.sp500.price, 1000, 30000, usTradeIso);
-        if (fIdx.nasdaq) updB('nasdaq', fIdx.nasdaq.price, 5000, 80000, usTradeIso);
+        if (needDirectBench) {
+          const [yt, ys, yn] = await Promise.allSettled([
+            fetchDirectYahooHistory('^TWII', 'Asia/Taipei'),
+            fetchDirectYahooHistory('^GSPC', 'America/New_York'),
+            fetchDirectYahooHistory('^NDX', 'America/New_York')
+          ]);
+          if (yt.status === 'fulfilled' && yt.value.length >= 60) { benchmarkHistory.taiex = yt.value; currentIndices.taiex.price = yt.value[yt.value.length - 1].close; bUpd = true; }
+          if (ys.status === 'fulfilled' && ys.value.length >= 60) { benchmarkHistory.sp500 = ys.value; currentIndices.sp500.price = ys.value[ys.value.length - 1].close; bUpd = true; }
+          if (yn.status === 'fulfilled' && yn.value.length >= 60) { benchmarkHistory.nasdaq = yn.value; currentIndices.nasdaq.price = yn.value[yn.value.length - 1].close; bUpd = true; }
+        }
+        const updIdxFallback = (key, price, minV, maxV, iso) => {
+          if (!(price > minV && price < maxV)) return;
+          currentIndices[key].price = price;
+          if (getBenchmarkLatestIso(key) < iso && isTradingDay(iso, key === 'taiex' ? 'TW' : 'US')) {
+            benchmarkHistory[key] = mergeBenchmarkSeries(benchmarkHistory[key], [{ date: iso, close: price }]);
+            bUpd = true;
+          }
+        };
+        if (fIdx.taiex) updIdxFallback('taiex', fIdx.taiex.price, 5000, 80000, twTradeIso);
+        if (fIdx.sp500) updIdxFallback('sp500', fIdx.sp500.price, 1000, 30000, usTradeIso);
+        if (fIdx.nasdaq) updIdxFallback('nasdaq', fIdx.nasdaq.price, 5000, 80000, usTradeIso);
         if (bUpd) saveBenchmarkHistoryState();
 
         let okCnt = 0; const missNames = [];
@@ -4460,7 +4787,7 @@ function recordDailyClosingNav(forceWeekend) {
     function updateDockBubblePosition(tabIdx) {
       const bubble = document.getElementById('liquidDockBubble');
       if (bubble) bubble.style.transform = `translateX(${(tabIdx - 1) * 100}%)`;
-      for (let i = 1; i <= 4; i++) document.getElementById(`mainTab-${i}`)?.classList.toggle('is-active', i === tabIdx);
+      for (let i = 1; i <= 5; i++) document.getElementById(`mainTab-${i}`)?.classList.toggle('is-active', i === tabIdx);
     }
     let lastDockPointerSwitchAt = 0;
     function handleDockClick(tabNum) {
@@ -4468,9 +4795,9 @@ function recordDailyClosingNav(forceWeekend) {
       switchMainTab(tabNum);
     }
     function switchMainTab(tabNum, direction = null) {
-      if (tabNum < 1 || tabNum > 4) return;
+      if (tabNum < 1 || tabNum > 5) return;
       const prev = currentMainTab; currentMainTab = tabNum;
-      for (let i = 1; i <= 4; i++) {
+      for (let i = 1; i <= 5; i++) {
         const view = document.getElementById(`tabView-${i}`);
         if (!view) continue;
         view.classList.remove('animate-slide-right', 'animate-slide-left');
@@ -4484,6 +4811,7 @@ function recordDailyClosingNav(forceWeekend) {
       if (tabNum === 1) renderSvgLineChart();
       if (tabNum === 2) renderDonutChart();
       if (tabNum === 4) recalculateAll(true);
+      if (tabNum === 5) renderBetaDashboard();
     }
 
     /* IG × iOS 26 Dock 拖曳與單點分離（只在拖曳 > 6px 才啟用 pointer capture，絕不吃掉點擊） */
@@ -4494,7 +4822,7 @@ function recordDailyClosingNav(forceWeekend) {
       let activePid = null, startX = 0, isDragging = false, hoverTab = 1, downTab = 1;
       const getTabFromClientX = (cx) => {
         const rect = shell.getBoundingClientRect(), rel = Math.max(0, Math.min(1, (cx - rect.left - 5) / Math.max(1, rect.width - 10)));
-        return Math.min(4, Math.max(1, Math.floor(rel * 4) + 1));
+        return Math.min(5, Math.max(1, Math.floor(rel * 5) + 1));
       };
       const finish = (cx) => {
         if (activePid === null) return;
@@ -4548,7 +4876,7 @@ function recordDailyClosingNav(forceWeekend) {
           const nextIdx = dx < 0 ? Math.min(avail.length - 1, curIdx + 1) : Math.max(0, curIdx - 1);
           if (nextIdx !== curIdx) { suppressRowClickUntil = Date.now() + 260; filterHoldings(avail[nextIdx], true); }
         } else {
-          if (dx < 0 && currentMainTab < 4) switchMainTab(currentMainTab + 1, 'left');
+          if (dx < 0 && currentMainTab < 5) switchMainTab(currentMainTab + 1, 'left');
           else if (dx > 0 && currentMainTab > 1) switchMainTab(currentMainTab - 1, 'right');
         }
       }
@@ -4580,8 +4908,355 @@ function recordDailyClosingNav(forceWeekend) {
     window.addEventListener('resize', () => {
       if (currentMainTab === 1) renderSvgLineChart();
       if (currentMainTab === 4) recalculateAll(true);
+      if (currentMainTab === 5) renderBetaDashboard();
     });
 
+
+    /* ==================== Tab 5：雙帳戶獨立 ETF 速度表沙盒引擎（台幣 / 美金 IB 完全分離，不牽動 Tab 1~4） ==================== */
+    const DEFAULT_ETF_BETAS = {
+      '0050':   { b60: 1.03, b252: 1.04 },
+      '00923':  { b60: 1.01, b252: 0.99 },
+      '00631L': { b60: 2.08, b252: 2.04 },
+      '0056':   { b60: 0.72, b252: 0.76 },
+      '00878':  { b60: 0.68, b252: 0.71 },
+      '00919':  { b60: 0.74, b252: 0.78 },
+      'VOO':    { b60: 1.00, b252: 1.00 },
+      'QQQ':    { b60: 1.24, b252: 1.22 },
+      'QQQM':   { b60: 1.24, b252: 1.22 },
+      'QLD':    { b60: 2.46, b252: 2.42 },
+      'SSO':    { b60: 2.02, b252: 2.00 },
+      'SOXL':   { b60: 3.15, b252: 3.05 }
+    };
+    const TWD_BANK_DEFS = [
+      { key: 'yuanta', label: '元大' },
+      { key: 'cathay', label: '國泰' },
+      { key: 'post', label: '郵局' },
+      { key: 'huanan', label: '華南' },
+      { key: 'linebank', label: 'LineBank' },
+      { key: 'tcb', label: '合庫' }
+    ];
+    const USD_BANK_DEFS = [
+      { key: 'ib_usd', label: 'IB 美金現金' }
+    ];
+
+    let betaWindow = '60';
+    let speedViewMode = 'TWD';
+    let isSyncingBeta = false;
+    let liveBetaCache = (() => { try { return JSON.parse(safeStorage.getItem('eddie_portfolio_beta_live_v1') || '{}') || {}; } catch (e) { return {}; } })();
+    let compassLastSyncTime = safeStorage.getItem('eddie_portfolio_beta_sync_ts') || '';
+
+    // 獨立雙沙盒狀態（預設只連結：元大 + 國泰、IB 美金現金，排除其他緊急備用金）
+    let dualSpeedSandbox = (() => {
+      try {
+        const s = JSON.parse(safeStorage.getItem('eddie_portfolio_dual_speed_v1') || 'null');
+        if (s && s.TWD && s.USD) return s;
+      } catch (e) {}
+      return {
+        TWD: { banks: ['yuanta', 'cathay'], shares: null, capOffset: 0 },
+        USD: { banks: ['ib_usd'], shares: null, capOffset: 0 }
+      };
+    })();
+
+    function saveDualSpeedSandbox() {
+      safeStorage.setItem('eddie_portfolio_dual_speed_v1', JSON.stringify(dualSpeedSandbox));
+    }
+    function getEtfsForBucket(bucket) {
+      return holdings.filter(h => h.category === 'ETF' && (bucket === 'USD' ? h.market === 'IB' : h.market !== 'IB'));
+    }
+    function getLinkedBankCash(bucket) {
+      const keys = (dualSpeedSandbox[bucket] && Array.isArray(dualSpeedSandbox[bucket].banks)) ? dualSpeedSandbox[bucket].banks : [];
+      return keys.reduce((s, k) => s + (parseFloat(bankDeposits[k]) || 0), 0);
+    }
+    function getRealEtfMvNative(bucket) {
+      return getEtfsForBucket(bucket).reduce((s, h) => {
+        const sh = parseFloat(h.shares) || 0, p = parseFloat(h.currentPrice) || 0;
+        const mult = bucket === 'USD' ? 1 : (h.market === 'TW' ? 1 : usTwdRate);
+        return s + sh * p * mult;
+      }, 0);
+    }
+    function ensureDualBucketInit(bucket) {
+      const st = dualSpeedSandbox[bucket];
+      if (!st.shares) {
+        st.shares = {};
+        getEtfsForBucket(bucket).forEach(h => { st.shares[String(h.symbol || '').trim().toUpperCase()] = parseFloat(h.shares) || 0; });
+        saveDualSpeedSandbox();
+      } else {
+        getEtfsForBucket(bucket).forEach(h => {
+          const sym = String(h.symbol || '').trim().toUpperCase();
+          if (!Object.prototype.hasOwnProperty.call(st.shares, sym)) st.shares[sym] = parseFloat(h.shares) || 0;
+        });
+      }
+    }
+    function resetSingleSandbox(bucket, silent = false) {
+      const st = dualSpeedSandbox[bucket];
+      st.shares = {};
+      st.capOffset = 0;
+      getEtfsForBucket(bucket).forEach(h => { st.shares[String(h.symbol || '').trim().toUpperCase()] = parseFloat(h.shares) || 0; });
+      saveDualSpeedSandbox();
+      renderBetaDashboard(false);
+      if (!silent) showToast(bucket === 'USD' ? '🔄 已還原美金 IB 速度表至真實庫存' : '🔄 已還原台幣速度表至真實庫存');
+    }
+    function toggleSandboxBank(bucket, bankKey) {
+      const st = dualSpeedSandbox[bucket];
+      const idx = st.banks.indexOf(bankKey);
+      if (idx >= 0) st.banks.splice(idx, 1);
+      else st.banks.push(bankKey);
+      saveDualSpeedSandbox();
+      renderBetaDashboard(false);
+    }
+    function handleDualCapInput(bucket, val) {
+      ensureDualBucketInit(bucket);
+      const typed = parseFloat(val);
+      const baseCap = getRealEtfMvNative(bucket) + getLinkedBankCash(bucket);
+      dualSpeedSandbox[bucket].capOffset = Number.isFinite(typed) ? (typed - baseCap) : 0;
+      saveDualSpeedSandbox();
+      renderBetaDashboard(true);
+    }
+    function handleDualShareChange(bucket, sym, val) {
+      ensureDualBucketInit(bucket);
+      const n = parseFloat(val);
+      dualSpeedSandbox[bucket].shares[sym] = (Number.isFinite(n) && n >= 0) ? n : 0;
+      saveDualSpeedSandbox();
+      renderBetaDashboard(false);
+    }
+    function stepDualShare(bucket, sym, delta) {
+      ensureDualBucketInit(bucket);
+      const cur = Number(dualSpeedSandbox[bucket].shares[sym]) || 0;
+      dualSpeedSandbox[bucket].shares[sym] = Math.max(0, Number((cur + delta).toFixed(4)));
+      saveDualSpeedSandbox();
+      renderBetaDashboard(false);
+    }
+    function switchSpeedView(mode) {
+      speedViewMode = mode === 'USD' ? 'USD' : 'TWD';
+      ['TWD', 'USD'].forEach(k => {
+        const b = document.getElementById(`speedViewBtn-${k}`);
+        if (b) b.className = k === speedViewMode ? 'glass-btn-active px-3 py-1 rounded-xl text-xs font-black' : 'glass-pill-idle px-3 py-1 rounded-xl text-xs font-bold text-slate-300';
+      });
+      document.getElementById('speedCard-TWD')?.classList.toggle('hidden', speedViewMode !== 'TWD');
+      document.getElementById('speedCard-USD')?.classList.toggle('hidden', speedViewMode !== 'USD');
+    }
+    function switchBetaWindow(w) {
+      betaWindow = w === '252' ? '252' : '60';
+      ['60', '252'].forEach(k => {
+        const b = document.getElementById(`betaWinBtn-${k}`);
+        if (b) b.className = k === betaWindow ? 'glass-btn-active px-2 py-1 rounded-lg text-[11px] font-bold' : 'glass-pill-idle px-2 py-1 rounded-lg text-[11px] font-bold text-slate-400';
+      });
+      renderBetaDashboard(false);
+    }
+    function computeRollingBetaPair(assetSeries, benchSeries, lookback) {
+      if (!Array.isArray(assetSeries) || !Array.isArray(benchSeries)) return null;
+      const bMap = new Map(benchSeries.map(p => [p.date, p.close]));
+      const aligned = [];
+      for (const p of assetSeries) {
+        const bc = bMap.get(p.date);
+        if (bc > 0 && p.close > 0) aligned.push({ a: p.close, b: bc });
+      }
+      if (aligned.length < 20) return null;
+      const slice = aligned.slice(-(lookback + 1));
+      const ra = [], rb = [];
+      for (let i = 1; i < slice.length; i++) {
+        ra.push((slice[i].a / slice[i - 1].a) - 1);
+        rb.push((slice[i].b / slice[i - 1].b) - 1);
+      }
+      const n = ra.length;
+      if (n < 15) return null;
+      const ma = ra.reduce((s, v) => s + v, 0) / n, mb = rb.reduce((s, v) => s + v, 0) / n;
+      let cov = 0, varB = 0;
+      for (let i = 0; i < n; i++) { const da = ra[i] - ma, db = rb[i] - mb; cov += da * db; varB += db * db; }
+      if (!(varB > 1e-12)) return null;
+      return Number((cov / varB).toFixed(2));
+    }
+    async function syncHoldingsBeta(silent = false) {
+      if (isSyncingBeta) return;
+      isSyncingBeta = true;
+      document.getElementById('syncBetaIcon')?.classList.add('animate-spin');
+      try {
+        const etfs = holdings.filter(h => h.category === 'ETF');
+        if ((benchmarkHistory.taiex?.length || 0) < 100 || (benchmarkHistory.sp500?.length || 0) < 100) {
+          const [yt, ys] = await Promise.allSettled([
+            fetchDirectYahooHistory('^TWII', 'Asia/Taipei'),
+            fetchDirectYahooHistory('^GSPC', 'America/New_York')
+          ]);
+          if (yt.status === 'fulfilled' && yt.value.length >= 60) benchmarkHistory.taiex = yt.value;
+          if (ys.status === 'fulfilled' && ys.value.length >= 60) benchmarkHistory.sp500 = ys.value;
+          saveBenchmarkHistoryState();
+        }
+        let ok = 0;
+        const jobs = etfs.map(async h => {
+          const sym = String(h.symbol || '').trim().toUpperCase();
+          const ySym = h.market === 'TW' ? `${sym}.${OTC_TW_SYMBOLS.has(sym) ? 'TWO' : 'TW'}` : sym;
+          const tz = h.market === 'TW' ? 'Asia/Taipei' : 'America/New_York';
+          const bench = h.market === 'TW' ? benchmarkHistory.taiex : benchmarkHistory.sp500;
+          try {
+            const series = await fetchDirectYahooHistory(ySym, tz);
+            const b60 = computeRollingBetaPair(series, bench, 60);
+            const b252 = computeRollingBetaPair(series, bench, 252);
+            if (b60 !== null || b252 !== null) {
+              liveBetaCache[sym] = { b60: b60 ?? b252, b252: b252 ?? b60 };
+              ok++;
+            }
+          } catch (e) {}
+        });
+        await Promise.race([Promise.allSettled(jobs), new Promise(r => setTimeout(r, 14000))]);
+        if (ok > 0) {
+          safeStorage.setItem('eddie_portfolio_beta_live_v1', JSON.stringify(liveBetaCache));
+          const now = new Date();
+          compassLastSyncTime = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+          safeStorage.setItem('eddie_portfolio_beta_sync_ts', compassLastSyncTime);
+        }
+        renderBetaDashboard(false);
+        if (!silent) showToast(ok > 0 ? `✅ 已同步 ${ok}/${etfs.length} 檔 ETF 實測 Beta` : '⚠️ 無法連線 Yahoo，維持基準估計值');
+      } finally {
+        isSyncingBeta = false;
+        document.getElementById('syncBetaIcon')?.classList.remove('animate-spin');
+      }
+    }
+    function renderSpeedTicksOnce(bucket) {
+      const g = document.getElementById(`speedTicks-${bucket}`);
+      if (!g || g.childElementCount > 0) return;
+      const labels = ['0', '50', '100', '150', '200', '250', '300', 'MAX'];
+      let html = '';
+      labels.forEach((lbl, i) => {
+        const angRad = Math.PI - (i / (labels.length - 1)) * Math.PI;
+        const x1 = 110 + Math.cos(angRad) * 69, y1 = 108 - Math.sin(angRad) * 69;
+        const x2 = 110 + Math.cos(angRad) * 61, y2 = 108 - Math.sin(angRad) * 61;
+        const tx = 110 + Math.cos(angRad) * 49, ty = 108 - Math.sin(angRad) * 49;
+        html += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="currentColor" stroke-width="1.3" opacity="0.55"></line>`;
+        html += `<text x="${tx.toFixed(1)}" y="${(ty + 3).toFixed(1)}" text-anchor="middle">${lbl}</text>`;
+      });
+      g.innerHTML = html;
+    }
+    function getEtfBetaVal(h) {
+      const sym = String(h.symbol || '').trim().toUpperCase();
+      const live = liveBetaCache[sym];
+      if (live && (typeof live.b60 === 'number' || typeof live.b252 === 'number')) {
+        return betaWindow === '252' ? (live.b252 ?? live.b60) : (live.b60 ?? live.b252);
+      }
+      const def = DEFAULT_ETF_BETAS[sym] || { b60: 1.0, b252: 1.0 };
+      return betaWindow === '252' ? def.b252 : def.b60;
+    }
+    function renderSingleSpeedometer(bucket, skipCapInputSync) {
+      renderSpeedTicksOnce(bucket);
+      ensureDualBucketInit(bucket);
+      const isUsd = bucket === 'USD';
+      const st = dualSpeedSandbox[bucket];
+      const bankDefs = isUsd ? USD_BANK_DEFS : TWD_BANK_DEFS;
+      const linkedCash = getLinkedBankCash(bucket);
+      const realEtfMv = getRealEtfMvNative(bucket);
+      const totalCapital = Math.max(0, realEtfMv + linkedCash + (Number(st.capOffset) || 0));
+
+      const etfs = getEtfsForBucket(bucket);
+      let simEtfMv = 0, weightedExp = 0;
+      const rows = etfs.map(h => {
+        const sym = String(h.symbol || '').trim().toUpperCase();
+        const sh = Number(st.shares[sym]) || 0;
+        const p = parseFloat(h.currentPrice) || 0;
+        const mult = isUsd ? 1 : (h.market === 'TW' ? 1 : usTwdRate);
+        const mv = sh * p * mult;
+        const beta = getEtfBetaVal(h);
+        simEtfMv += mv;
+        weightedExp += mv * beta;
+        return { h, sym, sh, mv, beta };
+      });
+
+      const remainCash = totalCapital - simEtfMv;
+      const cashPct = totalCapital > 0 ? (remainCash / totalCapital) * 100 : 0;
+      const totalBeta = totalCapital > 0 ? (weightedExp / totalCapital) : 0;
+      const speedKmh = Math.round(totalBeta * 100);
+      const onePct = weightedExp * 0.01;
+
+      const fmtMoney = (v) => {
+        if (isPrivacyMasked) return '••••••';
+        const sign = v < 0 ? '-' : '';
+        const abs = Math.abs(v);
+        return isUsd
+          ? `${sign}US$ ${abs.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`
+          : `${sign}NT$ ${Math.round(abs).toLocaleString()}`;
+      };
+      const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.innerText = v; };
+
+      // 銀行勾選標籤列
+      const chipWrap = document.getElementById(`bankChips-${bucket}`);
+      if (chipWrap) {
+        chipWrap.innerHTML = bankDefs.map(b => {
+          const on = st.banks.includes(b.key);
+          const bal = parseFloat(bankDeposits[b.key]) || 0;
+          const balStr = isPrivacyMasked ? '•••' : (isUsd ? `$${Math.round(bal).toLocaleString()}` : `${Math.round(bal/1000)}k`);
+          return `<button type="button" onclick="toggleSandboxBank('${bucket}','${b.key}')" class="bank-chip ${on ? 'is-on' : ''}">${on ? '✓ ' : ''}${b.label} <span class="font-mono opacity-80">${balStr}</span></button>`;
+        }).join('');
+      }
+      setTxt(`linkedBankSum-${bucket}`, fmtMoney(linkedCash));
+
+      // 速度表指針 (-90deg = 0, +90deg = 350 km/h MAX)
+      const needle = document.getElementById(`speedNeedle-${bucket}`);
+      if (needle) {
+        const deg = -90 + (Math.max(0, Math.min(3.5, totalBeta)) / 3.5) * 180;
+        needle.style.transform = `rotate(${deg.toFixed(1)}deg)`;
+      }
+
+      setTxt(`speedBig-${bucket}`, String(speedKmh));
+      setTxt(`betaBig-${bucket}`, `${totalBeta.toFixed(2)}x`);
+      setTxt(`totalCapBig-${bucket}`, fmtMoney(totalCapital));
+      setTxt(`onePctDelta-${bucket}`, isPrivacyMasked ? '••••••' : `± ${fmtMoney(Math.abs(onePct))}`);
+
+      const cashEl = document.getElementById(`remainCash-${bucket}`);
+      if (cashEl) {
+        cashEl.innerText = remainCash < 0 ? `${fmtMoney(remainCash)} (超買)` : fmtMoney(remainCash);
+        cashEl.className = `font-mono ${remainCash < 0 ? 'text-rose-400' : 'text-amber-400'}`;
+      }
+      const pctEl = document.getElementById(`cashPctBadge-${bucket}`);
+      if (pctEl) {
+        pctEl.innerText = remainCash < 0 ? `超買 ${Math.abs(cashPct).toFixed(1)}%` : `現金 ${cashPct.toFixed(1)}%`;
+        pctEl.className = `text-[11px] font-mono px-2 py-0.5 rounded-full compass-pill ${remainCash < 0 ? 'text-rose-400' : 'text-amber-400'}`;
+      }
+      if (!skipCapInputSync) {
+        const inp = document.getElementById(`capInput-${bucket}`);
+        if (inp && document.activeElement !== inp) inp.value = Math.round(totalCapital);
+      }
+
+      const badge = document.getElementById(`cruiseBadge-${bucket}`);
+      const hint = document.getElementById(`actionHint-${bucket}`);
+      if (badge && hint) {
+        if (remainCash < 0) { badge.innerText = '⚠️ 資金超額'; hint.innerText = '已超過可用現金，建議減碼'; }
+        else if (speedKmh < 75) { badge.innerText = '🛟 低速巡航'; hint.innerText = '現金充足，隨時可加速加碼'; }
+        else if (speedKmh < 120) { badge.innerText = '⛵ 順風巡航'; hint.innerText = '貼近大盤，攻守均衡'; }
+        else if (speedKmh < 180) { badge.innerText = '🏎️ 加速超車'; hint.innerText = '波段加速中，留意回檔減速'; }
+        else { badge.innerText = '🚀 全速警戒'; hint.innerText = '高槓桿極速，建議控管減速'; }
+      }
+
+      setTxt(`etfCount-${bucket}`, `${rows.length} 檔`);
+      setTxt(`sumEtfMv-${bucket}`, fmtMoney(simEtfMv));
+      setTxt(`sumBetaMv-${bucket}`, fmtMoney(weightedExp));
+
+      const listEl = document.getElementById(`etfList-${bucket}`);
+      if (listEl) {
+        listEl.innerHTML = rows.map(r => {
+          const step = r.h.market === 'TW' ? 100 : 1;
+          const wPct = totalCapital > 0 ? (r.mv / totalCapital) * 100 : 0;
+          return `<div class="compass-row rounded-2xl px-3 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-mono font-black text-white">${r.sym}</span>
+                <span class="text-slate-400 truncate max-w-[105px]">${r.h.name}</span>
+                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded compass-pill ${isUsd ? 'text-purple-400' : 'text-sky-400'}">${r.beta.toFixed(2)}x</span>
+              </div>
+              <div class="text-[11px] font-mono text-slate-400 mt-0.5">${fmtMoney(r.mv)} · 佔 ${wPct.toFixed(1)}%</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="stepDualShare('${bucket}','${r.sym}', -${step})" class="sim-step-btn" title="減碼">−</button>
+              <input type="number" step="${r.h.market === 'TW' ? '1' : '0.1'}" min="0" value="${Number(r.sh.toFixed(4))}" onchange="handleDualShareChange('${bucket}','${r.sym}', this.value)" class="sim-num-input">
+              <button type="button" onclick="stepDualShare('${bucket}','${r.sym}', ${step})" class="sim-step-btn" title="加碼">+</button>
+            </div>
+          </div>`;
+        }).join('');
+      }
+    }
+    function renderBetaDashboard(skipCapInputSync = false) {
+      const upd = document.getElementById('compassUpdatedAt');
+      if (upd) upd.innerText = compassLastSyncTime ? `Beta ${compassLastSyncTime}` : '同步 Beta';
+      renderSingleSpeedometer('TWD', skipCapInputSync);
+      renderSingleSpeedometer('USD', skipCapInputSync);
+    }
     function initApp() {
       try {
         renderAppVersionBadges();
@@ -4596,7 +5271,7 @@ function recordDailyClosingNav(forceWeekend) {
         recalculateAll(false);
         setTimeout(() => updatePwaThemeAndIcons(true), 200);
         if (hasMagic) { showToast('📲 已自動綁定雲端網址，正在同步資料...'); downloadFromCloud(false).then(() => syncLiveQuotes(true)); }
-        else if (getGasUrl()) syncLiveQuotes(true);
+        else syncLiveQuotes(true);
         setInterval(checkAndTriggerMarketCloseSync, 5 * 60 * 1000);
       } catch (err) {
         console.error('Eddie Portfolio init error:', err);
