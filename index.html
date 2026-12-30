@@ -75,6 +75,10 @@
     html[data-font-size="sm"] { font-size: 14.5px; }
     html[data-font-size="md"] { font-size: 16px; }
     html[data-font-size="lg"] { font-size: 17.5px; }
+    .idx-row-grid { display: grid; grid-template-columns: 1.35fr 1fr 0.9fr; align-items: center; gap: 8px; }
+    .idx-row-header { background: rgba(255, 255, 255, 0.04); }
+    .idx-row-item { transition: background-color 0.15s ease; }
+    .idx-row-item:hover { background: rgba(255, 255, 255, 0.05); }
     body { margin: 0; line-height: inherit; }
     h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; margin: 0; }
     p, ul, ol, figure, blockquote { margin: 0; padding: 0; }
@@ -938,7 +942,7 @@
             <span>·</span>
             <span id="topBarSeasonBadge">❄️</span>
             <span>·</span>
-            <span id="topBarVersionBadge" class="font-bold opacity-85">v3.56</span>
+            <span id="topBarVersionBadge" class="font-bold opacity-85">v3.58</span>
           </span>
         </div>
       </div>
@@ -1053,29 +1057,10 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 font-mono text-xs sm:text-sm font-bold">
-          <button type="button" id="legendCard-alpha" onclick="toggleChartLine('alpha')" class="glass-subcard flex items-center gap-1.5 p-2 rounded-xl truncate text-left cursor-pointer active:scale-95 transition">
-            <span class="w-2.5 h-2.5 rounded-full theme-accent-dot shrink-0"></span>
-            <span class="text-white truncate">投組: <b id="legendAlphaVal" class="theme-accent-text">--</b></span>
-          </button>
-          <button type="button" id="legendCard-taiex" onclick="toggleChartLine('taiex')" class="glass-subcard flex items-center gap-1.5 p-2 rounded-xl truncate text-left cursor-pointer active:scale-95 transition">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
-            <span class="text-white truncate">加權: <b id="legendTaiexVal" class="text-emerald-400">+30.75%</b></span>
-          </button>
-          <button type="button" id="legendCard-sp500" onclick="toggleChartLine('sp500')" class="glass-subcard flex items-center gap-1.5 p-2 rounded-xl truncate text-left cursor-pointer active:scale-95 transition">
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
-            <span class="text-white truncate">標普: <b id="legendSp500Val" class="text-amber-400">+8.55%</b></span>
-          </button>
-          <button type="button" id="legendCard-nasdaq" onclick="toggleChartLine('nasdaq')" class="glass-subcard flex items-center gap-1.5 p-2 rounded-xl truncate text-left cursor-pointer active:scale-95 transition">
-            <span class="w-2.5 h-2.5 rounded-full bg-fuchsia-400 shrink-0"></span>
-            <span class="text-white truncate">那指: <b id="legendNasdaqVal" class="text-fuchsia-400">+10.91%</b></span>
-          </button>
-        </div>
-
         <!-- 手機讀數列固定雙行 h-[38px]，桌機單行 h-[22px]，防裁切與跳動 -->
         <div id="mainChartContainer" class="glass-subcard relative w-full h-[248px] sm:h-[268px] rounded-2xl p-2 sm:p-3 flex flex-col justify-between overflow-hidden select-none touch-pan-y">
           <div id="mainChartReadoutBar" class="flex items-center justify-between text-[10px] sm:text-xs font-mono pb-1 border-b border-white/10 h-[38px] sm:h-[22px] overflow-hidden shrink-0">
-            <span id="mainReadoutHint" class="text-slate-400 font-sans leading-tight">觸控或滑動檢視數據 ｜ 點上方圖例可開關折線</span>
+            <span id="mainReadoutHint" class="text-slate-400 font-sans leading-tight">觸控或滑動檢視數據 ｜ 點下方列可開關折線</span>
             <div id="mainReadoutActive" class="hidden w-full flex flex-col sm:flex-row sm:items-center justify-between gap-y-0.5 sm:gap-1 leading-tight">
               <span class="font-bold text-white shrink-0"><span id="ttMainDate" class="theme-accent-text">12/28</span> <span id="ttMainAlpha">投組 --</span></span>
               <span class="flex items-center flex-wrap gap-x-2 text-[10px] sm:text-xs shrink-0">
@@ -1090,36 +1075,67 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
-          <div class="glass-subcard px-1.5 py-2 sm:p-3.5 rounded-xl min-w-0 overflow-hidden">
-            <div class="flex items-center justify-between gap-0.5 min-w-0">
-              <span class="text-[clamp(9px,2.5vw,12px)] font-bold text-white whitespace-nowrap truncate tracking-tight leading-tight">🇹🇼 加權大盤</span>
-              <a href="https://finance.yahoo.com/quote/%5ETWII/" target="_blank" rel="noopener noreferrer" class="theme-accent-text hover:opacity-80 shrink-0">
-                <i class="fa-solid fa-arrow-up-right-from-square text-[9px] sm:text-[11px]"></i>
-              </a>
-            </div>
-            <span id="idxTaiexPrice" class="text-[clamp(11px,3.1vw,16px)] font-black font-mono text-white block mt-0.5 whitespace-nowrap tracking-tight leading-tight">37,870.34</span>
-            <span id="idxTaiexChange" class="text-[clamp(8.5px,2.3vw,11.5px)] font-bold font-mono text-rose-400 block whitespace-nowrap tracking-tighter leading-tight mt-0.5">YTD ▲30.75%</span>
+        <div class="glass-subcard rounded-xl overflow-hidden divide-y divide-white/10">
+          <div class="idx-row-grid idx-row-header px-3 py-1.5 text-xs font-bold text-slate-400">
+            <span>投組 / 指數</span>
+            <span class="text-right">當日漲跌</span>
+            <span id="idxPeriodColHeader" class="text-right">YTD</span>
           </div>
-          <div class="glass-subcard px-1.5 py-2 sm:p-3.5 rounded-xl min-w-0 overflow-hidden">
-            <div class="flex items-center justify-between gap-0.5 min-w-0">
-              <span class="text-[clamp(9px,2.5vw,12px)] font-bold text-white whitespace-nowrap truncate tracking-tight leading-tight">🇺🇸 S&amp;P 500</span>
-              <a href="https://finance.yahoo.com/quote/%5EGSPC/" target="_blank" rel="noopener noreferrer" class="theme-accent-text hover:opacity-80 shrink-0">
-                <i class="fa-solid fa-arrow-up-right-from-square text-[9px] sm:text-[11px]"></i>
-              </a>
+          <div id="legendCard-alpha" onclick="toggleChartLine('alpha')" class="idx-row-grid idx-row-item px-3 py-2 sm:py-2.5 cursor-pointer select-none transition">
+            <div class="min-w-0 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full theme-accent-dot shrink-0"></span>
+              <span class="text-xs sm:text-sm font-bold text-white whitespace-nowrap leading-tight">我的投組</span>
             </div>
-            <span id="idxSp500Price" class="text-[clamp(11px,3.1vw,16px)] font-black font-mono text-white block mt-0.5 whitespace-nowrap tracking-tight leading-tight">7,430.93</span>
-            <span id="idxSp500Change" class="text-[clamp(8.5px,2.3vw,11.5px)] font-bold font-mono text-rose-400 block whitespace-nowrap tracking-tighter leading-tight mt-0.5">YTD ▲8.55%</span>
+            <span id="idxAlphaDaily" class="text-xs sm:text-sm font-black font-mono text-slate-400 text-right whitespace-nowrap">--</span>
+            <span id="legendAlphaVal" class="text-xs sm:text-sm font-black font-mono theme-accent-text text-right whitespace-nowrap">--</span>
           </div>
-          <div class="glass-subcard px-1.5 py-2 sm:p-3.5 rounded-xl min-w-0 overflow-hidden">
-            <div class="flex items-center justify-between gap-0.5 min-w-0">
-              <span class="text-[clamp(9px,2.5vw,12px)] font-bold text-white whitespace-nowrap truncate tracking-tight leading-tight">🇺🇸 那指100</span>
-              <a href="https://finance.yahoo.com/quote/%5ENDX/" target="_blank" rel="noopener noreferrer" class="theme-accent-text hover:opacity-80 shrink-0">
-                <i class="fa-solid fa-arrow-up-right-from-square text-[9px] sm:text-[11px]"></i>
-              </a>
+          <div id="legendCard-taiex" onclick="toggleChartLine('taiex')" class="idx-row-grid idx-row-item px-3 py-2 sm:py-2.5 cursor-pointer select-none transition">
+            <div class="min-w-0 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-white whitespace-nowrap leading-tight">
+                  <span>🇹🇼 加權大盤</span>
+                  <a href="https://finance.yahoo.com/quote/%5ETWII/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="theme-accent-text opacity-80 hover:opacity-100 shrink-0 p-0.5" title="Yahoo Finance">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                  </a>
+                </div>
+                <span id="idxTaiexPrice" class="text-[11px] sm:text-xs font-mono text-slate-300/90 block mt-0.5 leading-tight">37,870.34</span>
+              </div>
             </div>
-            <span id="idxNasdaqPrice" class="text-[clamp(11px,3.1vw,16px)] font-black font-mono text-white block mt-0.5 whitespace-nowrap tracking-tight leading-tight">28,003.51</span>
-            <span id="idxNasdaqChange" class="text-[clamp(8.5px,2.3vw,11.5px)] font-bold font-mono text-rose-400 block whitespace-nowrap tracking-tighter leading-tight mt-0.5">YTD ▲10.91%</span>
+            <span id="idxTaiexDaily" class="text-xs sm:text-sm font-black font-mono text-emerald-400 text-right whitespace-nowrap">-169.68</span>
+            <span id="idxTaiexChange" class="text-xs sm:text-sm font-black font-mono text-rose-400 text-right whitespace-nowrap">+30.75%</span>
+          </div>
+          <div id="legendCard-sp500" onclick="toggleChartLine('sp500')" class="idx-row-grid idx-row-item px-3 py-2 sm:py-2.5 cursor-pointer select-none transition">
+            <div class="min-w-0 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-white whitespace-nowrap leading-tight">
+                  <span>🇺🇸 S&amp;P 500</span>
+                  <a href="https://finance.yahoo.com/quote/%5EGSPC/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="theme-accent-text opacity-80 hover:opacity-100 shrink-0 p-0.5" title="Yahoo Finance">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                  </a>
+                </div>
+                <span id="idxSp500Price" class="text-[11px] sm:text-xs font-mono text-slate-300/90 block mt-0.5 leading-tight">7,430.93</span>
+              </div>
+            </div>
+            <span id="idxSp500Daily" class="text-xs sm:text-sm font-black font-mono text-rose-400 text-right whitespace-nowrap">+52.49</span>
+            <span id="idxSp500Change" class="text-xs sm:text-sm font-black font-mono text-rose-400 text-right whitespace-nowrap">+8.55%</span>
+          </div>
+          <div id="legendCard-nasdaq" onclick="toggleChartLine('nasdaq')" class="idx-row-grid idx-row-item px-3 py-2 sm:py-2.5 cursor-pointer select-none transition">
+            <div class="min-w-0 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-fuchsia-400 shrink-0"></span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-white whitespace-nowrap leading-tight">
+                  <span>🇺🇸 那指100</span>
+                  <a href="https://finance.yahoo.com/quote/%5ENDX/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="theme-accent-text opacity-80 hover:opacity-100 shrink-0 p-0.5" title="Yahoo Finance">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                  </a>
+                </div>
+                <span id="idxNasdaqPrice" class="text-[11px] sm:text-xs font-mono text-slate-300/90 block mt-0.5 leading-tight">28,003.51</span>
+              </div>
+            </div>
+            <span id="idxNasdaqDaily" class="text-xs sm:text-sm font-black font-mono text-rose-400 text-right whitespace-nowrap">+176.75</span>
+            <span id="idxNasdaqChange" class="text-xs sm:text-sm font-black font-mono text-rose-400 text-right whitespace-nowrap">+10.91%</span>
           </div>
         </div>
       </section>
@@ -2081,7 +2097,7 @@
       <div class="flex items-center justify-between border-b border-white/15 pb-2.5">
         <div class="flex items-center gap-2 min-w-0">
           <h3 class="text-sm sm:text-base font-black text-white flex items-center gap-2 truncate"><i class="fa-solid fa-palette theme-accent-text"></i>外觀主題與跨裝置雲端同步</h3>
-          <span id="modalVersionBadge" class="glass-btn text-[10px] px-2 py-0.5 rounded-full font-mono font-bold theme-accent-text shrink-0">v3.56</span>
+          <span id="modalVersionBadge" class="glass-btn text-[10px] px-2 py-0.5 rounded-full font-mono font-bold theme-accent-text shrink-0">v3.58</span>
         </div>
         <button onclick="closeSyncModal()" class="glass-btn w-7 h-7 rounded-lg flex items-center justify-center shrink-0"><i class="fa-solid fa-xmark text-sm"></i></button>
       </div>
@@ -2169,7 +2185,7 @@
       </div>
 
       <div class="text-center text-[10.5px] font-mono text-slate-400 pt-0.5">
-        Eddie portfolio · <span id="modalFullVersionText">v3.56 (2026.12.29)</span>
+        Eddie portfolio · <span id="modalFullVersionText">v3.58 (2026.12.30)</span>
       </div>
     </div>
   </div>
@@ -2650,6 +2666,75 @@ function buildPortfolioDataFromSheets(ss, opts) {
   }
   return { holdings: parsedHoldings, bankDeposits: bankMap, usTwdRate: detectedRate, realizedByCurrency: { twd: twReal, usd: usReal } };
 }
+function readLiveQuotesMap_(ss) {
+  var nameToSym = { '元大台灣50':'0050','群益台ESG低碳50':'00923','元大台灣50正2':'00631L','元大高股息':'0056','國泰永續高股息':'00878','群益台灣精選高息':'00919','中鋼':'2002','台光電':'2383','台達電':'2308','台積電':'2330','聯發科':'2454','星宇航空':'2646','奇鋐':'3017','聯亞':'3081','輝達':'NVDA','微軟':'MSFT','蘋果':'AAPL','蘋果公司':'AAPL','盈透':'IBKR','盈透證券':'IBKR','盈透證券集團':'IBKR' };
+  var etfSet = { '0050':1,'00923':1,'00631L':1,'0056':1,'00878':1,'00919':1,'VOO':1,'QQQ':1,'QQQM':1,'QLD':1,'SOXL':1,'SSO':1,'VT':1,'VTI':1,'SPY':1,'IVV':1 };
+  var livePriceMap = {}, detectedRate = null, qSheet = ss.getSheetByName('即時行情');
+  if (!qSheet) return { livePriceMap: livePriceMap, detectedRate: detectedRate };
+  var qv = qSheet.getDataRange().getValues(), qd = qSheet.getDataRange().getDisplayValues();
+  for (var qi = 0; qi < qv.length; qi++) {
+    var lbl = [], nm = [];
+    for (var qc = 0; qc < qv[qi].length; qc++) {
+      var c = qv[qi][qc], dc = String((qd[qi] && qd[qi][qc]) || '').trim();
+      if (c === '' || c === null || c === undefined) continue;
+      var s = String(c).trim(); if (!s || s.indexOf('#') !== -1 || dc.indexOf('#') !== -1) continue;
+      var u = s.toUpperCase(), cd = u.replace(/^(TPE|TWO|NASDAQ|NYSEARCA|NYSE|AMEX|BATS|LON):/,'').replace(/\.(TW|TWO)$/,''), isP = /%$/.test(dc);
+      if (!isP && (etfSet[cd] || nameToSym[s] || /^(TPE|TWO|NASDAQ|NYSEARCA|NYSE|AMEX|BATS):/.test(u))) { lbl.push(cd); continue; }
+      var n = isP ? parseFloat(dc.replace(/[$,%\s]/g,'')) : (typeof c === 'number' ? c : parseFloat(s.replace(/NT\$|US\$|[$,%\s]/gi,'')));
+      if (!isNaN(n) && isFinite(n)) { if (!isP && n > 0) nm.push(n); } else lbl.push(s);
+    }
+    if (!lbl.length || !nm.length) continue;
+    for (var ql = 0; ql < lbl.length; ql++) {
+      var lr = lbl[ql], lu = lr.toUpperCase();
+      if (/(YTD|6M|1Q|1M|1W)/.test(lu)) continue;
+      if (lr==='美金匯率'||lr==='美元匯率'||lu==='USDTWD'||lu==='USD/TWD') { if (nm[0]>20&&nm[0]<45) detectedRate=nm[0]; }
+      else { livePriceMap[lu]=nm[0]; livePriceMap[lr]=nm[0]; if (nameToSym[lr]) livePriceMap[nameToSym[lr]]=nm[0]; }
+    }
+  }
+  return { livePriceMap: livePriceMap, detectedRate: detectedRate };
+}
+function loadPortfolioFromCloudBackup_(ss) {
+  var bSheet = ss.getSheetByName('雲端備份');
+  if (!bSheet) return null;
+  var raw = readChunkedBackup_(bSheet);
+  if (!raw) return null;
+  try {
+    var data = JSON.parse(raw);
+    if (!data || !Array.isArray(data.holdings) || !data.holdings.length) return null;
+    var qInfo = readLiveQuotesMap_(ss), lpm = qInfo.livePriceMap;
+    var mapped = [];
+    for (var i = 0; i < data.holdings.length; i++) {
+      var h = data.holdings[i]; if (!h) continue;
+      var sh = Number(h.shares) || 0; if (sh <= 0) continue;
+      var sym = String(h.symbol || '').trim().toUpperCase().replace(/^(TPE|TWO|NASDAQ|NYSEARCA|NYSE|AMEX|BATS|LON):/, '').replace(/\.(TW|TWO)$/, '');
+      var nm = String(h.name || '').trim();
+      var liveP = (lpm[sym] > 0) ? Number(lpm[sym]) : ((nm && lpm[nm] > 0) ? Number(lpm[nm]) : 0);
+      var savedP = Number(h.currentPrice) || 0;
+      var curP = liveP > 0 ? liveP : savedP;
+      mapped.push({
+        market: String(h.market || 'TW').toUpperCase(),
+        symbol: sym,
+        name: nm || sym,
+        shares: sh,
+        avgPrice: Number(h.avgPrice) || 0,
+        exactTotalCost: (typeof h.exactTotalCost === 'number' && !isNaN(h.exactTotalCost)) ? h.exactTotalCost : (sh * (Number(h.avgPrice) || 0)),
+        currentPrice: curP,
+        priceMissing: !(curP > 0)
+      });
+    }
+    if (!mapped.length) return null;
+    var rate = (qInfo.detectedRate > 20 && qInfo.detectedRate < 45) ? qInfo.detectedRate : ((Number(data.usTwdRate) > 20 && Number(data.usTwdRate) < 45) ? Number(data.usTwdRate) : 0);
+    var twR = (data.archivedPnl && Number(data.archivedPnl.realized)) || 0;
+    return {
+      holdings: mapped,
+      bankDeposits: data.bankDeposits || {},
+      usTwdRate: rate,
+      realizedByCurrency: { twd: twR, usd: 0 }
+    };
+  } catch (e) {
+    return null;
+  }
+}
 function recordDailyClosingNav(forceWeekend) {
   var now = new Date(), dow = Number(Utilities.formatDate(now,'Asia/Taipei','u')), mins = Number(Utilities.formatDate(now,'Asia/Taipei','H'))*60 + Number(Utilities.formatDate(now,'Asia/Taipei','m'));
   var isEarly = mins < 540, targetObj = now;
@@ -2660,7 +2745,7 @@ function recordDailyClosingNav(forceWeekend) {
   var targetStr = Utilities.formatDate(targetObj, 'Asia/Taipei', 'yyyy/MM/dd');
   if (!forceWeekend && ((isEarly && US_MARKET_HOLIDAYS[targetStr]) || (!isEarly && TW_MARKET_HOLIDAYS[targetStr]))) return;
   var ss = SpreadsheetApp.getActiveSpreadsheet(); SpreadsheetApp.flush();
-  var pf = buildPortfolioDataFromSheets(ss, { strictPrice: true }), hs = pf.holdings || [], bk = pf.bankDeposits || {};
+  var pf = loadPortfolioFromCloudBackup_(ss) || buildPortfolioDataFromSheets(ss, { strictPrice: true }), hs = pf.holdings || [], bk = pf.bankDeposits || {};
   var twR = (pf.realizedByCurrency && Number(pf.realizedByCurrency.twd)) || 0, usR = (pf.realizedByCurrency && Number(pf.realizedByCurrency.usd)) || 0;
   var twMiss = [], usMiss = [];
   for (var m = 0; m < hs.length; m++) { if ((Number(hs[m].shares)||0)>0 && (hs[m].priceMissing || !(Number(hs[m].currentPrice)>0))) { if (hs[m].market==='TW') twMiss.push(hs[m].symbol); else usMiss.push(hs[m].symbol); } }
@@ -2672,7 +2757,7 @@ function recordDailyClosingNav(forceWeekend) {
   for (var i = 0; i < hs.length; i++) {
     var h = hs[i], sh = Number(h.shares)||0; if (sh<=0) continue;
     var cur = Number(h.currentPrice)||0; if ((h.priceMissing || !(cur>0)) && fbQ[h.symbol]>0) { cur=Number(fbQ[h.symbol]); h.priceMissing=false; }
-    if (h.priceMissing || !(cur>0)) return;
+    if (h.priceMissing || !(cur>0)) { cur = Number(h.avgPrice) || 0; if (!(cur>0)) continue; }
     var cn = (typeof h.exactTotalCost==='number' && !isNaN(h.exactTotalCost)) ? h.exactTotalCost : (sh*(Number(h.avgPrice)||0));
     tc += cn * (h.market==='TW'?1:rate);
     if (h.market==='TW') { twMv+=sh*cur; twC+=cn; } else if (h.market==='US') { usMv+=sh*cur*rate; usC+=cn; } else { ibMv+=sh*cur*rate; usC+=cn; }
@@ -2702,8 +2787,8 @@ function recordDailyClosingNav(forceWeekend) {
       };
     })();
 
-    const APP_VERSION = 'v3.56';
-    const APP_BUILD_DATE = '2026.12.29';
+    const APP_VERSION = 'v3.58';
+    const APP_BUILD_DATE = '2026.12.30';
     let currentSeasonTheme = safeStorage.getItem('eddie_portfolio_season') || 'winter';
     let currentThemeMode = safeStorage.getItem('eddie_portfolio_mode') || 'dark';
     let currentFontSize = safeStorage.getItem('eddie_portfolio_fontsize') || 'md';
@@ -4382,20 +4467,52 @@ function recordDailyClosingNav(forceWeekend) {
       document.getElementById(`legendCard-${k}`)?.classList.toggle('opacity-40', !visibleChartLines[k]);
       renderSvgLineChart();
     }
+    function getBenchmarkDailyChange(key) {
+      const s = (benchmarkHistory[key] || []).filter(p => p && p.date && Number(p.close) > 0);
+      if (s.length < 2) return null;
+      const latest = s[s.length - 1];
+      for (let i = s.length - 2; i >= 0; i--) {
+        if (s[i].date !== latest.date) return Number(latest.close) - Number(s[i].close);
+      }
+      return null;
+    }
     function updateIndicesDisplay() {
       const syn = liveSyncedMetrics[activeTimeframe] || {};
+      const tfHeaderMap = { '1W': '週', '1M': '月', '1Q': '季', 'YTD': 'YTD' };
+      const hdr = document.getElementById('idxPeriodColHeader');
+      if (hdr) hdr.innerText = tfHeaderMap[activeTimeframe] || activeTimeframe;
       const fmt = (v) => Number(v||0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      const apply = (pid, cid, pv, pct) => {
-        const pe = document.getElementById(pid), ce = document.getElementById(cid);
+      const apply = (pid, did, cid, pv, daily, pct) => {
+        const pe = document.getElementById(pid), de = document.getElementById(did), ce = document.getElementById(cid);
         if (pe && pv > 0) pe.innerText = fmt(pv);
+        if (de) {
+          if (daily === null || daily === undefined || isNaN(daily)) {
+            de.innerText = '--';
+            de.className = 'text-xs sm:text-sm font-black font-mono text-slate-400 text-right whitespace-nowrap tabular-nums';
+          } else {
+            const dVal = Number(daily);
+            const sign = dVal > 0 ? '+' : (dVal < 0 ? '-' : '');
+            const col = dVal > 0 ? 'text-rose-400' : (dVal < 0 ? 'text-emerald-400' : 'text-slate-300');
+            de.innerText = `${sign}${fmt(Math.abs(dVal))}`;
+            de.className = `text-xs sm:text-sm font-black font-mono ${col} text-right whitespace-nowrap tabular-nums`;
+          }
+        }
         if (ce) {
-          if (pct === null || pct === undefined || isNaN(pct)) { ce.innerText = `${activeTimeframe} --`; ce.className = 'text-[clamp(8.5px,2.3vw,11.5px)] font-bold font-mono text-slate-400 block whitespace-nowrap tracking-tighter leading-tight mt-0.5'; }
-          else { const up = Number(pct) >= 0; ce.innerText = `${activeTimeframe} ${up?'▲':'▼'}${Math.abs(Number(pct)).toFixed(2)}%`; ce.className = `text-[clamp(8.5px,2.3vw,11.5px)] font-bold font-mono block whitespace-nowrap tracking-tighter leading-tight mt-0.5 ${up?'text-rose-400':'text-emerald-400'}`; }
+          if (pct === null || pct === undefined || isNaN(pct)) {
+            ce.innerText = '--';
+            ce.className = 'text-xs sm:text-sm font-black font-mono text-slate-400 text-right whitespace-nowrap tabular-nums';
+          } else {
+            const pVal = Number(pct);
+            const sign = pVal > 0 ? '+' : (pVal < 0 ? '-' : '');
+            const col = pVal > 0 ? 'text-rose-400' : (pVal < 0 ? 'text-emerald-400' : 'text-slate-300');
+            ce.innerText = `${sign}${Math.abs(pVal).toFixed(2)}%`;
+            ce.className = `text-xs sm:text-sm font-black font-mono ${col} text-right whitespace-nowrap tabular-nums`;
+          }
         }
       };
-      apply('idxTaiexPrice','idxTaiexChange', getBenchCloseOnOrBefore(benchmarkHistory.taiex, getBenchmarkLatestIso('taiex')) || currentIndices.taiex.price, getBenchmarkPeriodReturn('taiex', activeTimeframe) ?? syn.taiex);
-      apply('idxSp500Price','idxSp500Change', getBenchCloseOnOrBefore(benchmarkHistory.sp500, getBenchmarkLatestIso('sp500')) || currentIndices.sp500.price, getBenchmarkPeriodReturn('sp500', activeTimeframe) ?? syn.sp500);
-      apply('idxNasdaqPrice','idxNasdaqChange', getBenchCloseOnOrBefore(benchmarkHistory.nasdaq, getBenchmarkLatestIso('nasdaq')) || currentIndices.nasdaq.price, getBenchmarkPeriodReturn('nasdaq', activeTimeframe) ?? syn.nasdaq);
+      apply('idxTaiexPrice','idxTaiexDaily','idxTaiexChange', getBenchCloseOnOrBefore(benchmarkHistory.taiex, getBenchmarkLatestIso('taiex')) || currentIndices.taiex.price, getBenchmarkDailyChange('taiex'), getBenchmarkPeriodReturn('taiex', activeTimeframe) ?? syn.taiex);
+      apply('idxSp500Price','idxSp500Daily','idxSp500Change', getBenchCloseOnOrBefore(benchmarkHistory.sp500, getBenchmarkLatestIso('sp500')) || currentIndices.sp500.price, getBenchmarkDailyChange('sp500'), getBenchmarkPeriodReturn('sp500', activeTimeframe) ?? syn.sp500);
+      apply('idxNasdaqPrice','idxNasdaqDaily','idxNasdaqChange', getBenchCloseOnOrBefore(benchmarkHistory.nasdaq, getBenchmarkLatestIso('nasdaq')) || currentIndices.nasdaq.price, getBenchmarkDailyChange('nasdaq'), getBenchmarkPeriodReturn('nasdaq', activeTimeframe) ?? syn.nasdaq);
     }
     function switchTimeframe(tf) {
       activeTimeframe = tf;
@@ -4456,10 +4573,44 @@ function recordDailyClosingNav(forceWeekend) {
       const tPts = buildB('taiex'), sPts = buildB('sp500'), nPts = buildB('nasdaq');
       const syn = liveSyncedMetrics[activeTimeframe] || {};
       const fmtP = (v) => (v === null || v === undefined || !Number.isFinite(v)) ? 'N/A' : `${v >= 0 ? '+' : ''}${Number(v).toFixed(2)}%`;
-      document.getElementById('legendAlphaVal').innerText = alphaPts.length ? fmtP(alphaPts[alphaPts.length-1].pct) : 'N/A';
-      document.getElementById('legendTaiexVal').innerText = fmtP(getBenchmarkPeriodReturn('taiex', activeTimeframe) ?? (tPts.length ? tPts[tPts.length-1].pct : syn.taiex));
-      document.getElementById('legendSp500Val').innerText = fmtP(getBenchmarkPeriodReturn('sp500', activeTimeframe) ?? (sPts.length ? sPts[sPts.length-1].pct : syn.sp500));
-      document.getElementById('legendNasdaqVal').innerText = fmtP(getBenchmarkPeriodReturn('nasdaq', activeTimeframe) ?? (nPts.length ? nPts[nPts.length-1].pct : syn.nasdaq));
+      const alphaEl = document.getElementById('legendAlphaVal');
+      if (alphaEl) {
+        if (alphaPts.length && Number.isFinite(alphaPts[alphaPts.length-1].pct)) {
+          const ap = Number(alphaPts[alphaPts.length-1].pct);
+          const col = ap > 0 ? 'text-rose-400' : (ap < 0 ? 'text-emerald-400' : 'text-slate-300');
+          alphaEl.innerText = fmtP(ap);
+          alphaEl.className = `text-xs sm:text-sm font-black font-mono ${col} text-right whitespace-nowrap`;
+        } else {
+          alphaEl.innerText = '--';
+          alphaEl.className = 'text-xs sm:text-sm font-black font-mono text-slate-400 text-right whitespace-nowrap';
+        }
+      }
+      const alphaDailyEl = document.getElementById('idxAlphaDaily');
+      if (alphaDailyEl) {
+        const snaps = (typeof getVisibleDailySnapshots === 'function')
+          ? getVisibleDailySnapshots().filter(s => s && Number(s.totalMv) > 0)
+          : [];
+        const todayIso = (typeof getEffectiveTodayIso === 'function') ? getEffectiveTodayIso() : toIsoDate(new Date().toISOString().slice(0, 10));
+        let prevSnap = null;
+        for (let i = snaps.length - 1; i >= 0; i--) {
+          const sIso = toIsoDate(snaps[i].dayKey || snaps[i].date);
+          if (sIso && sIso < todayIso) { prevSnap = snaps[i]; break; }
+        }
+        if (!prevSnap && snaps.length >= 2) prevSnap = snaps[snaps.length - 2];
+        const curTot = (typeof lastLiveStats !== 'undefined' && lastLiveStats && Number(lastLiveStats.totalMv) > 0)
+          ? Number(lastLiveStats.totalMv)
+          : (snaps.length ? Number(snaps[snaps.length - 1].totalMv) : 0);
+        if (prevSnap && curTot > 0) {
+          const diff = Math.round(curTot - Number(prevSnap.totalMv));
+          const sign = diff > 0 ? '+' : (diff < 0 ? '-' : '');
+          const col = diff > 0 ? 'text-rose-400' : (diff < 0 ? 'text-emerald-400' : 'text-slate-300');
+          alphaDailyEl.innerText = isPrivacyMasked ? '••••' : `${sign}${Math.abs(diff).toLocaleString()}`;
+          alphaDailyEl.className = `text-xs sm:text-sm font-black font-mono ${col} text-right whitespace-nowrap`;
+        } else {
+          alphaDailyEl.innerText = '--';
+          alphaDailyEl.className = 'text-xs sm:text-sm font-black font-mono text-slate-400 text-right whitespace-nowrap';
+        }
+      }
 
       const w = Math.max(290, (svg.parentElement || container).clientWidth || (container.clientWidth - 16)), h = Math.max(140, (svg.parentElement || container).clientHeight || (container.clientHeight - 52));
       const padL = 40, padR = 16, padT = 12, padB = 22, plotW = w - padL - padR, plotH = h - padT - padB;
