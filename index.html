@@ -79,6 +79,7 @@
     .idx-row-header { background: rgba(255, 255, 255, 0.04); }
     .idx-row-item { transition: background-color 0.15s ease; }
     .idx-row-item:hover { background: rgba(255, 255, 255, 0.05); }
+    main { padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)) !important; }
     body { margin: 0; line-height: inherit; }
     h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; margin: 0; }
     p, ul, ol, figure, blockquote { margin: 0; padding: 0; }
@@ -920,6 +921,39 @@
     .sim-step-btn { width: 1.55rem; height: 1.55rem; border-radius: 0.45rem; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.85rem; background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.16); color: #e2e8f0; transition: transform 0.12s ease; }
     .sim-step-btn:active { transform: scale(0.92); }
     body[data-mode="light"] .sim-step-btn { background: rgba(15,23,42,0.06); border-color: rgba(15,23,42,0.14); color: #1e293b; }
+    #magicLinkConfirmModal { z-index: 70; }
+    .ladder-grid { align-items: stretch; }
+    .ladder-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      gap: 2px;
+      height: 100%;
+    }
+    .ladder-title { white-space: nowrap; }
+    .ladder-amt { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .ladder-eta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .ladder-eta-dur {
+      font-size: 11px;
+      line-height: 1.25;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+    .ladder-eta-ym {
+      font-size: 10px;
+      line-height: 1.2;
+      white-space: nowrap;
+      opacity: 0.72;
+    }
   </style>
 </head>
 <body data-season="winter" data-mode="dark" data-font-size="md" class="flex flex-col justify-between">
@@ -942,7 +976,7 @@
             <span>·</span>
             <span id="topBarSeasonBadge">❄️</span>
             <span>·</span>
-            <span id="topBarVersionBadge" class="font-bold opacity-85">v3.58</span>
+            <span id="topBarVersionBadge" class="font-bold opacity-85">v3.69</span>
           </span>
         </div>
       </div>
@@ -1258,9 +1292,12 @@
           <div id="structPanel-strategy" class="space-y-3.5">
             <div class="glass-subcard p-3.5 sm:p-4 rounded-2xl space-y-3">
               <div class="flex items-center justify-between flex-wrap gap-1.5">
-                <span class="text-sm sm:text-base font-black text-white">
-                  <span id="equityTotalLabelPrefix">股票總市值</span>: <b id="equityTotalMvVal" class="font-mono text-base sm:text-lg text-white">NT$1,778,584</b>
-                </span>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-sm sm:text-base font-black text-white">
+                    <span id="equityTotalLabelPrefix">股票總市值</span>: <b id="equityTotalMvVal" class="font-mono text-base sm:text-lg text-white">NT$1,778,584</b>
+                  </span>
+                  <span class="glass-subcard text-[10px] px-1.5 py-0.5 rounded-md text-slate-300 font-bold">不含現金</span>
+                </div>
                 <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm font-mono font-black text-white">
                   <span>ETF: <b id="topSummaryEtfPct">56.3%</b></span>
                   <span class="text-slate-500">·</span>
@@ -1412,9 +1449,12 @@
           <div id="structPanel-market" class="hidden space-y-3.5">
             <div class="glass-subcard p-3.5 sm:p-4 rounded-2xl space-y-3">
               <div class="flex items-center justify-between flex-wrap gap-1.5">
-                <span class="text-sm sm:text-base font-black text-white">
-                  市場配置比例: <b id="mktEquityTotalMvVal" class="font-mono text-base sm:text-lg text-white">NT$1,778,584</b>
-                </span>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-sm sm:text-base font-black text-white">
+                    純股票市場佔比: <b id="mktEquityTotalMvVal" class="font-mono text-base sm:text-lg text-white">NT$1,778,584</b>
+                  </span>
+                  <span class="glass-subcard text-[10px] px-1.5 py-0.5 rounded-md text-slate-300 font-bold">不含現金</span>
+                </div>
                 <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm font-mono font-black text-white">
                   <span>台股 <b id="mktBarPct-tw" class="text-sky-400">42.0%</b></span>
                   <span class="text-slate-500">·</span>
@@ -1438,29 +1478,8 @@
           </div>
         </div>
 
-        <!-- 槓桿實質曝險監控 & 新資金分配器 -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-          <div class="glass-subcard p-3 sm:p-4 rounded-2xl space-y-2.5 flex flex-col justify-between">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <h3 class="text-xs sm:text-sm font-black text-white flex items-center gap-1.5">
-                  <i class="fa-solid fa-bolt text-amber-400"></i>
-                  槓桿實質曝險提示 (00631L / QLD / SOXL)
-                </h3>
-                <span class="text-xs text-slate-400 block mt-0.5">計算 2x / 3x 槓桿 ETF 放大後的真實大盤曝險水位</span>
-              </div>
-              <button type="button" id="btnToggleLeverageMode" onclick="toggleLeverageExposureMode()" class="glass-btn px-2.5 py-1.5 rounded-xl text-[11px] font-black flex items-center gap-1.5 shrink-0">
-                <i id="iconLeverageMode" class="fa-solid fa-toggle-off text-slate-400 text-sm"></i>
-                <span id="textLeverageMode">帳面 1x</span>
-              </button>
-            </div>
-            <div class="glass-subcard grid grid-cols-3 gap-2 p-2.5 rounded-xl font-mono text-center">
-              <div><span class="text-[11px] text-slate-400 font-sans block">帳面股票市值</span><span id="levBookEquityVal" class="text-xs sm:text-sm font-black text-white block mt-0.5">NT$1,778,584</span></div>
-              <div><span class="text-[11px] text-slate-400 font-sans block">實質總曝險</span><span id="levRealExposureVal" class="text-xs sm:text-sm font-black text-amber-400 block mt-0.5">NT$2,015,409</span></div>
-              <div><span class="text-[11px] text-slate-400 font-sans block">有效槓桿(股票)</span><span id="levEffectiveRatioVal" class="text-xs sm:text-sm font-black theme-accent-text block mt-0.5">1.13x</span></div>
-            </div>
-          </div>
-
+        <!-- 新資金分配器 -->
+        <div class="grid grid-cols-1 gap-3">
           <div class="glass-subcard p-3 sm:p-4 rounded-2xl space-y-2.5 flex flex-col justify-between">
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <h3 class="text-xs sm:text-sm font-black text-white flex items-center gap-1.5">
@@ -1471,12 +1490,12 @@
             <div class="grid grid-cols-2 gap-2 text-xs font-bold">
               <div>
                 <label class="text-[11px] text-slate-400 block mb-1">本次投入金額 (NTD)</label>
-                <input type="number" step="1000" inputmode="decimal" id="allocNewCapitalInput" value="45000" oninput="updateNewCapitalAllocation()" class="w-full py-1 px-2.5 rounded-lg border font-mono font-bold text-xs sm:text-sm">
+                <input type="text" inputmode="numeric" id="allocNewCapitalInput" value="45,000" oninput="updateNewCapitalAllocation()" onfocus="stripInputCommas(this)" onblur="formatInputCommas(this, false)" class="w-full py-1 px-2.5 rounded-lg border font-mono font-bold text-xs sm:text-sm">
               </div>
               <div>
-                <label class="text-[11px] text-slate-400 flex items-center justify-between mb-1">
-                  <span>台股 : 美股 分配比</span>
-                  <span id="allocSplitRatioText" class="font-mono theme-accent-text">50% : 50%</span>
+                <label class="text-[11px] text-slate-400 flex items-center justify-between gap-1.5 mb-1 whitespace-nowrap">
+                  <span class="shrink-0">台美分配比</span>
+                  <span id="allocSplitRatioText" class="font-mono theme-accent-text shrink-0">50% : 50%</span>
                 </label>
                 <input type="range" min="0" max="100" step="5" value="50" id="allocTwEtfPctInput" oninput="updateNewCapitalAllocation()" class="theme-accent-range w-full cursor-pointer h-1.5 rounded-lg mt-2">
               </div>
@@ -1519,12 +1538,12 @@
             </span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs sm:text-sm font-bold">
-            <div class="glass-subcard p-2.5 rounded-xl space-y-1"><span class="text-white block">郵局:</span><input type="number" step="any" inputmode="decimal" id="bankInput-post" value="178385" oninput="handleBankDepositChange('post', this.value)" class="bank-input w-full py-1 px-2 rounded-lg border font-mono font-bold text-sm"></div>
-            <div class="glass-subcard p-2.5 rounded-xl space-y-1"><span class="text-white block">華南:</span><input type="number" step="any" inputmode="decimal" id="bankInput-huanan" value="59348" oninput="handleBankDepositChange('huanan', this.value)" class="bank-input w-full py-1 px-2 rounded-lg border font-mono font-bold text-sm"></div>
-            <div class="glass-subcard p-2.5 rounded-xl space-y-1"><span class="text-white block">元大:</span><input type="number" step="any" inputmode="decimal" id="bankInput-yuanta" value="41283" oninput="handleBankDepositChange('yuanta', this.value)" class="bank-input w-full py-1 px-2 rounded-lg border font-mono font-bold text-sm"></div>
-            <div class="glass-subcard p-2.5 rounded-xl space-y-1"><span class="text-white block">國泰:</span><input type="number" step="any" inputmode="decimal" id="bankInput-cathay" value="11634" oninput="handleBankDepositChange('cathay', this.value)" class="bank-input w-full py-1 px-2 rounded-lg border font-mono font-bold text-sm"></div>
-            <div class="glass-subcard p-2.5 rounded-xl space-y-1"><span class="text-white block">LineBank:</span><input type="number" step="any" inputmode="decimal" id="bankInput-linebank" value="15323" oninput="handleBankDepositChange('linebank', this.value)" class="bank-input w-full py-1 px-2 rounded-lg border font-mono font-bold text-sm"></div>
-            <div class="glass-subcard p-2.5 rounded-xl space-y-1"><span class="text-white block">合庫:</span><input type="number" step="any" inputmode="decimal" id="bankInput-tcb" value="13576" oninput="handleBankDepositChange('tcb', this.value)" class="bank-input w-full py-1 px-2 rounded-lg border font-mono font-bold text-sm"></div>
+            <div class="glass-subcard p-2.5 rounded-xl space-y-1"><span class="text-white block">郵局:</span><input type="text" inputmode="numeric" id="bankInput-post" value="178,385" oninput="handleBankDepositChange('post', this.value)" onfocus="stripInputCommas(this)" onblur="formatInputCommas(this, false)" class="bank-input w-full py-1 px-2 rounded-lg border font-mono font-bold text-sm"></div>
+            <div class="glass-subcard p-2.5 rounded-xl space-y-1"><span class="text-white block">華南:</span><input type="text" inputmode="numeric" id="bankInput-huanan" value="59,348" oninput="handleBankDepositChange('huanan', this.value)" onfocus="stripInputCommas(this)" onblur="formatInputCommas(this, false)" class="bank-input w-full py-1 px-2 rounded-lg border font-mono font-bold text-sm"></div>
+            <div class="glass-subcard p-2.5 rounded-xl space-y-1"><span class="text-white block">元大:</span><input type="text" inputmode="numeric" id="bankInput-yuanta" value="41,283" oninput="handleBankDepositChange('yuanta', this.value)" onfocus="stripInputCommas(this)" onblur="formatInputCommas(this, false)" class="bank-input w-full py-1 px-2 rounded-lg border font-mono font-bold text-sm"></div>
+            <div class="glass-subcard p-2.5 rounded-xl space-y-1"><span class="text-white block">國泰:</span><input type="text" inputmode="numeric" id="bankInput-cathay" value="11,634" oninput="handleBankDepositChange('cathay', this.value)" onfocus="stripInputCommas(this)" onblur="formatInputCommas(this, false)" class="bank-input w-full py-1 px-2 rounded-lg border font-mono font-bold text-sm"></div>
+            <div class="glass-subcard p-2.5 rounded-xl space-y-1"><span class="text-white block">LineBank:</span><input type="text" inputmode="numeric" id="bankInput-linebank" value="15,323" oninput="handleBankDepositChange('linebank', this.value)" onfocus="stripInputCommas(this)" onblur="formatInputCommas(this, false)" class="bank-input w-full py-1 px-2 rounded-lg border font-mono font-bold text-sm"></div>
+            <div class="glass-subcard p-2.5 rounded-xl space-y-1"><span class="text-white block">合庫:</span><input type="text" inputmode="numeric" id="bankInput-tcb" value="13,576" oninput="handleBankDepositChange('tcb', this.value)" onfocus="stripInputCommas(this)" onblur="formatInputCommas(this, false)" class="bank-input w-full py-1 px-2 rounded-lg border font-mono font-bold text-sm"></div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm font-bold pt-0.5">
             <div class="glass-subcard p-2.5 rounded-xl flex items-center justify-between gap-3">
@@ -1532,7 +1551,7 @@
                 <span class="text-purple-400 block">🌐 IB 美金現金 (USD)</span>
                 <span id="ibUsdNtdPreview" class="text-xs font-mono text-slate-400 block mt-0.5">折合台幣 ≈ NT$30,153</span>
               </div>
-              <input type="number" step="any" inputmode="decimal" id="bankInput-ib_usd" value="911.15" oninput="handleBankDepositChange('ib_usd', this.value)" class="bank-input w-32 py-1.5 px-2.5 rounded-lg border text-right font-mono font-bold text-sm shrink-0">
+              <input type="text" inputmode="decimal" id="bankInput-ib_usd" value="911.15" oninput="handleBankDepositChange('ib_usd', this.value)" onfocus="stripInputCommas(this)" onblur="formatInputCommas(this, true)" class="bank-input w-32 py-1.5 px-2.5 rounded-lg border text-right font-mono font-bold text-sm shrink-0">
             </div>
             <div class="glass-subcard p-2.5 rounded-xl flex items-center justify-between gap-3">
               <div class="min-w-0">
@@ -1606,7 +1625,7 @@
               <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Milestone</span>
               <div class="flex items-center gap-1.5 flex-wrap mt-0.5">
                 <h2 class="text-base sm:text-2xl font-black text-white">期望達成總資產：NT$</h2>
-                <input type="number" step="50000" inputmode="decimal" id="targetGoalInput" value="2500000" oninput="handleTargetGoalInput(this.value)" class="w-36 sm:w-44 py-1 px-2.5 rounded-xl border text-base sm:text-2xl font-mono font-black theme-accent-secondary-text">
+                <input type="text" inputmode="numeric" id="targetGoalInput" value="2,500,000" oninput="handleTargetGoalInput(this.value)" onfocus="stripInputCommas(this)" onblur="formatInputCommas(this, false)" class="w-36 sm:w-44 py-1 px-2.5 rounded-xl border text-base sm:text-2xl font-mono font-black theme-accent-secondary-text">
               </div>
             </div>
             <span class="glass-subcard text-xs px-2.5 py-1 rounded-xl text-white font-bold self-start sm:self-auto shrink-0">年度目標追蹤</span>
@@ -1634,7 +1653,11 @@
               </div>
               <div class="flex items-center gap-2">
                 <span class="text-sm font-mono text-slate-300 font-bold">NT$</span>
-                <input type="number" step="1000" inputmode="decimal" id="inlineMonthlyDepositInput" value="45000" oninput="handleMonthlyDepositInput(this.value)" class="w-full py-1.5 px-3 rounded-xl border text-base sm:text-xl font-mono font-black theme-accent-text">
+                <input type="text" inputmode="numeric" id="inlineMonthlyDepositInput" value="45,000" oninput="handleMonthlyDepositInput(this.value)" onfocus="stripInputCommas(this)" onblur="formatInputCommas(this, false)" class="w-full py-1.5 px-3 rounded-xl border text-base sm:text-xl font-mono font-black theme-accent-text">
+              </div>
+              <div id="planEtaText" class="text-[11px] font-bold text-slate-300 pt-1.5 mt-1 border-t border-white/10 flex items-center justify-between gap-2">
+                <span>純本金預估達標</span>
+                <span class="font-mono theme-accent-text font-black">計算中...</span>
               </div>
             </div>
           </div>
@@ -1647,11 +1670,39 @@
             <div class="w-full h-2.5 rounded-full bg-black/25 overflow-hidden border border-white/15 p-0.5">
               <div id="ladderProgressBar" class="h-full rounded-full theme-progress-fill transition-all duration-500" style="width:21.28%"></div>
             </div>
-            <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold pt-0.5">
-              <div class="glass-subcard p-2 rounded-xl"><span class="text-slate-300 block text-xs">2026 首年</span><span class="text-emerald-400 font-mono font-black block text-sm sm:text-base">250 萬</span></div>
-              <div class="glass-subcard p-2 rounded-xl"><span class="text-slate-300 block text-xs">2030 中期</span><span class="theme-accent-text font-mono font-black block text-sm sm:text-base">500 萬</span></div>
-              <div class="glass-subcard p-2 rounded-xl"><span class="text-slate-300 block text-xs">2035 長期</span><span class="theme-accent-secondary-text font-mono font-black block text-sm sm:text-base">1,000 萬</span></div>
+            <div class="pt-1.5 border-t border-white/10 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-xs font-bold">
+                <span class="text-slate-300 whitespace-nowrap shrink-0">預估年化報酬</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" onclick="setExpReturnPreset(0)" class="exp-ret-pill glass-btn px-2 py-0.5 rounded-lg text-[11px] font-mono font-bold" data-rate="0">0%</button>
+                  <button type="button" onclick="setExpReturnPreset(6)" class="exp-ret-pill glass-btn px-2 py-0.5 rounded-lg text-[11px] font-mono font-bold" data-rate="6">6%</button>
+                  <button type="button" onclick="setExpReturnPreset(8)" class="exp-ret-pill glass-btn px-2 py-0.5 rounded-lg text-[11px] font-mono font-bold" data-rate="8">8%</button>
+                  <button type="button" onclick="setExpReturnPreset(10)" class="exp-ret-pill glass-btn px-2 py-0.5 rounded-lg text-[11px] font-mono font-bold" data-rate="10">10%</button>
+                </div>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <input type="range" min="0" max="15" step="0.5" value="8" id="expReturnRange" oninput="handleExpReturnInput(this.value)" class="theme-accent-range w-full cursor-pointer h-1.5 rounded-lg">
+                <span id="expReturnValText" class="font-mono theme-accent-text font-black text-xs sm:text-sm shrink-0" style="min-width: 3.1rem; text-align: right;">8.0%</span>
+              </div>
             </div>
+            <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold pt-0.5 ladder-grid">
+              <div class="glass-subcard p-2 rounded-xl ladder-card">
+                <span class="text-slate-300 text-xs ladder-title">2027 短期</span>
+                <span class="text-emerald-400 font-black text-sm sm:text-base ladder-amt">250 萬</span>
+                <div id="ladderEta-250" class="text-slate-300 ladder-eta-wrap"><span class="ladder-eta-dur">計算中...</span></div>
+              </div>
+              <div class="glass-subcard p-2 rounded-xl ladder-card">
+                <span class="text-slate-300 text-xs ladder-title">2030 中期</span>
+                <span class="theme-accent-text font-black text-sm sm:text-base ladder-amt">500 萬</span>
+                <div id="ladderEta-500" class="text-slate-300 ladder-eta-wrap"><span class="ladder-eta-dur">計算中...</span></div>
+              </div>
+              <div class="glass-subcard p-2 rounded-xl ladder-card">
+                <span class="text-slate-300 text-xs ladder-title">2035 長期</span>
+                <span class="theme-accent-secondary-text font-black text-sm sm:text-base ladder-amt">1,000 萬</span>
+                <div id="ladderEta-1000" class="text-slate-300 ladder-eta-wrap"><span class="ladder-eta-dur">計算中...</span></div>
+              </div>
+            </div>
+            <div class="text-[11px] text-slate-400 leading-snug pt-0.5">※ 假設每月穩定投入與固定複利，僅供中長期規劃參考。</div>
           </div>
         </section>
 
@@ -1664,6 +1715,7 @@
             </h3>
             <div class="flex items-center gap-2 shrink-0">
               <div class="glass-subcard inline-flex items-center gap-0.5 p-0.5 rounded-xl">
+                <button type="button" id="planGranBtn-year" onclick="switchPlanGranularity('year')" class="glass-pill-idle px-2.5 py-1 rounded-lg text-xs font-black text-slate-300">年</button>
                 <button type="button" id="planGranBtn-month" onclick="switchPlanGranularity('month')" class="glass-btn-active px-2.5 py-1 rounded-lg text-xs font-black">月</button>
                 <button type="button" id="planGranBtn-day" onclick="switchPlanGranularity('day')" class="glass-pill-idle px-2.5 py-1 rounded-lg text-xs font-black text-slate-300">日</button>
               </div>
@@ -1703,7 +1755,7 @@
               </h3>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="handlePlanSnapshotClick()" class="glass-btn glass-btn-active px-2.5 py-1 rounded-xl text-xs font-black flex items-center gap-1">
+              <button type="button" id="btnPlanSnapshotAction" onclick="handlePlanSnapshotClick()" class="glass-btn glass-btn-active px-2.5 py-1 rounded-xl text-xs font-black flex items-center gap-1">
                 <i class="fa-solid fa-camera text-[11px]"></i>
                 <span id="btnSnapshotText">儲存本月快照</span>
               </button>
@@ -1715,6 +1767,25 @@
           </div>
 
           <div id="history2026TableContainer" class="overflow-x-auto transition-all duration-300 hidden pt-2 border-t border-white/15">
+            <div id="historyYearlyTableWrap" class="hidden">
+              <table class="w-full text-left text-xs sm:text-sm border-collapse font-mono min-w-[680px]">
+                <thead>
+                  <tr class="glass-subcard text-white border-b border-white/15">
+                    <th class="py-2 px-3">年度</th>
+                    <th class="py-2 px-3">基準日</th>
+                    <th class="py-2 px-3">台股</th>
+                    <th class="py-2 px-3">美股</th>
+                    <th class="py-2 px-3">IB</th>
+                    <th class="py-2 px-3">現金</th>
+                    <th class="py-2 px-3 font-bold text-white">總資產</th>
+                    <th class="py-2 px-3">年度增減</th>
+                    <th class="py-2 px-3">純投資年報酬</th>
+                  </tr>
+                </thead>
+                <tbody id="historyYearlyTableBody" class="divide-y divide-white/10 text-slate-300"></tbody>
+              </table>
+            </div>
+
             <div id="historyMonthlyTableWrap">
               <table class="w-full text-left text-xs sm:text-sm border-collapse font-mono min-w-[760px]">
                 <thead>
@@ -1848,7 +1919,7 @@
             </div>
             <div class="compass-pill rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2">
               <label for="capInput-TWD" class="text-[11px] text-slate-400 shrink-0">微調總資金 (NT$)</label>
-              <input id="capInput-TWD" type="number" step="10000" min="0" oninput="handleDualCapInput('TWD', this.value)" class="sim-num-input" style="width: 7.2rem;">
+              <input id="capInput-TWD" type="text" inputmode="numeric" oninput="handleDualCapInput('TWD', this.value)" onfocus="stripInputCommas(this)" onblur="formatInputCommas(this, false)" class="sim-num-input" style="width: 7.2rem;">
             </div>
           </div>
 
@@ -1948,7 +2019,7 @@
             </div>
             <div class="compass-pill rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2">
               <label for="capInput-USD" class="text-[11px] text-slate-400 shrink-0">微調總資金 (US$)</label>
-              <input id="capInput-USD" type="number" step="500" min="0" oninput="handleDualCapInput('USD', this.value)" class="sim-num-input" style="width: 7.2rem;">
+              <input id="capInput-USD" type="text" inputmode="numeric" oninput="handleDualCapInput('USD', this.value)" onfocus="stripInputCommas(this)" onblur="formatInputCommas(this, false)" class="sim-num-input" style="width: 7.2rem;">
             </div>
           </div>
 
@@ -2097,7 +2168,7 @@
       <div class="flex items-center justify-between border-b border-white/15 pb-2.5">
         <div class="flex items-center gap-2 min-w-0">
           <h3 class="text-sm sm:text-base font-black text-white flex items-center gap-2 truncate"><i class="fa-solid fa-palette theme-accent-text"></i>外觀主題與跨裝置雲端同步</h3>
-          <span id="modalVersionBadge" class="glass-btn text-[10px] px-2 py-0.5 rounded-full font-mono font-bold theme-accent-text shrink-0">v3.58</span>
+          <span id="modalVersionBadge" class="glass-btn text-[10px] px-2 py-0.5 rounded-full font-mono font-bold theme-accent-text shrink-0">v3.69</span>
         </div>
         <button onclick="closeSyncModal()" class="glass-btn w-7 h-7 rounded-lg flex items-center justify-center shrink-0"><i class="fa-solid fa-xmark text-sm"></i></button>
       </div>
@@ -2185,7 +2256,7 @@
       </div>
 
       <div class="text-center text-[10.5px] font-mono text-slate-400 pt-0.5">
-        Eddie portfolio · <span id="modalFullVersionText">v3.58 (2026.12.30)</span>
+        Eddie portfolio · <span id="modalFullVersionText">v3.69 (2026.12.30)</span>
       </div>
     </div>
   </div>
@@ -2787,7 +2858,7 @@ function recordDailyClosingNav(forceWeekend) {
       };
     })();
 
-    const APP_VERSION = 'v3.58';
+    const APP_VERSION = 'v3.69';
     const APP_BUILD_DATE = '2026.12.30';
     let currentSeasonTheme = safeStorage.getItem('eddie_portfolio_season') || 'winter';
     let currentThemeMode = safeStorage.getItem('eddie_portfolio_mode') || 'dark';
@@ -3027,7 +3098,6 @@ function recordDailyClosingNav(forceWeekend) {
     let planGranularity = 'month';
     let isPrivacyMasked = false;
     let userSelectedMarketManually = false;
-    let isLeverageExposureMode = false;
     let isWeightRankingExpanded = false;
     let isHistory2026Collapsed = true;
     let isSyncingQuotes = false;
@@ -3054,6 +3124,7 @@ function recordDailyClosingNav(forceWeekend) {
 
     let usTwdRate = 33.0495;
     let monthlyDeposit = 45000;
+    let expectedAnnualReturn = 8;
     let targetGoalAmount = 2500000;
     let targetEtfRatio = 60;
     let maxSingleRatio = 20;
@@ -3064,7 +3135,6 @@ function recordDailyClosingNav(forceWeekend) {
 
     let bankDeposits = { post: 178385, huanan: 59348, yuanta: 41283, cathay: 11634, linebank: 15323, tcb: 13576, ib_usd: 911.15 };
 
-    const LEVERAGE_MULTIPLIERS = { '00631L': 2, '00675L': 2, '00670L': 2, '00663L': 2, '00685L': 2, '00647L': 2, 'QLD': 2, 'SSO': 2, 'USD': 2, 'ROM': 2, 'TQQQ': 3, 'SOXL': 3, 'UPRO': 3, 'TECL': 3, 'FNGU': 3 };
 
     const STOCK_DATABASE = {
       '0050': { name: '元大台灣50', market: 'TW', category: 'ETF', price: 90.00 },
@@ -3427,6 +3497,7 @@ function recordDailyClosingNav(forceWeekend) {
         const sMemo = safeStorage.getItem('eddie_portfolio_month_memo'); if (sMemo !== null) currentMonthMemo = sMemo;
         const sr = parseFloat(safeStorage.getItem('eddie_portfolio_ustwd_v4')); if (!isNaN(sr) && sr > 15 && sr < 60) usTwdRate = sr;
         const sd = parseFloat(safeStorage.getItem('eddie_portfolio_monthly_dep')); if (!isNaN(sd) && sd >= 0) monthlyDeposit = sd;
+        const sExpRet = parseFloat(safeStorage.getItem('eddie_portfolio_exp_return')); if (!isNaN(sExpRet) && sExpRet >= 0 && sExpRet <= 30) expectedAnnualReturn = sExpRet;
         const sg = parseFloat(safeStorage.getItem('eddie_portfolio_goal_amount')); if (!isNaN(sg) && sg >= 100000) targetGoalAmount = sg;
         const se = parseFloat(safeStorage.getItem('eddie_portfolio_etf_target')); if (!isNaN(se)) targetEtfRatio = se;
         const ss = parseFloat(safeStorage.getItem('eddie_portfolio_single_limit')); if (!isNaN(ss)) maxSingleRatio = ss;
@@ -3437,8 +3508,8 @@ function recordDailyClosingNav(forceWeekend) {
 
     function syncInputFields() {
       const rateEl = document.getElementById('usdTwdRateInput'); if (rateEl) rateEl.value = usTwdRate.toFixed(4);
-      const depEl = document.getElementById('inlineMonthlyDepositInput'); if (depEl) depEl.value = monthlyDeposit;
-      const allocEl = document.getElementById('allocNewCapitalInput'); if (allocEl && (!allocEl.value || allocEl.value === '45000')) allocEl.value = monthlyDeposit;
+      const depEl = document.getElementById('inlineMonthlyDepositInput'); if (depEl) depEl.value = fmtCommaInput(monthlyDeposit, false);
+      const allocEl = document.getElementById('allocNewCapitalInput'); if (allocEl && (!allocEl.value || allocEl.value === '45000' || allocEl.value === '45,000')) allocEl.value = fmtCommaInput(monthlyDeposit, false);
       const goalEl = document.getElementById('targetGoalInput'); if (goalEl) goalEl.value = targetGoalAmount;
       const etfS = document.getElementById('etfRatioSlider'), etfD = document.getElementById('displaySliderVal');
       if (etfS) etfS.value = targetEtfRatio; if (etfD) etfD.innerText = `${targetEtfRatio}%`;
@@ -3454,16 +3525,38 @@ function recordDailyClosingNav(forceWeekend) {
       applyPrivacyToInputs();
       recalculateAll(false);
     }
+    function parseNumInput(v) {
+      if (typeof v === 'number') return isFinite(v) ? v : 0;
+      const cleaned = String(v ?? '').replace(/,/g, '').trim();
+      const n = parseFloat(cleaned);
+      return isFinite(n) ? n : 0;
+    }
+    function fmtCommaInput(v, isDecimal = false) {
+      const n = parseNumInput(v);
+      if (isDecimal) return n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+      return Math.round(n).toLocaleString('en-US');
+    }
+    function stripInputCommas(el) {
+      if (!el || el.readOnly) return;
+      el.value = String(el.value || '').replace(/,/g, '');
+    }
+    function formatInputCommas(el, isDecimal = false) {
+      if (!el || el.readOnly) return;
+      if (String(el.value || '').trim() === '') return;
+      el.value = fmtCommaInput(el.value, isDecimal);
+    }
     function applyPrivacyToInputs() {
       Object.keys(bankDeposits).forEach(k => {
         const inp = document.getElementById(`bankInput-${k}`); if (!inp) return;
         if (isPrivacyMasked) { inp.type = 'text'; inp.value = '••••••'; inp.readOnly = true; }
-        else { inp.type = 'number'; inp.value = bankDeposits[k]; inp.readOnly = false; }
+        else { inp.type = 'text'; inp.inputMode = (k === 'ib_usd') ? 'decimal' : 'numeric'; inp.value = fmtCommaInput(bankDeposits[k], k === 'ib_usd'); inp.readOnly = false; }
       });
       const dep = document.getElementById('inlineMonthlyDepositInput');
-      if (dep) { if (isPrivacyMasked) { dep.type = 'text'; dep.value = '•••••'; dep.readOnly = true; } else { dep.type = 'number'; dep.value = monthlyDeposit; dep.readOnly = false; } }
+      if (dep) { if (isPrivacyMasked) { dep.type = 'text'; dep.value = '•••••'; dep.readOnly = true; } else { dep.type = 'text'; dep.inputMode = 'numeric'; dep.value = fmtCommaInput(monthlyDeposit, false); dep.readOnly = false; } }
       const goal = document.getElementById('targetGoalInput');
-      if (goal) { if (isPrivacyMasked) { goal.type = 'text'; goal.value = '•••••••'; goal.readOnly = true; } else { goal.type = 'number'; goal.value = targetGoalAmount; goal.readOnly = false; } }
+      if (goal) { if (isPrivacyMasked) { goal.type = 'text'; goal.value = '•••••••'; goal.readOnly = true; } else { goal.type = 'text'; goal.inputMode = 'numeric'; goal.value = fmtCommaInput(targetGoalAmount, false); goal.readOnly = false; } }
+      const alloc = document.getElementById('allocNewCapitalInput');
+      if (alloc && document.activeElement !== alloc) { alloc.value = fmtCommaInput(alloc.value || monthlyDeposit, false); }
     }
 
     /* ==================== 核心試算引擎（TWR / XIRR / MDD + isLegacyToSplit 雙邊防護） ==================== */
@@ -3584,16 +3677,15 @@ function recordDailyClosingNav(forceWeekend) {
     function recalculateAll(skipTableRebuild = false) {
       let twEtfMv = 0, twStockMv = 0, usEtfMv = 0, usStockMv = 0, ibEtfMv = 0, ibStockMv = 0;
       let bTwEtf = 0, bTwSt = 0, bUsEtf = 0, bUsSt = 0, bIbEtf = 0, bIbSt = 0;
-      let totalCost = 0, unrealizedPnlNtd = 0, realizedPnlNtd = Number(archivedPnl.realized) || 0, realExposureMv = 0;
+      let totalCost = 0, unrealizedPnlNtd = 0, realizedPnlNtd = Number(archivedPnl.realized) || 0;
 
       holdings.forEach(h => {
         const sh = parseFloat(h.shares) || 0, cur = parseFloat(h.currentPrice) || 0, fx = h.market === 'TW' ? 1 : usTwdRate;
-        const mvNtd = sh * cur * fx, costNtd = getHoldingNativeCost(h) * fx, lev = getHoldingLeverage(h);
+        const mvNtd = sh * cur * fx, costNtd = getHoldingNativeCost(h) * fx;
         if (sh > 0) {
           totalCost += costNtd;
           unrealizedPnlNtd += (mvNtd - costNtd);
-          realExposureMv += mvNtd * lev;
-          const effMv = isLeverageExposureMode ? (mvNtd * lev) : mvNtd;
+          const effMv = mvNtd;
           if (h.market === 'IB') {
             if (h.category === 'ETF') { ibEtfMv += effMv; bIbEtf += mvNtd; } else { ibStockMv += effMv; bIbSt += mvNtd; }
           } else if (h.market === 'TW') {
@@ -3666,11 +3758,9 @@ function recordDailyClosingNav(forceWeekend) {
       setTxt('structTotalAssetVal', fmtM(totalMv));
       setTxt('stockRatioInStockHeader', isPrivacyMasked ? '••%' : `${totalMv > 0 ? ((bookEquityMv / totalMv) * 100).toFixed(1) : '0.0'}%`);
       setTxt('cashRatioInStockHeader', isPrivacyMasked ? '••%' : `${totalMv > 0 ? ((cashTotal / totalMv) * 100).toFixed(1) : '0.0'}%`);
-      const levBadge = document.getElementById('levActiveBadge');
-      if (levBadge) levBadge.classList.toggle('hidden', !isLeverageExposureMode);
-      setTxt('equityTotalLabelPrefix', isLeverageExposureMode ? '實質總曝險' : '股票總市值');
+      setTxt('equityTotalLabelPrefix', '股票總市值');
       setTxt('equityTotalMvVal', fmtM(displayEquityMv));
-      document.querySelectorAll('.eq-ratio-lbl').forEach(el => { el.innerText = isLeverageExposureMode ? '佔曝險' : '佔股票'; });
+      document.querySelectorAll('.eq-ratio-lbl').forEach(el => { el.innerText = '佔股票'; });
 
       const etfSum = twEtfMv + usEtfMv, stockSum = twStockMv + usStockMv;
       const pEq = (v) => displayEquityMv > 0 ? (v / displayEquityMv) * 100 : 0;
@@ -3724,14 +3814,14 @@ function recordDailyClosingNav(forceWeekend) {
       const renderMktCard = (id, flag, title, tot, etfV, stV, etfCol, stCol, mainCol) => {
         const el = document.getElementById(id); if (!el) return;
         const ePct = tot > 0 ? (etfV / tot) * 100 : 0, sPct = tot > 0 ? 100 - ePct : 0;
-        const eqLbl = isLeverageExposureMode ? '佔曝險' : '佔股票';
+        const eqLbl = '佔股票';
         el.innerHTML = `
           <div class="flex items-center justify-between gap-2">
             <span class="text-sm font-black text-white">${flag} ${title}</span>
             <span class="font-mono text-xs font-black ${mainCol}">${eqLbl} ${pEq(tot).toFixed(1)}%</span>
           </div>
           <div class="text-xl font-black font-mono text-white">${fmtM(tot)}</div>
-          <div class="text-[11px] font-mono text-slate-300">佔總資產 ${isPrivacyMasked ? '••%' : pctT(isLeverageExposureMode ? (id==='mktCard-tw'?bTwTot:(id==='mktCard-us'?bUsTot:bIbMv)) : tot)}</div>
+          <div class="text-[11px] font-mono text-slate-300">佔總資產 ${isPrivacyMasked ? '••%' : pctT(tot)}</div>
           <div class="w-full h-2.5 rounded-full bg-black/25 overflow-hidden flex border border-white/10">
             <div class="h-full ${etfCol}" style="width:${ePct.toFixed(1)}%"></div>
             <div class="h-full ${stCol}" style="width:${sPct.toFixed(1)}%"></div>
@@ -3745,7 +3835,6 @@ function recordDailyClosingNav(forceWeekend) {
       renderMktCard('mktCard-us', '🇺🇸', '美股總部位', mUsTot, usEtfMv, usStockMv, 'bg-indigo-400', 'bg-rose-400', 'text-indigo-400');
       renderMktCard('mktCard-ib', '🌐', 'IB 總部位', ibMv, ibEtfMv, ibStockMv, 'bg-purple-400', 'bg-fuchsia-400', 'text-purple-400');
 
-      setTxt('levBookEquityVal', fmtM(bookEquityMv)); setTxt('levRealExposureVal', fmtM(realExposureMv)); setTxt('levEffectiveRatioVal', `${(bookEquityMv > 0 ? realExposureMv / bookEquityMv : 1).toFixed(2)}x`);
       setTxt('displayBankTotal', isPrivacyMasked ? '••••••' : Math.round(cashTotal).toLocaleString());
       setTxt('ibUsdNtdPreview', isPrivacyMasked ? '折合台幣 ≈ NT$•••••' : `折合台幣 ≈ NT$${Math.round((parseFloat(bankDeposits.ib_usd)||0)*usTwdRate).toLocaleString()}`);
 
@@ -3758,6 +3847,44 @@ function recordDailyClosingNav(forceWeekend) {
       setTxt('planCurrentMv', fmtM(totalMv));
       setTxt('planGapValue', totalMv >= goalVal ? '🎉 已達成目標！' : fmtM(goalVal - totalMv));
       setTxt('yearlyDepositSum', isPrivacyMasked ? '••••••' : Math.round(monthlyDeposit * 12).toLocaleString());
+      const expRng = document.getElementById('expReturnRange');
+      if (expRng && document.activeElement !== expRng) expRng.value = expectedAnnualReturn;
+      setTxt('expReturnValText', `${Number(expectedAnnualReturn).toFixed(1)}%`);
+      document.querySelectorAll('.exp-ret-pill').forEach(btn => {
+        const isAct = Math.abs(parseFloat(btn.getAttribute('data-rate')) - expectedAnnualReturn) < 0.01;
+        btn.className = isAct
+          ? 'exp-ret-pill glass-btn glass-btn-active px-2 py-0.5 rounded-lg text-[11px] font-mono font-bold'
+          : 'exp-ret-pill glass-btn px-2 py-0.5 rounded-lg text-[11px] font-mono font-bold';
+      });
+      const retLbl = Number(expectedAnnualReturn) === 0 ? '純本金' : `年化 ${Number(expectedAnnualReturn).toFixed(expectedAnnualReturn % 1 === 0 ? 0 : 1)}%`;
+      const planEtaEl = document.getElementById('planEtaText');
+      if (planEtaEl) {
+        if (isPrivacyMasked) {
+          planEtaEl.innerHTML = `<span>預估達標 (${retLbl})</span><span class="font-mono theme-accent-text font-black">••••</span>`;
+        } else if (totalMv >= goalVal) {
+          planEtaEl.innerHTML = '<span>目標進度</span><span class="text-emerald-400 font-black">🎉 已達成目標！</span>';
+        } else {
+          const mNeed = calcMonthsToGoal(totalMv, monthlyDeposit, expectedAnnualReturn, goalVal);
+          const p = formatEtaParts(mNeed);
+          if (mNeed === null) {
+            planEtaEl.innerHTML = '<span class="text-slate-400">設定投入金額或年化報酬即可估算</span>';
+          } else {
+            planEtaEl.innerHTML = `<span>預估達標 · ${retLbl} <span class="text-slate-400 font-mono">(${p.ym})</span></span><span class="theme-accent-text font-black shrink-0 whitespace-nowrap" style="font-variant-numeric:tabular-nums;">${p.dur}</span>`;
+          }
+        }
+      }
+      [[250, 2500000, 2027], [500, 5000000, 2030], [1000, 10000000, 2035]].forEach(([tag, fv, tgtYr]) => {
+        const el = document.getElementById(`ladderEta-${tag}`); if (!el) return;
+        if (isPrivacyMasked) { el.innerHTML = '<span class="ladder-eta-dur">••••</span><span class="ladder-eta-ym">••••/••</span>'; return; }
+        const mNeed = calcMonthsToGoal(totalMv, monthlyDeposit, expectedAnnualReturn, fv);
+        const p = formatEtaParts(mNeed);
+        let ymCls = 'ladder-eta-ym';
+        if (p.ym) {
+          const etaYr = parseInt(p.ym.slice(0, 4), 10);
+          ymCls = etaYr <= tgtYr ? 'ladder-eta-ym text-emerald-400' : 'ladder-eta-ym text-amber-400';
+        }
+        el.innerHTML = p.ym ? `<span class="ladder-eta-dur">${p.dur}</span><span class="${ymCls}" style="opacity:0.95;">${p.ym}</span>` : `<span class="ladder-eta-dur">${p.dur}</span><span class="ladder-eta-ym">&nbsp;</span>`;
+      });
       setTxt('ladderOverallPct', isPrivacyMasked ? '••.••% (距千萬)' : `${((totalMv / 10000000) * 100).toFixed(2)}% (距千萬)`);
       setW('ladderProgressBar', (totalMv / 10000000) * 100);
       setTxt('legPlanTotalOnly', isPrivacyMasked ? '••••萬' : `${(totalMv / 10000).toFixed(1)}萬`);
@@ -3932,7 +4059,7 @@ function recordDailyClosingNav(forceWeekend) {
         </div>`;
       }).join('');
     }
-    function handleBankDepositChange(k, v) { if (isPrivacyMasked) return; bankDeposits[k] = parseFloat(v) || 0; saveBankDepositsState(); recalculateAll(true); if (lastLiveStats) recordDailyClosingSnapshot(lastLiveStats); }
+    function handleBankDepositChange(k, v) { if (isPrivacyMasked) return; bankDeposits[k] = parseNumInput(v); saveBankDepositsState(); recalculateAll(true); if (lastLiveStats) recordDailyClosingSnapshot(lastLiveStats); }
     function handleUsdTwdRateChange(v) { const r = parseFloat(v); if (!isNaN(r) && r > 0) { usTwdRate = r; safeStorage.setItem('eddie_portfolio_ustwd_v4', usTwdRate); recalculateAll(false); } }
 
     /* ==================== Tab 3 持股庫存表格（含動態市值小計、分組市值與分類內滑動） ==================== */
@@ -4255,23 +4382,71 @@ function recordDailyClosingNav(forceWeekend) {
     }
 
     /* ==================== Tab 4：月 | 日 切換、成長圖與每日快照 ==================== */
-    function handleMonthlyDepositInput(v) { if (isPrivacyMasked) return; monthlyDeposit = parseFloat(v) || 0; safeStorage.setItem('eddie_portfolio_monthly_dep', monthlyDeposit); recalculateAll(true); }
+    function handleMonthlyDepositInput(v) { if (isPrivacyMasked) return; monthlyDeposit = parseNumInput(v); safeStorage.setItem('eddie_portfolio_monthly_dep', monthlyDeposit); recalculateAll(true); }
+    function calcMonthsToGoal(pv, pmt, annualPct, fv) {
+      if (pv >= fv) return 0;
+      const r = (Math.max(0, Number(annualPct) || 0) / 100) / 12;
+      if (pmt <= 0 && r <= 0) return null;
+      let bal = pv, m = 0;
+      while (bal < fv && m < 1200) {
+        bal = bal * (1 + r) + Math.max(0, pmt);
+        m++;
+      }
+      return bal >= fv ? m : null;
+    }
+    function formatEtaParts(months) {
+      if (months === 0) return { dur: '🎉 已達標', ym: '' };
+      if (months === null) return { dur: '無法估計', ym: '' };
+      const d = new Date();
+      d.setMonth(d.getMonth() + months);
+      const ym = `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}`;
+      const y = Math.floor(months / 12), rem = months % 12;
+      const dur = y === 0 ? `約${rem}個月` : (rem === 0 ? `約${y}年` : `約${y}年${rem}月`);
+      return { dur, ym };
+    }
+    function handleExpReturnInput(v) {
+      const n = parseFloat(v);
+      expectedAnnualReturn = (isFinite(n) && n >= 0) ? Math.min(15, n) : 8;
+      safeStorage.setItem('eddie_portfolio_exp_return', expectedAnnualReturn);
+      recalculateAll(true);
+    }
+    function setExpReturnPreset(rate) {
+      expectedAnnualReturn = Number(rate);
+      const rng = document.getElementById('expReturnRange');
+      if (rng) rng.value = expectedAnnualReturn;
+      safeStorage.setItem('eddie_portfolio_exp_return', expectedAnnualReturn);
+      recalculateAll(true);
+    }
     function handleTargetGoalInput(v) { if (isPrivacyMasked) return; const n = parseFloat(v); if (!isNaN(n) && n >= 100000) { targetGoalAmount = n; safeStorage.setItem('eddie_portfolio_goal_amount', targetGoalAmount); recalculateAll(true); } }
 
     function switchPlanGranularity(g) {
-      planGranularity = g === 'day' ? 'day' : 'month';
-      document.getElementById('planGranBtn-month').className = planGranularity === 'month' ? 'glass-btn-active px-2.5 py-1 rounded-lg text-xs font-black' : 'glass-pill-idle px-2.5 py-1 rounded-lg text-xs font-black text-slate-300';
-      document.getElementById('planGranBtn-day').className = planGranularity === 'day' ? 'glass-btn-active px-2.5 py-1 rounded-lg text-xs font-black' : 'glass-pill-idle px-2.5 py-1 rounded-lg text-xs font-black text-slate-300';
-      document.getElementById('planChartTitleText').innerText = planGranularity === 'day' ? '每日總資產變化圖' : '總資產成長圖';
-      document.getElementById('historyTableTitleText').innerText = planGranularity === 'day' ? '每日資產變化紀錄明細' : '年度每月資產歷程紀錄總表';
+      planGranularity = (g === 'day' || g === 'year') ? g : 'month';
+      ['year', 'month', 'day'].forEach(k => {
+        const b = document.getElementById(`planGranBtn-${k}`);
+        if (b) b.className = planGranularity === k ? 'glass-btn-active px-2.5 py-1 rounded-lg text-xs font-black' : 'glass-pill-idle px-2.5 py-1 rounded-lg text-xs font-black text-slate-300';
+      });
+      document.getElementById('planChartTitleText').innerText = planGranularity === 'year' ? '歷年總資產成長圖' : (planGranularity === 'day' ? '每日總資產變化圖' : '總資產成長圖');
+      document.getElementById('historyTableTitleText').innerText = planGranularity === 'year' ? '歷年資產結算總表' : (planGranularity === 'day' ? '每日資產變化紀錄明細' : '年度每月資產歷程紀錄總表');
+      const snapBtn = document.getElementById('btnPlanSnapshotAction');
+      if (snapBtn) snapBtn.classList.toggle('hidden', planGranularity === 'year');
       document.getElementById('btnSnapshotText').innerText = planGranularity === 'day' ? '紀錄今日快照' : '儲存本月快照';
-      document.getElementById('historyMonthlyTableWrap').classList.toggle('hidden', planGranularity !== 'month');
-      document.getElementById('historyDailyTableWrap').classList.toggle('hidden', planGranularity !== 'day');
+      document.getElementById('historyYearlyTableWrap')?.classList.toggle('hidden', planGranularity !== 'year');
+      document.getElementById('historyMonthlyTableWrap')?.classList.toggle('hidden', planGranularity !== 'month');
+      document.getElementById('historyDailyTableWrap')?.classList.toggle('hidden', planGranularity !== 'day');
       renderPlanTablesAndChart();
     }
 
     function handlePlanSnapshotClick() {
-      if (planGranularity === 'day') {
+      if (planGranularity === 'year') {
+        const yRows = getYearlyAssetSummaries(liveStats);
+        if (yRows.length === 1 && historyMonthlyData.length > 0) {
+          const initR = historyMonthlyData[0];
+          series.push({ date: `${yRows[0].year}初`, fullDate: `${initR.date} (年初起點)`, tw: Number(initR.tw)||0, us: Number(initR.us)||0, ib: Number(initR.ib)||0, cash: Number(initR.cash)||0, total: Number(initR.total)||0 });
+        }
+        yRows.forEach(r => {
+          series.push({ date: `${r.year}年`, fullDate: `${r.year} 年 (${r.dateIso.replace(/-/g,'/')})`, tw: r.tw, us: r.us, ib: r.ib, cash: r.cash, total: r.total });
+        });
+      } else if (planGranularity === 'day') {
         if (!lastLiveStats) recalculateAll(true);
         if (!lastLiveStats) return;
         recordDailyClosingSnapshot(lastLiveStats, true);
@@ -4349,7 +4524,80 @@ function recordDailyClosingNav(forceWeekend) {
       document.getElementById('iconToggleHistory2026').className = isHistory2026Collapsed ? 'fa-solid fa-chevron-down theme-accent-text' : 'fa-solid fa-chevron-up theme-accent-text';
       document.getElementById('textToggleHistory2026').innerText = isHistory2026Collapsed ? '展開紀錄' : '收合紀錄';
     }
+    function getYearlyAssetSummaries(liveStats) {
+      const byYear = new Map();
+      const upsert = (iso, obj) => {
+        if (!iso || !(Number(obj.total) > 0)) return;
+        const yr = iso.slice(0, 4);
+        const cur = byYear.get(yr);
+        if (!cur || iso >= cur.dateIso) byYear.set(yr, { ...obj, year: yr, dateIso: iso });
+      };
+      historyMonthlyData.forEach(r => {
+        const iso = toIsoDate(r.date);
+        upsert(iso, { tw: Number(r.tw)||0, us: Number(r.us)||0, ib: Number(r.ib)||0, cash: Number(r.cash)||0, total: Number(r.total)||0, isLive: false });
+      });
+      getVisibleDailySnapshots().forEach(d => {
+        const iso = toIsoDate(d.dayKey || d.date);
+        const cashVal = typeof d.cash === 'number' ? d.cash : Math.max(0, (Number(d.totalMv)||0) - (Number(d.equity)||0));
+        upsert(iso, { tw: Number(d.tw)||0, us: Number(d.us)||0, ib: Number(d.ib)||0, cash: cashVal, total: Number(d.totalMv)||0, isLive: false });
+      });
+      const todayIso = getEffectiveTodayIso();
+      if (liveStats && Number(liveStats.totalMv) > 0) {
+        upsert(todayIso, { tw: liveStats.twMv, us: liveStats.usMv, ib: liveStats.ibMv, cash: liveStats.cashTotal, total: liveStats.totalMv, isLive: true });
+      }
+      const years = Array.from(byYear.values()).sort((a, b) => a.year.localeCompare(b.year));
+      const twrRes = (liveStats && liveStats.bookEquityMv > 0) ? computeTwrSeries(liveStats.bookEquityMv, liveStats.totalCost, liveStats.realizedPnlNtd || 0) : null;
+      const calcYearTwr = (yr) => {
+        if (!twrRes || twrRes.hasInvalid || !twrRes.pts.length) return null;
+        const pts = twrRes.pts, yStart = `${yr}-01-01`, yEnd = `${yr}-12-31`;
+        let basePt = null, endPt = null;
+        for (let i = 0; i < pts.length; i++) {
+          if (pts[i].dateKey < yStart) basePt = pts[i];
+          if (pts[i].dateKey <= yEnd) endPt = pts[i];
+        }
+        if (!basePt) {
+          for (let i = 0; i < pts.length; i++) { if (pts[i].dateKey >= yStart && pts[i].dateKey <= yEnd) { basePt = pts[i]; break; } }
+        }
+        if (!basePt || !endPt || basePt.dateKey === endPt.dateKey || !(basePt.wealth > 0)) return null;
+        return ((endPt.wealth / basePt.wealth) - 1) * 100;
+      };
+      const firstInitRow = historyMonthlyData[0];
+      return years.map((row, idx) => {
+        const prevTot = idx > 0 ? years[idx - 1].total : (firstInitRow && toIsoDate(firstInitRow.date).startsWith(row.year) ? Number(firstInitRow.total)||0 : 0);
+        const yoyDiff = prevTot > 0 ? row.total - prevTot : null;
+        const yoyPct = (prevTot > 0 && yoyDiff !== null) ? (yoyDiff / prevTot) * 100 : null;
+        return { ...row, yoyDiff, yoyPct, isFirstYear: idx === 0, twrPct: calcYearTwr(row.year) };
+      });
+    }
+    function renderYearlyHistoryTable(liveStats) {
+      const tbody = document.getElementById('historyYearlyTableBody'); if (!tbody) return;
+      const rows = getYearlyAssetSummaries(liveStats);
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="9" class="py-6 text-center text-xs text-slate-400 font-sans">尚無年度結算資料。</td></tr>`;
+        return;
+      }
+      const fmt = (n) => isPrivacyMasked ? '••••' : Math.round(n).toLocaleString();
+      tbody.innerHTML = rows.slice().reverse().map(r => {
+        const yoyTxt = r.yoyDiff === null ? '--' : (isPrivacyMasked ? '••••' : `${r.yoyDiff >= 0 ? '+' : ''}${Math.round(r.yoyDiff).toLocaleString()} (${r.yoyPct >= 0 ? '+' : ''}${r.yoyPct.toFixed(1)}%)`);
+        const yoyCol = r.yoyDiff === null ? 'text-slate-400' : (r.yoyDiff >= 0 ? 'text-rose-400' : 'text-emerald-400');
+        const twrTxt = r.twrPct === null ? '--' : `${r.twrPct >= 0 ? '+' : ''}${r.twrPct.toFixed(2)}%`;
+        const twrCol = r.twrPct === null ? 'text-slate-400' : (r.twrPct >= 0 ? 'text-rose-400' : 'text-emerald-400');
+        const badge = r.isLive ? '<span class="glass-subcard text-[10px] px-1.5 py-0.5 rounded-md theme-accent-text ml-1 font-sans">即時</span>' : '<span class="glass-subcard text-[10px] px-1.5 py-0.5 rounded-md text-emerald-400 ml-1 font-sans">封關</span>';
+        return `<tr class="hover:bg-white/5 transition-colors">
+          <td class="py-2 px-3 font-black text-white whitespace-nowrap">${r.year} 年${badge}</td>
+          <td class="py-2 px-3 text-slate-300 whitespace-nowrap">${r.dateIso.replace(/-/g, '/')}</td>
+          <td class="py-2 px-3 text-sky-400">${fmt(r.tw)}</td>
+          <td class="py-2 px-3 text-indigo-400">${fmt(r.us)}</td>
+          <td class="py-2 px-3 text-purple-400">${fmt(r.ib)}</td>
+          <td class="py-2 px-3 text-emerald-400">${fmt(r.cash)}</td>
+          <td class="py-2 px-3 font-black text-white">${fmt(r.total)}</td>
+          <td class="py-2 px-3 font-bold ${yoyCol} whitespace-nowrap">${yoyTxt}</td>
+          <td class="py-2 px-3 font-black ${twrCol} whitespace-nowrap">${twrTxt}</td>
+        </tr>`;
+      }).join('');
+    }
     function renderPlanTablesAndChart() {
+      renderYearlyHistoryTable(lastLiveStats);
       renderHistoryTable(lastLiveStats);
       renderDailyHistoryTable();
       if (currentMainTab === 4) renderPlanTotalChart(lastLiveStats);
@@ -4816,7 +5064,8 @@ function recordDailyClosingNav(forceWeekend) {
           }
           if (navR.status === 'fulfilled' && navR.value?.status === 'success' && Array.isArray(navR.value.dailySnapshots)) {
             const nm = new Map();
-            dailySnapshots.forEach(d => { if (d && d.dayKey && !hiddenCloudNavDays.has(d.dayKey)) nm.set(d.dayKey, d); });
+            // 僅保留手動本機快照；原本來自雲端 (source === 'cloud') 且試算表已刪除的紀錄會自動清除
+            dailySnapshots.forEach(d => { if (d && d.dayKey && d.source !== 'cloud' && !hiddenCloudNavDays.has(d.dayKey)) nm.set(d.dayKey, d); });
             navR.value.dailySnapshots.forEach(d => {
               if (!d || !d.dayKey || hiddenCloudNavDays.has(d.dayKey)) return;
               const prev = nm.get(d.dayKey);
@@ -4900,7 +5149,7 @@ function recordDailyClosingNav(forceWeekend) {
     async function uploadToCloud() {
       const gasUrl = getGasUrl(); if (!gasUrl) { showToast('⚠️ 請先儲存 Google Apps Script 網址'); return; }
       showToast('☁️ 正在上傳完整資產與交易明細...');
-      const payloadStr = JSON.stringify({ app: 'Eddie portfolio', version: APP_VERSION, holdings, bankDeposits, monthlyDeposit, targetGoalAmount, targetEtfRatio, maxSingleRatio, usTwdRate, historyMonthlyData, currentMonthMemo, dailySnapshots, archivedPnl });
+      const payloadStr = JSON.stringify({ app: 'Eddie portfolio', version: APP_VERSION, holdings, bankDeposits, monthlyDeposit, expectedAnnualReturn, targetGoalAmount, targetEtfRatio, maxSingleRatio, usTwdRate, historyMonthlyData, currentMonthMemo, dailySnapshots, archivedPnl });
       try {
         if (payloadStr.length <= 4500) {
           const r = await jsonpRequest(gasUrl, { action: 'upload', payload: payloadStr }, 15000);
@@ -4923,6 +5172,7 @@ function recordDailyClosingNav(forceWeekend) {
         if (Array.isArray(d.holdings) && d.holdings.length) { holdings = d.holdings.map(h => ({ ...h, link: getGoogleFinanceUrl(h.symbol, h.market), transactions: Array.isArray(h.transactions) ? h.transactions : [] })); saveHoldingsState(); }
         if (d.bankDeposits) { bankDeposits = { ...bankDeposits, ...d.bankDeposits }; saveBankDepositsState(); }
         if (d.monthlyDeposit !== undefined) { monthlyDeposit = parseFloat(d.monthlyDeposit) || 45000; safeStorage.setItem('eddie_portfolio_monthly_dep', monthlyDeposit); }
+        if (d.expectedAnnualReturn !== undefined) { const _er = parseFloat(d.expectedAnnualReturn); if (isFinite(_er) && _er >= 0 && _er <= 15) { expectedAnnualReturn = _er; safeStorage.setItem('eddie_portfolio_exp_return', expectedAnnualReturn); } }
         if (d.targetGoalAmount !== undefined) { targetGoalAmount = parseFloat(d.targetGoalAmount) || 2500000; safeStorage.setItem('eddie_portfolio_goal_amount', targetGoalAmount); }
         if (d.targetEtfRatio !== undefined) { targetEtfRatio = parseFloat(d.targetEtfRatio) || 60; safeStorage.setItem('eddie_portfolio_etf_target', targetEtfRatio); }
         if (d.maxSingleRatio !== undefined) { maxSingleRatio = parseFloat(d.maxSingleRatio) || 20; safeStorage.setItem('eddie_portfolio_single_limit', maxSingleRatio); }
@@ -4936,20 +5186,9 @@ function recordDailyClosingNav(forceWeekend) {
       } catch (e) { if (showMsg) showToast(`❌ 雲端下載失敗：${e.message || '請確認部署網址'}`); }
     }
 
-    /* ==================== 槓桿切換、資金分配器、本機 JSON 備份 ==================== */
-    function getHoldingLeverage(h) { return (h && h.symbol) ? (LEVERAGE_MULTIPLIERS[String(h.symbol).trim().toUpperCase()] || 1) : 1; }
-    function toggleLeverageExposureMode() {
-      isLeverageExposureMode = !isLeverageExposureMode;
-      const btn = document.getElementById('btnToggleLeverageMode'), ico = document.getElementById('iconLeverageMode'), txt = document.getElementById('textLeverageMode');
-      if (btn && ico && txt) {
-        btn.className = isLeverageExposureMode ? 'glass-btn glass-btn-active px-2.5 py-1.5 rounded-xl text-[11px] font-black flex items-center gap-1.5 shrink-0' : 'glass-btn px-2.5 py-1.5 rounded-xl text-[11px] font-black flex items-center gap-1.5 shrink-0';
-        ico.className = isLeverageExposureMode ? 'fa-solid fa-toggle-on theme-accent-text text-sm' : 'fa-solid fa-toggle-off text-slate-400 text-sm';
-        txt.innerText = isLeverageExposureMode ? '⚡ 實質曝險' : '帳面 1x';
-      }
-      recalculateAll(true); showToast(isLeverageExposureMode ? '⚡ 已切換為實質槓桿曝險視角 (含 2x/3x ETF)' : '📊 已切回帳面市值 (1x) 視角');
-    }
+    /* ==================== 資金分配器、本機 JSON 備份 ==================== */
     function updateNewCapitalAllocation() {
-      const cap = Math.max(0, parseFloat(document.getElementById('allocNewCapitalInput')?.value)||0), twPct = Math.max(0, Math.min(100, parseFloat(document.getElementById('allocTwEtfPctInput')?.value)||0));
+      const cap = Math.max(0, parseNumInput(document.getElementById('allocNewCapitalInput')?.value)), twPct = Math.max(0, Math.min(100, parseFloat(document.getElementById('allocTwEtfPctInput')?.value)||0));
       const twNtd = Math.round(cap * (twPct / 100)), usNtd = Math.max(0, Math.round(cap - twNtd));
       const sp = document.getElementById('allocSplitRatioText'), twT = document.getElementById('allocTwAmtText'), usT = document.getElementById('allocUsAmtText');
       if (sp) sp.innerText = `${twPct}% : ${100 - twPct}%`;
@@ -4959,13 +5198,13 @@ function recordDailyClosingNav(forceWeekend) {
     function autoBalanceNewCapital() {
       let twEtf = 0, usEtf = 0;
       holdings.forEach(h => { if (h.category !== 'ETF') return; const sh = parseFloat(h.shares)||0, c = parseFloat(h.currentPrice)||0; if (sh <= 0) return; if (h.market === 'TW') twEtf += sh * c; else usEtf += sh * c * usTwdRate; });
-      const newCap = Math.max(0, parseFloat(document.getElementById('allocNewCapitalInput')?.value)||0), target = (twEtf + usEtf + newCap) / 2;
+      const newCap = Math.max(0, parseNumInput(document.getElementById('allocNewCapitalInput')?.value)), target = (twEtf + usEtf + newCap) / 2;
       const pct = Math.max(0, Math.min(100, Math.round((newCap > 0 ? ((target - twEtf) / newCap) * 100 : (twEtf <= usEtf ? 100 : 0)) / 5) * 5));
       document.getElementById('allocTwEtfPctInput').value = pct; updateNewCapitalAllocation();
       showToast(`✨ 已依投入後逼近 50:50（含 IB ETF）建議 ${pct}% : ${100 - pct}%`);
     }
     function exportLocalBackupJson() {
-      const blob = new Blob([JSON.stringify({ app: 'Eddie portfolio', version: APP_VERSION, exportedAt: new Date().toISOString(), data: { holdings, bankDeposits, monthlyDeposit, targetGoalAmount, targetEtfRatio, maxSingleRatio, usTwdRate, historyMonthlyData, currentMonthMemo, dailySnapshots, archivedPnl } }, null, 2)], { type: 'application/json;charset=utf-8' });
+      const blob = new Blob([JSON.stringify({ app: 'Eddie portfolio', version: APP_VERSION, exportedAt: new Date().toISOString(), data: { holdings, bankDeposits, monthlyDeposit, expectedAnnualReturn, targetGoalAmount, targetEtfRatio, maxSingleRatio, usTwdRate, historyMonthlyData, currentMonthMemo, dailySnapshots, archivedPnl } }, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = `eddie-portfolio-backup-${new Date().toISOString().slice(0,10)}.json`;
       document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url); showToast('💾 已下載本機備份檔 (.json)');
     }
@@ -4979,6 +5218,7 @@ function recordDailyClosingNav(forceWeekend) {
           holdings = d.holdings.map(h => ({ ...h, link: getGoogleFinanceUrl(h.symbol, h.market), transactions: Array.isArray(h.transactions) ? h.transactions : [] })); saveHoldingsState();
           if (d.bankDeposits) { bankDeposits = { ...bankDeposits, ...d.bankDeposits }; saveBankDepositsState(); }
           if (d.monthlyDeposit !== undefined) { monthlyDeposit = parseFloat(d.monthlyDeposit) || 45000; safeStorage.setItem('eddie_portfolio_monthly_dep', monthlyDeposit); }
+          if (d.expectedAnnualReturn !== undefined) { const _er = parseFloat(d.expectedAnnualReturn); if (isFinite(_er) && _er >= 0 && _er <= 15) { expectedAnnualReturn = _er; safeStorage.setItem('eddie_portfolio_exp_return', expectedAnnualReturn); } }
           if (d.targetGoalAmount !== undefined) { targetGoalAmount = parseFloat(d.targetGoalAmount) || 2500000; safeStorage.setItem('eddie_portfolio_goal_amount', targetGoalAmount); }
           if (d.targetEtfRatio !== undefined) { targetEtfRatio = parseFloat(d.targetEtfRatio) || 60; safeStorage.setItem('eddie_portfolio_etf_target', targetEtfRatio); }
           if (d.maxSingleRatio !== undefined) { maxSingleRatio = parseFloat(d.maxSingleRatio) || 20; safeStorage.setItem('eddie_portfolio_single_limit', maxSingleRatio); }
@@ -5221,7 +5461,7 @@ function recordDailyClosingNav(forceWeekend) {
     }
     function handleDualCapInput(bucket, val) {
       ensureDualBucketInit(bucket);
-      const typed = parseFloat(val);
+      const typed = parseNumInput(val);
       const baseCap = getRealEtfMvNative(bucket) + getLinkedBankCash(bucket);
       dualSpeedSandbox[bucket].capOffset = Number.isFinite(typed) ? (typed - baseCap) : 0;
       saveDualSpeedSandbox();
@@ -5426,7 +5666,7 @@ function recordDailyClosingNav(forceWeekend) {
       }
       if (!skipCapInputSync) {
         const inp = document.getElementById(`capInput-${bucket}`);
-        if (inp && document.activeElement !== inp) inp.value = Math.round(totalCapital);
+        if (inp && document.activeElement !== inp) inp.value = fmtCommaInput(Math.round(totalCapital), false);
       }
 
       const badge = document.getElementById(`cruiseBadge-${bucket}`);
@@ -5501,7 +5741,7 @@ function recordDailyClosingNav(forceWeekend) {
   </script>
 
   <!-- 魔術連結綁定確認視窗（資安防護） -->
-  <div id="magicLinkConfirmModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-md">
+  <div id="magicLinkConfirmModal" class="fixed inset-0 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-md">
     <div class="glass-card w-full max-w-sm rounded-3xl p-5 space-y-3.5 border border-amber-400/30">
       <div class="flex items-center gap-2 text-amber-400 font-black text-base">
         <i class="fa-solid fa-shield-halved"></i>
