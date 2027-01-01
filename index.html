@@ -2388,7 +2388,20 @@
           </button>
         </div>
 
-        <!-- 狀態 B：已登入（直接啟用跨裝置雲端同步，免邀請碼） -->
+        <!-- 狀態 B：已登入但尚未驗證邀請碼 -->
+        <div id="sbInviteView" class="hidden space-y-2">
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <span id="sbInviteEmail" class="text-slate-300 truncate font-mono"></span>
+            <button type="button" onclick="sbSignOut()" class="text-slate-400 hover:text-rose-400 shrink-0 underline">登出</button>
+          </div>
+          <p class="text-[11px] font-normal text-amber-300 leading-relaxed">歡迎！請輸入邀請碼以開通跨裝置雲端同步功能。</p>
+          <div class="flex items-center gap-1.5">
+            <input type="text" id="sbInviteCodeInput" placeholder="請輸入邀請碼" class="flex-1 min-w-0 py-2 px-3 rounded-xl border font-mono text-xs uppercase" onkeydown="if(event.key==='Enter'){event.preventDefault();sbRedeemInvite();}">
+            <button type="button" onclick="sbRedeemInvite()" class="glass-btn glass-btn-active px-3 py-2 rounded-xl text-xs font-black shrink-0 whitespace-nowrap">驗證開通</button>
+          </div>
+        </div>
+
+        <!-- 狀態 C：已登入且已開通會員 -->
         <div id="sbMemberView" class="hidden space-y-2">
           <div class="flex items-center justify-between gap-2 text-[11px]">
             <span id="sbMemberEmail" class="text-emerald-300 truncate font-mono"></span>
@@ -3122,7 +3135,7 @@ function recordDailyClosingNav(forceWeekend) {
       };
     })();
 
-    const APP_VERSION = 'v3.99';
+    const APP_VERSION = 'v4.00';
     const APP_BUILD_DATE = '2026.12.30';
     let currentSeasonTheme = safeStorage.getItem('eddie_portfolio_season') || 'winter';
     let currentThemeMode = safeStorage.getItem('eddie_portfolio_mode') || 'dark';
@@ -6447,23 +6460,45 @@ function recordDailyClosingNav(forceWeekend) {
     function renderSbMemberUI() {
       const badge = document.getElementById('sbStatusBadge');
       const vOut = document.getElementById('sbSignedOutView');
+      const vInv = document.getElementById('sbInviteView');
       const vMem = document.getElementById('sbMemberView');
-      if (!badge || !vOut || !vMem) return;
+      if (!badge || !vOut || !vInv || !vMem) return;
       if (!sbState.user) {
         badge.innerText = '未登入';
         badge.className = 'text-[10.5px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-slate-300';
-        vOut.classList.remove('hidden'); vMem.classList.add('hidden');
+        vOut.classList.remove('hidden'); vInv.classList.add('hidden'); vMem.classList.add('hidden');
+      } else if (!sbState.isMember) {
+        badge.innerText = '待驗證邀請碼';
+        badge.className = 'text-[10.5px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30';
+        vOut.classList.add('hidden'); vInv.classList.remove('hidden'); vMem.classList.add('hidden');
+        const em = document.getElementById('sbInviteEmail'); if (em) em.innerText = sbState.user.email || 'Google 帳號';
       } else {
-        badge.innerText = '✓ 已登入';
+        badge.innerText = '✓ 雲端會員';
         badge.className = 'text-[10.5px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
-        vOut.classList.add('hidden'); vMem.classList.remove('hidden');
-        const em = document.getElementById('sbMemberEmail'); if (em) em.innerText = sbState.user.email || '雲端會員';
+        vOut.classList.add('hidden'); vInv.classList.add('hidden'); vMem.classList.remove('hidden');
+        const em = document.getElementById('sbMemberEmail'); if (em) em.innerText = `${sbState.user.email || 'Google 會員'}${sbState.inviteCode ? ` · ${sbState.inviteCode}` : ''}`;
         const meta = document.getElementById('sbMemberMeta'); if (meta) meta.innerText = sbState.lastCloudAt ? `雲端最後更新：${sbState.lastCloudAt}` : '';
       }
     }
 
     async function sbCheckMembership() {
-      sbState.isMember = !!sbState.user;
+      if (!sbClient || !sbState.user) { sbState.isMember = false; sbState.inviteCode = ''; renderSbMemberUI(); return false; }
+      try {
+        const { data, error } = await sbClient
+          .from('member_profiles')
+          .select('invite_code')
+          .eq('user_id', sbState.user.id)
+          .maybeSingle();
+        if (!error && data) {
+          sbState.isMember = true;
+          sbState.inviteCode = data.invite_code || '';
+        } else {
+          sbState.isMember = false;
+          sbState.inviteCode = '';
+        }
+      } catch (e) {
+        sbState.isMember = false;
+      }
       renderSbMemberUI();
       return sbState.isMember;
     }
@@ -6489,7 +6524,8 @@ function recordDailyClosingNav(forceWeekend) {
           if (sbState.user) {
             const ok = await sbCheckMembership();
             if (event === 'SIGNED_IN') {
-              if (ok) { showToast('✅ 帳號登入成功，已啟用跨裝置雲端同步'); await sbDownloadPortfolio(false); }
+              if (ok) { showToast('✅ Google 登入成功，已同步雲端會員狀態'); await sbDownloadPortfolio(false); }
+              else { openSyncModal(); showToast('🎟️ 登入成功！請輸入邀請碼開通雲端同步'); }
             }
           } else {
             sbState.isMember = false; sbState.inviteCode = ''; sbState.lastCloudAt = '';
@@ -6541,7 +6577,8 @@ function recordDailyClosingNav(forceWeekend) {
         if (codeInp) codeInp.value = '';
         sbState.user = res.data?.user || sbState.user;
         const ok = await sbCheckMembership();
-        if (ok) { showToast('✅ Email 驗證登入成功，已啟用跨裝置同步！'); await sbDownloadPortfolio(false); }
+        if (ok) { showToast('✅ Email 驗證登入成功！'); await sbDownloadPortfolio(false); }
+        else { showToast('🎟️ 登入成功！請輸入邀請碼開通雲端同步'); }
       } catch (e) {
         showToast(`❌ 驗證碼錯誤或已過期：${e.message || '請重新寄送'}`);
       }
@@ -6594,7 +6631,7 @@ function recordDailyClosingNav(forceWeekend) {
     }
 
     async function sbUploadPortfolio(showMsg = true) {
-      if (!sbClient || !sbState.user) { if (showMsg) showToast('⚠️ 請先登入雲端帳號'); return false; }
+      if (!sbClient || !sbState.user || !sbState.isMember) { if (showMsg) showToast('⚠️ 請先登入並驗證邀請碼'); return false; }
       if (showMsg) showToast('☁️ 正在備份至會員雲端帳號...');
       try {
         const nowIso = new Date().toISOString();
@@ -6616,7 +6653,7 @@ function recordDailyClosingNav(forceWeekend) {
     }
 
     async function sbDownloadPortfolio(showMsg = true) {
-      if (!sbClient || !sbState.user) { if (showMsg) showToast('⚠️ 請先登入雲端帳號'); return false; }
+      if (!sbClient || !sbState.user || !sbState.isMember) { if (showMsg) showToast('⚠️ 請先登入並驗證邀請碼'); return false; }
       if (showMsg) showToast('☁️ 正在從會員雲端讀取最新資料...');
       try {
         const { data, error } = await sbClient
